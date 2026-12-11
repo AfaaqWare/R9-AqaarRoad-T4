@@ -26,6 +26,8 @@
   --color-comment: var(--color-bg-comment);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--gold-normal-hover);
+  --color-primary-dark: var(--gold-dark);
+  --color-primary-dark-hover: #6F643D;
   --color-secondary: var(--blue-normal);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--blue-normal-hover);
@@ -262,6 +264,7 @@
     --space-2xl: 28px;
     --space-3xl: 32px;
     --space-4xl: 36px;
+    --space-5xl: 72px;
     --space-section: clamp(2.5rem, 1.75rem + 3vw, 4.25rem); /* 40 → 68px */
 
     /* Motion */

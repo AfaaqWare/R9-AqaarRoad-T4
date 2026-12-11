@@ -90,3 +90,17 @@ export type TeamMemberCardProps = {
     image: StaticImageData;
     jop: string;
 };
+
+export type Project = {
+  id: number;
+  title: string;
+  price: number;
+  currency: string;
+  location: string;
+  status: string;
+  bedrooms: number;
+  bathrooms: number;
+  area: number;
+  areaUnit: string;
+  image: StaticImageData;
+};

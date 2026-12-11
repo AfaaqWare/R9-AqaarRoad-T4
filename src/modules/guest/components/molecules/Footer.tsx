@@ -4,7 +4,7 @@ import { Globe, MessageCircleQuestionMark, Share2 } from "lucide-react";
 import Image from "next/image";
 function Footer() {
   return (
-    <footer className="border-t border-gray-200 lg:h-[369] bg-[#1C2638]">
+    <footer className="border-t fixed bottom-0 left-0 right-0 border-gray-200 lg:h-[369] bg-[#1C2638]">
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         <div className="grid gap-2 md:gap-4 lg:gap-12 lg:grid-cols-4">
           {/* First Col */}
