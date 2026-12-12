@@ -207,6 +207,15 @@
 @utility ds-text-error-notification {
   color: var(--color-error-notification);
 }
+@utility ds-text-gold-darker {
+  color: var(--gold-darker);
+}
+@utility ds-title-xl {
+  font-size: var(--title-xl);
+}
+@utility ds-text-body-xl {
+  font-size: var(--text-body-xl);
+}
 
 /* ================= Borders ================= */
 @utility ds-border {
@@ -263,6 +272,9 @@
 }
 @utility ds-shadow-verified-badge {
   box-shadow: var(--shadow-verified-badge);
+}
+@utility ds-shadow-text {
+  filter: drop-shadow(var(--shadow-text));
 }
 
 /* ================= Focus & motion ================= */
