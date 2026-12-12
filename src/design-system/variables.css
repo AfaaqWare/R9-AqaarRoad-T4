@@ -14,6 +14,23 @@
   --font-sans: var(--font-cairo), sans-serif;
   --font-heading: var(--font-cairo), sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --text-title-40: 40px;
+  --leading-title-48: 48px;
+  --text-28: 28px;
+  --leading-40: 40px;
+  --leading-12: 12px;
+
+
+  /* Responsive typography utilities */
+  --text-title-xl: var(--title-xl);
+  --text-title-lg: var(--title-lg);
+  --text-title-md: var(--title-md);
+  --text-title-sm: var(--title-sm);
+  --text-md: var(--text-md);
+  --text-title-xs: var(--title-xs);
+  --text-body-lg: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
+  --text-body-xl: var(--text-body-xl);
+  --text-dashboard-label: 0.8125rem;
 
   /* Color names Tailwind can use */
   --color-background: var(--background);
