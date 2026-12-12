@@ -191,102 +191,103 @@
 
 @utility ds-text-blue-dark {
   color: var(--blue-dark);
-@utility ds-text-description {
-  color: var(--color-text-description);
-}
-@utility ds-text-header {
-  color: var(--color-text-dash);
-}
-@utility ds-text-white-alt {
-  color: var(--white-alt);
-}
-@utility ds-text-light {
-  color: var(--color-text-light);
-}
-@utility ds-text-error-notification {
-  color: var(--color-error-notification);
-}
-
-/* ================= Borders ================= */
-@utility ds-border {
-  border-color: var(--border-color);
-}
-@utility ds-border-privacy {
-  border-color: var(--border-color-privacy-card);
-}
-@utility ds-border-alt {
-  border-color: var(--border-color-alt);
-}
-@utility ds-border-card {
-  border-color: var(--border-color-card);
-}
-
-@utility ds-border-gold-dark-active {
-  border-color: var(--gold-dark-active);
-}
-
-@utility ds-border-muted {
-  border-color: var(--border-color-muted);
-}
-@utility ds-border-focus {
-  border-color: var(--border-color-focus);
-}
-@utility ds-border-primary {
-  border-color: var(--color-primary);
-}
-@utility ds-border-secondary {
-  border-color: var(--color-secondary);
-}
-@utility ds-border-error {
-  border-color: var(--color-error);
-}
-@utility ds-border-empty-state {
-  border-color: var(--border-color-empty-state);
-}
-
-/* ================= Shadows ================= */
-@utility ds-shadow-sm {
-  box-shadow: var(--shadow-sm);
-}
-@utility ds-shadow-md {
-  box-shadow: var(--shadow-md);
-}
-@utility ds-shadow-lg {
-  box-shadow: var(--shadow-lg);
-}
-@utility ds-shadow-card {
-  box-shadow: var(--shadow-card);
-}
-@utility ds-shadow-faq-card {
-  box-shadow: var(--shadow-faq-card);
-}
-@utility ds-shadow-verified-badge {
-  box-shadow: var(--shadow-verified-badge);
-}
-
-/* ================= Focus & motion ================= */
-@utility ds-focus-ring {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: 2px;
-}
-@utility ds-transition {
-  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
-  transition-duration: var(--motion-normal);
-  transition-timing-function: var(--ease-out);
-}
-@utility ds-transition-fast {
-  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
-  transition-duration: var(--motion-fast);
-  transition-timing-function: var(--ease-out);
-}
-@keyframes marquee {
-  from {
-    transform: translate(0);
+  @utility ds-text-description {
+    color: var(--color-text-description);
   }
-  to {
-    transform: translate(-50%);
+  @utility ds-text-header {
+    color: var(--color-text-dash);
   }
-}
-@utility ds-animate-marquee {
-  animation: marquee 8s linear infinite;
+  @utility ds-text-white-alt {
+    color: var(--white-alt);
+  }
+  @utility ds-text-light {
+    color: var(--color-text-light);
+  }
+  @utility ds-text-error-notification {
+    color: var(--color-error-notification);
+  }
+
+  /* ================= Borders ================= */
+  @utility ds-border {
+    border-color: var(--border-color);
+  }
+  @utility ds-border-privacy {
+    border-color: var(--border-color-privacy-card);
+  }
+  @utility ds-border-alt {
+    border-color: var(--border-color-alt);
+  }
+  @utility ds-border-card {
+    border-color: var(--border-color-card);
+  }
+
+  @utility ds-border-gold-dark-active {
+    border-color: var(--gold-dark-active);
+  }
+
+  @utility ds-border-muted {
+    border-color: var(--border-color-muted);
+  }
+  @utility ds-border-focus {
+    border-color: var(--border-color-focus);
+  }
+  @utility ds-border-primary {
+    border-color: var(--color-primary);
+  }
+  @utility ds-border-secondary {
+    border-color: var(--color-secondary);
+  }
+  @utility ds-border-error {
+    border-color: var(--color-error);
+  }
+  @utility ds-border-empty-state {
+    border-color: var(--border-color-empty-state);
+  }
+
+  /* ================= Shadows ================= */
+  @utility ds-shadow-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  @utility ds-shadow-md {
+    box-shadow: var(--shadow-md);
+  }
+  @utility ds-shadow-lg {
+    box-shadow: var(--shadow-lg);
+  }
+  @utility ds-shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  @utility ds-shadow-faq-card {
+    box-shadow: var(--shadow-faq-card);
+  }
+  @utility ds-shadow-verified-badge {
+    box-shadow: var(--shadow-verified-badge);
+  }
+
+  /* ================= Focus & motion ================= */
+  @utility ds-focus-ring {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+  @utility ds-transition {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: var(--motion-normal);
+    transition-timing-function: var(--ease-out);
+  }
+  @utility ds-transition-fast {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-out);
+  }
+  @keyframes marquee {
+    from {
+      transform: translate(0);
+    }
+    to {
+      transform: translate(-50%);
+    }
+  }
+  @utility ds-animate-marquee {
+    animation: marquee 8s linear infinite;
+  }
 }

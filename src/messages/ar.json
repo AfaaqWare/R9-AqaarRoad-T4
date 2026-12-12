@@ -1,4 +1,82 @@
 {
+  "auth": {
+    "brandName": "عقار رود",
+    "brandLogoAlt": "شعار عقار رود",
+    "closeLabel": "العودة إلى الصفحة الرئيسية",
+    "guard": {
+      "checking": "جاري التحقق من حالة الحساب..."
+    },
+    "tabs": {
+      "ariaLabel": "التبديل بين تسجيل الدخول وإنشاء حساب",
+      "register": "إنشاء حساب",
+      "login": "تسجيل دخول"
+    },
+    "login": {
+      "meta": {
+        "title": "تسجيل الدخول",
+        "description": "سجل دخول للوصول إلى حسابك واستكمال رحلتك عن منزلك المثالي."
+      },
+      "title": "مرحبا بعودتك",
+      "subtitle": "سجل دخول للوصول إلي حسابك و إستكمال رحلتك عن منزلك المثالي",
+      "phoneLabel": "رقم الهاتف",
+      "countryCodeAria": "كود الدولة +20",
+      "passwordLabel": "كلمة المرور",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "forgotPassword": "هل نسيت كلمة المرور؟",
+      "submit": "تسجيل الدخول",
+      "submitting": "جاري تسجيل الدخول...",
+      "noAccountPrompt": "هل لديك حساب؟",
+      "createAccountLink": "إنشاء حساب جديد"
+    },
+    "register": {
+      "meta": {
+        "title": "إنشاء حساب",
+        "description": "أنشئ حسابك الآن واستكشف العديد من العقارات المتنوعة بسهولة وأمان."
+      },
+      "title": "ابدأ رحلتك معنا",
+      "subtitle": "أنشئ حسابك الآن و استكشف العديد من العقارات المتنوعة بسهولة و أمان",
+      "usernameLabel": "إنشاء حساب جديد",
+      "usernamePlaceholder": "اسم المستخدم",
+      "nationalIdLabel": "الرقم القومي",
+      "nationalIdPlaceholder": "كما هو موضح بالبطاقة",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "USER@EXAMPLE.COM",
+      "phoneLabel": "رقم الهاتف",
+      "countryCodeAria": "كود الدولة +20",
+      "passwordLabel": "كلمة المرور",
+      "passwordStrength": "قوة كلمة المرور",
+      "confirmPasswordLabel": "تأكيد كلمة المرور",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "showConfirmPassword": "إظهار تأكيد كلمة المرور",
+      "hideConfirmPassword": "إخفاء تأكيد كلمة المرور",
+      "acceptTerms": "أوافق على البيانات الموجودة أعلاه",
+      "submit": "إنشاء حساب",
+      "submitting": "جاري إنشاء الحساب...",
+      "orDivider": "أو",
+      "googleButton": "إنشاء حساب أستخدام Google",
+      "appleButton": "إنشاء حساب أستخدام Apple",
+      "hasAccountPrompt": "لديك حساب بالفعل؟",
+      "loginLink": "تسجيل دخول"
+    },
+    "validation": {
+      "phoneRequired": "رقم الهاتف مطلوب",
+      "phoneInvalid": "يرجى إدخال رقم هاتف مصري صحيح (10 أرقام)",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordMinLogin": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+      "passwordMinRegister": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+      "usernameRequired": "اسم المستخدم مطلوب",
+      "usernameMin": "اسم المستخدم يجب أن يكون 3 أحرف على الأقل",
+      "nationalIdRequired": "الرقم القومي مطلوب",
+      "nationalIdInvalid": "الرقم القومي يجب أن يتكون من 14 رقماً",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
+      "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
+      "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+      "acceptTermsRequired": "يجب الموافقة على البيانات الموجودة أعلاه"
+    }
+  },
   "site": {
     "meta": {
       "description": "منصة عقارية تربط الباحثين عن عقار بالملاك والوسطاء العقاريين"
