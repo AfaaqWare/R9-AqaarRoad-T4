@@ -1,4 +1,82 @@
 {
+  "auth": {
+    "brandName": "Aqar Road",
+    "brandLogoAlt": "Aqar Road Logo",
+    "closeLabel": "Back to home page",
+    "guard": {
+      "checking": "Verifying your account session..."
+    },
+    "tabs": {
+      "ariaLabel": "Switch between login and create account",
+      "register": "Create Account",
+      "login": "Log In"
+    },
+    "login": {
+      "meta": {
+        "title": "Log In",
+        "description": "Log in to access your account and continue your search for your ideal home."
+      },
+      "title": "Welcome Back",
+      "subtitle": "Log in to access your account and continue your journey to find your ideal home",
+      "phoneLabel": "Phone Number",
+      "countryCodeAria": "Country code +20",
+      "passwordLabel": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Log In",
+      "submitting": "Logging in...",
+      "noAccountPrompt": "Don't have an account?",
+      "createAccountLink": "Create a new account"
+    },
+    "register": {
+      "meta": {
+        "title": "Create Account",
+        "description": "Create your account now and explore diverse properties easily and safely."
+      },
+      "title": "Start Your Journey With Us",
+      "subtitle": "Create your account now and explore a wide variety of properties easily and safely",
+      "usernameLabel": "Create a New Account",
+      "usernamePlaceholder": "Username",
+      "nationalIdLabel": "National ID",
+      "nationalIdPlaceholder": "As shown on your ID card",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "USER@EXAMPLE.COM",
+      "phoneLabel": "Phone Number",
+      "countryCodeAria": "Country code +20",
+      "passwordLabel": "Password",
+      "passwordStrength": "Password Strength",
+      "confirmPasswordLabel": "Confirm Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "showConfirmPassword": "Show confirm password",
+      "hideConfirmPassword": "Hide confirm password",
+      "acceptTerms": "I confirm that the information above is accurate",
+      "submit": "Create Account",
+      "submitting": "Creating account...",
+      "orDivider": "Or",
+      "googleButton": "Sign up with Google",
+      "appleButton": "Sign up with Apple",
+      "hasAccountPrompt": "Already have an account?",
+      "loginLink": "Log In"
+    },
+    "validation": {
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Please enter a valid Egyptian phone number (10 digits)",
+      "passwordRequired": "Password is required",
+      "passwordMinLogin": "Password must be at least 6 characters",
+      "passwordMinRegister": "Password must be at least 8 characters",
+      "usernameRequired": "Username is required",
+      "usernameMin": "Username must be at least 3 characters",
+      "nationalIdRequired": "National ID is required",
+      "nationalIdInvalid": "National ID must be exactly 14 digits",
+      "emailRequired": "Email address is required",
+      "emailInvalid": "Please enter a valid email address",
+      "confirmPasswordRequired": "Password confirmation is required",
+      "passwordsMismatch": "Passwords do not match",
+      "acceptTermsRequired": "You must confirm the information above"
+    }
+  },
   "site": {
     "meta": {
       "description": "A real estate platform that connects property seekers with property owners and real estate agents"
