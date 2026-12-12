@@ -1,7 +1,7 @@
 import React from "react";
-import Paragraph from "../atoms/Paragraph";
 import Image from "next/image";
 import { cards } from "../../utils/testimonial-cards-data";
+import { Text } from "@/shared/components/atoms/Text";
 
  
 export default function TestimonialCard() {
@@ -25,9 +25,9 @@ export default function TestimonialCard() {
               ))}
             </div>
           </div>
-          <Paragraph >
+          <Text >
             {card.content}
-          </Paragraph>
+          </Text>
         </div>
       ))}
     </div>

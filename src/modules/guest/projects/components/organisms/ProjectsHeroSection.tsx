@@ -1,7 +1,7 @@
 import Heading from "@/shared/components/atoms/heading";
-import Paragraph from "@/shared/components/atoms/paragraph";
 import React from "react";
 import { projectsHeroImage } from "@/assets/images/images";
+import { Text } from "@/shared/components/atoms/Text";
 
 export default function ProjectsHeroSection() {
   return (
@@ -15,10 +15,10 @@ export default function ProjectsHeroSection() {
         <Heading className="font-bold text-title-40 leading-title-48 text-center p-10 ">
           المشاريع العقارية
         </Heading>
-        <Paragraph className="font-semibold  leading-40 text-28 text-center">
+        <Text className="font-semibold  leading-40 text-28 text-center">
           اكشتف احدث واهم المشاريع الاستثمارية الكبرى في مصر . نحن نجمع لك نخبة
           المطورين العقاريين في مكان واحد لتجد وجهتك القادمة
-        </Paragraph>
+        </Text>
       </div>
     </section>
   );
