@@ -69,6 +69,12 @@
 @utility ds-bg-surface-light {
   background-color: var(--color-surface-light);
 }
+@utility ds-bg-gold-light-hover {
+  background-color: var(--gold-light-hover);
+}
+@utility ds-bg-blue-dark {
+  background-color: var(--blue-dark);
+}
 @utility ds-bg-surface-light-hover {
   background-color: var(--color-surface-light-hover);
 }
@@ -146,6 +152,9 @@
 @utility ds-text-primary {
   color: var(--color-text-primary);
 }
+@utility ds-text-gold-normal {
+  color: var(--gold-normal);
+}
 @utility ds-text-secondary {
   color: var(--color-text-secondary);
 }
@@ -185,7 +194,6 @@
 @utility ds-text-error-notification {
   color: var(--color-error-notification);
 }
-
 
 /* ================= Borders ================= */
 @utility ds-border {
@@ -251,7 +259,7 @@
   transition-duration: var(--motion-fast);
   transition-timing-function: var(--ease-out);
 }
-@keyframes marquee{
+@keyframes marquee {
   from {
     transform: translate(0);
   }

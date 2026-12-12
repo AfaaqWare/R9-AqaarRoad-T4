@@ -188,5 +188,34 @@
         "email": "privacy@aqarroad.com"
       }
     }
+  },
+  "auth": {
+    "forgotPassword": {
+      "steps": {
+        "step1": "Step 1 of 3",
+        "step2": "Step 2 of 3",
+        "step3": "Step 3 of 3"
+      },
+      "title": "Forgot Password?",
+      "description": "Enter the email address and phone number linked to your account, and we will send you a secure verification code.",
+      "fields": {
+        "email": {
+          "label": "Email Address",
+          "placeholder": "user@example.com"
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "01***********"
+        }
+      },
+      "actions": {
+        "sendCode": "Send Verification Code",
+        "backToLogin": "Back to Login"
+      },
+      "feedback": {
+        "defaultError": "Something went wrong while sending",
+        "defaultSuccess": "Password reset request sent successfully"
+      }
+    }
   }
 }

@@ -9,4 +9,5 @@ export {
   BedDouble as BedIcon,
   VectorSquare as AreaIcon,
   SearchAlert as SearchAlertIcon,
+  LockKeyhole as LockKeyholeIcon
 } from "lucide-react"
