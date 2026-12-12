@@ -47,6 +47,7 @@ export interface UserJourneyType {
   id:number;
   key: UserJourneyKey;
   icon:ElementType;
+}
 // Terms and Conditions page types
 export type TermKey =
   | "acceptance"

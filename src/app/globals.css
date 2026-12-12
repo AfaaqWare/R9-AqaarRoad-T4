@@ -191,6 +191,7 @@
 
 @utility ds-text-blue-dark {
   color: var(--blue-dark);
+}
 @utility ds-text-description {
   color: var(--color-text-description);
 }
