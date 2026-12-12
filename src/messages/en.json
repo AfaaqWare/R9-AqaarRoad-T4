@@ -99,7 +99,7 @@
       "backHome": "Back to home"
     }
   },
-  
+
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -111,8 +111,8 @@
         "sectionAriaLabel": "Property search",
         "imageAlt": "Modern luxury villa facade at sunset",
         "badge": "Egypt's Leading Real Estate Platform",
-        "descriptionLine1": "We offer an integrated property search experience combining advanced technology with local expertise",
-        "descriptionLine2": "to help you find the ideal place.",
+        "descriptionLine1": "We offer an integrated property search experience combining advanced technology",
+        "descriptionLine2": "with local expertise to help you find the ideal place.",
         "titleLine1": "Discover Your Next Home ",
         "titleLine2": "in the Heart of the Republic",
         "search": {
@@ -155,24 +155,24 @@
         "mapAlt": "Map showing the selected location",
         "close": "Close"
       },
-        "userJourney": {
-    "title": "User Journey",
-    "subtitle": "Smart solutions for all your real estate needs under one roof",
-    "cards": {
-      "choosingProperty": {
-        "title": "Choosing the Right Property",
-        "description": "Browse and filter the best available options to find the property that accurately meets your needs"
-      },
-      "inspection": {
-        "title": "Inspection and Direct Communication",
-        "description": "Schedule appointments to inspect the property on-site and communicate directly with the owner to finalize the deal"
-      },
-      "contracts": {
-        "title": "Reviewing Papers and Signing Contracts",
-        "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
+      "userJourney": {
+        "title": "User Journey",
+        "subtitle": "Smart solutions for all your real estate needs under one roof",
+        "cards": {
+          "choosingProperty": {
+            "title": "Choosing the Right Property",
+            "description": "Browse and filter the best available options to find the property that accurately meets your needs"
+          },
+          "inspection": {
+            "title": "Inspection and Direct Communication",
+            "description": "Schedule appointments to inspect the property on-site and communicate directly with the owner to finalize the deal"
+          },
+          "contracts": {
+            "title": "Reviewing Papers and Signing Contracts",
+            "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
+          }
+        }
       }
-    }
-  }
     },
     "about": {
       "hero": {
@@ -236,7 +236,8 @@
         "subtitle": "Our legal support team is available to answer all your questions.",
         "buttonLabel": "Contact our legal team"
       }
-    },  "privacy": {
+    },
+    "privacy": {
       "hero": {
         "badge": "Legal Document",
         "title": "Privacy Policy",
