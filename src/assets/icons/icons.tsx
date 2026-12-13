@@ -13,4 +13,7 @@ export {
   Calendar as CalendarIcon,
   FileText as FileTextIcon,
   X as CloseIcon,
+  Eye as EyeIcon,
+  EyeOff as EyeOffIcon,
+  Check as CheckIcon,
 } from "lucide-react";
