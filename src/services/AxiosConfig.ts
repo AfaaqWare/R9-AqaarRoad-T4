@@ -11,6 +11,7 @@ const axiosInstance: AxiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use((config) => {
   const token = TokenService.getToken();
+    
   config.headers = config.headers ?? new axios.AxiosHeaders();
   if (token) config.headers.Authorization = `Bearer ${token}`;
   config.headers["Accept-Language"] = getApiLocale();
