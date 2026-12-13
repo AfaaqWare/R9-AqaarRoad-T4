@@ -126,6 +126,10 @@
         "mapAlt": "Map showing the selected location",
         "close": "Close"
       },
+      "specialDevelopers": {
+        "title": "Featured Developers",
+        "subtitle": "Our success partners and some of the largest real estate developers in Egypt"
+      },
       "userJourney": {
         "title": "User Journey",
         "subtitle": "Smart solutions for all your real estate needs under one roof",
