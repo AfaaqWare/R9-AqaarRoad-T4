@@ -42,11 +42,12 @@ export interface CategoryTab {
   readonly label: string;
 }
 
-export type UserJourneyKey = "choosingProperty" | "inspection" | "contracts" 
+export type UserJourneyKey = "choosingProperty" | "inspection" | "contracts";
 export interface UserJourneyType {
-  id:number;
+  id: number;
   key: UserJourneyKey;
-  icon:ElementType;
+  icon: ElementType;
+}
 // Terms and Conditions page types
 export type TermKey =
   | "acceptance"
