@@ -12,3 +12,10 @@ export interface ForgetPasswordRequest {
 export interface ForgetPasswordResponse {
     message: string
 }
+export interface ForgotPasswordEmailFormProps {
+  redirectTo?: string;
+}
+
+export interface ForgotPasswordFormValues {
+  email: string;
+}

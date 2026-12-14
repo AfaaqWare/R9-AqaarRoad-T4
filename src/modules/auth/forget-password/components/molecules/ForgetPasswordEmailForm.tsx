@@ -7,15 +7,10 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import InputForm from "@/shared/components/atoms/inputForm";
 import {Button} from "@/shared/components/ui/button";
+import { Text } from "@/shared/components/atoms/Text";
 import { useForgetPassword } from "@/modules/auth/hooks/useForgetPassword";
+import type {ForgotPasswordEmailFormProps,ForgotPasswordFormValues} from "@/modules/auth/types/forgetpassword"
 
-interface ForgotPasswordEmailFormProps {
-  redirectTo?: string;
-}
-
-interface ForgotPasswordFormValues {
-  email: string;
-}
 
 export default function ForgotPasswordEmailForm({
   redirectTo = "/auth/forget-password/step-two",
@@ -40,6 +35,7 @@ export default function ForgotPasswordEmailForm({
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isValid },
   } = useForm<ForgotPasswordFormValues>({
     resolver: yupResolver(schema),
@@ -57,6 +53,7 @@ export default function ForgotPasswordEmailForm({
             type: "success",
             text: res?.message || t("feedback.defaultSuccess"),
           });
+          reset()
           router.push(redirectTo);
         },
         onError: () => {
@@ -82,7 +79,7 @@ export default function ForgotPasswordEmailForm({
       />
 
       {errors.email && (
-        <p className="text-red-500 text-sm">{errors.email.message}</p>
+        <Text className="text-red-500 text-sm">{errors.email.message}</Text>
       )}
 
       <Button
@@ -94,7 +91,7 @@ export default function ForgotPasswordEmailForm({
       </Button>
 
       {feedback && (
-        <p
+        <Text
           className={
             feedback.type === "error"
               ? "text-red-500 text-sm"
@@ -102,7 +99,7 @@ export default function ForgotPasswordEmailForm({
           }
         >
           {feedback.text}
-        </p>
+        </Text>
       )}
     </form>
   );
