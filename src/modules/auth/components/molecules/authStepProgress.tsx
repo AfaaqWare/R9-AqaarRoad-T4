@@ -27,6 +27,7 @@ function StepProgress({ currentStep = 1 }: StepProgressProps) {
             <div key={item.id} className="flex items-center gap-2">
               <span
                 className={cn(
+                  
                   "size-10 rounded-full transition-colors",
                   isCompletedOrCurrent ? "ds-bg-blue-dark" : "ds-bg-primary-200"
                 )}
