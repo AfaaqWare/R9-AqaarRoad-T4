@@ -1,4 +1,5 @@
 // Home page types
+import { ElementType } from "react";
 export type CategoryId = "buy" | "rent" | "commercial" | "projects";
 
 export interface SearchFilters {
@@ -41,6 +42,12 @@ export interface CategoryTab {
   readonly label: string;
 }
 
+export type UserJourneyKey = "choosingProperty" | "inspection" | "contracts";
+export interface UserJourneyType {
+  id: number;
+  key: UserJourneyKey;
+  icon: ElementType;
+}
 // Terms and Conditions page types
 export type TermKey =
   | "acceptance"

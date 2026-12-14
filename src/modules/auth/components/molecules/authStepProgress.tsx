@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Text } from "@/shared/components/atoms/Text";
-import { ForgetPasswordStepData } from "../../utils/data";
-import { ForgetPasswordStep } from "../../../types/forgetpassword";
+import { ForgetPasswordStepData } from "@/modules/auth/utils/data";
+import { ForgetPasswordStep } from "../../types/forgetpassword";
 import { cn } from "@/lib/utils";
 
 interface StepProgressProps {

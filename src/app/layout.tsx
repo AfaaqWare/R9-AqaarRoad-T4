@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <DirectionProvider direction={direction}>
               {children}
             </DirectionProvider>
-            {/* <Footer /> */}
+            <Footer />
           </ReactQueryProvider>
         </NextIntlClientProvider>
       </body>
