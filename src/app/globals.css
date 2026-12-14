@@ -207,6 +207,37 @@
 @utility ds-text-error-notification {
   color: var(--color-error-notification);
 }
+  @utility ds-text-description {
+    color: var(--color-text-description);
+  }
+  @utility ds-text-header {
+    color: var(--color-text-dash);
+  }
+  @utility ds-text-white-alt {
+    color: var(--white-alt);
+  }
+  @utility ds-text-light {
+    color: var(--color-text-light);
+  }
+  @utility ds-text-error-notification {
+    color: var(--color-error-notification);
+  }
+}
+@utility ds-text-description {
+  color: var(--color-text-description);
+}
+@utility ds-text-header {
+  color: var(--color-text-dash);
+}
+@utility ds-text-white-alt {
+  color: var(--white-alt);
+}
+@utility ds-text-light {
+  color: var(--color-text-light);
+}
+@utility ds-text-error-notification {
+  color: var(--color-error-notification);
+}
 @utility ds-text-gold-darker {
   color: var(--gold-darker);
 }
