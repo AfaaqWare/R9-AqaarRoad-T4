@@ -1,11 +1,10 @@
-
 import { useTranslations } from "next-intl";
 
 // Components
 import { PrivacyContentLink } from "@/modules/guest/privacy/components/atoms/privacy-top-section";
 import {
-    PrivacyCommitmentCard,
-    PrivacyTopSectionMolecules,
+  PrivacyCommitmentCard,
+  PrivacyTopSectionMolecules,
 } from "@/modules/guest/privacy/components/molecules/privacy-top-section";
 
 // Assets
@@ -15,14 +14,14 @@ import rectangle from "@/assets/images/Rectangle.png";
 import { privacyTopics } from "@/modules/guest/utils/privacy-page.utils";
 
 export default function PrivacyTopSectionOrganisms() {
-    const t = useTranslations("guest.privacy");
+  const t = useTranslations("guest.privacy");
 
-    return (
-        <>
-            {/* Privacy Hero Section */}
-            <div
-                style={{ backgroundImage: `url(${rectangle.src})` }}
-                className="
+  return (
+    <>
+      {/* Privacy Hero Section */}
+      <div
+        style={{ backgroundImage: `url(${rectangle.src})` }}
+        className="
                     relative
                     flex
                     min-h-[300px]
@@ -35,32 +34,32 @@ export default function PrivacyTopSectionOrganisms() {
                     px-4
                     py-10
                 "
-            >
-                {/* Hero Content */}
-                <div className="relative z-10 w-full">
-                    <PrivacyTopSectionMolecules />
-                </div>
-            </div>
+      >
+        {/* Hero Content */}
+        <div className="relative z-10 w-full">
+          <PrivacyTopSectionMolecules />
+        </div>
+      </div>
 
-            {/* Privacy Document Content Section */}
-            <div
-                className="
+      {/* Privacy Document Content Section */}
+      <div
+        className="
                     w-full
                     ds-bg
                     py-[40px] sm:py-[56px]
                 "
-            >
-                <div
-                    className="
+      >
+        <div
+          className="
                         mx-auto
                         w-full
                         max-w-[824px]
                         px-[16px]
                     "
-                >
-                    {/* Document Contents Title */}
-                    <h2
-                        className="
+        >
+          {/* Document Contents Title */}
+          <h2
+            className="
                             mb-[28px]
                             text-right
                             text-[22px] sm:text-[24px]
@@ -68,38 +67,33 @@ export default function PrivacyTopSectionOrganisms() {
                             ds-text-blue-dark
                             font-heading
                         "
-                    >
-                        {t("contents.title")}
-                    </h2>
+          >
+            {t("contents.title")}
+          </h2>
 
-                    {/* Privacy Topics Links */}
-                    <div
-                        className="
+          {/* Privacy Topics Links */}
+          <div
+            className="
                             grid
                             grid-cols-1
                             sm:grid-cols-2
                             lg:grid-cols-4
                             gap-[16px] sm:gap-[20px]
                         "
-                    >
-                        {privacyTopics.map((topic) => (
-                            <PrivacyContentLink
-                                key={topic.id}
-                                href={`#${topic.id}`}
-                            >
-                                <p className="text-s">
-                                    {t(`topics.${topic.key}`)}
-                                </p>
-                            </PrivacyContentLink>
-                        ))}
-                    </div>
+          >
+            {privacyTopics.map((topic) => (
+              <PrivacyContentLink key={topic.id} href={`#${topic.id}`}>
+                <p className="text-s">{t(`topics.${topic.key}`)}</p>
+              </PrivacyContentLink>
+            ))}
+          </div>
 
-                    {/* Privacy Commitment Card */}
-                    <div className="mt-[70px] bg-comment rounded-xl shadow-xs sm:mt-[64px]">
-                        <PrivacyCommitmentCard />
-                    </div>
-                </div>
-            </div>
-        </>
-    );
+          {/* Privacy Commitment Card */}
+          <div className="mt-[70px] bg-comment rounded-xl shadow-xs sm:mt-[64px]">
+            <PrivacyCommitmentCard />
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }

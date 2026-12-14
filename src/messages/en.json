@@ -75,6 +75,23 @@
       "confirmPasswordRequired": "Password confirmation is required",
       "passwordsMismatch": "Passwords do not match",
       "acceptTermsRequired": "You must confirm the information above"
+    },
+    "otp": {
+      "step": "Step {current} of {total}",
+      "title": "Enter verification code",
+      "description": "We sent a {length}-digit code to your registered contact details.",
+      "noCode": "Didn't get the code?",
+      "resendIn": "Resend in {time}",
+      "resend": "Resend code",
+      "submit": "Verify code",
+      "verifying": "Verifying...",
+      "changeContact": "Change email or phone number",
+      "errors": {
+        "verify": "We couldn't verify the code. Try again.",
+        "resend": "We couldn't send the code. Try again.",
+        "tooMany": "Too many attempts. Please wait a moment and try again.",
+        "missingEmail": "We couldn't find your email. Please go back and sign up again."
+      }
     }
   },
   "site": {
@@ -99,7 +116,7 @@
       "backHome": "Back to home"
     }
   },
-  
+
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -126,24 +143,24 @@
         "mapAlt": "Map showing the selected location",
         "close": "Close"
       },
-        "userJourney": {
-    "title": "User Journey",
-    "subtitle": "Smart solutions for all your real estate needs under one roof",
-    "cards": {
-      "choosingProperty": {
-        "title": "Choosing the Right Property",
-        "description": "Browse and filter the best available options to find the property that accurately meets your needs"
-      },
-      "inspection": {
-        "title": "Inspection and Direct Communication",
-        "description": "Schedule appointments to inspect the property on-site and communicate directly with the owner to finalize the deal"
-      },
-      "contracts": {
-        "title": "Reviewing Papers and Signing Contracts",
-        "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
+      "userJourney": {
+        "title": "User Journey",
+        "subtitle": "Smart solutions for all your real estate needs under one roof",
+        "cards": {
+          "choosingProperty": {
+            "title": "Choosing the Right Property",
+            "description": "Browse and filter the best available options to find the property that accurately meets your needs"
+          },
+          "inspection": {
+            "title": "Inspection and Direct Communication",
+            "description": "Schedule appointments to inspect the property on-site and communicate directly with the owner to finalize the deal"
+          },
+          "contracts": {
+            "title": "Reviewing Papers and Signing Contracts",
+            "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
+          }
+        }
       }
-    }
-  }
     },
     "about": {
       "hero": {
@@ -207,7 +224,8 @@
         "subtitle": "Our legal support team is available to answer all your questions.",
         "buttonLabel": "Contact our legal team"
       }
-    },  "privacy": {
+    },
+    "privacy": {
       "hero": {
         "badge": "Legal Document",
         "title": "Privacy Policy",
