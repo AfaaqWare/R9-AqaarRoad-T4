@@ -346,6 +346,31 @@
         "email": "privacy@aqarroad.com"
       }
     }
+  },
+   "privacyPage": {
+    "hero": {
+      "badge": "Legal Document",
+      "title": "Privacy Policy",
+      "subtitle": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
+      "lastUpdated": "Last updated: January 2026"
+    },
+    "contents": {
+      "sectionTitle": "Document Contents"
+    },
+    "cards": {
+      "item1": "Data We Collect",
+      "item2": "How We Use Your Data",
+      "item3": "Data Sharing",
+      "item4": "Data Protection and Security",
+      "item5": "Your Rights Regarding Your Data",
+      "item6": "Cookies",
+      "item7": "Data We Collect",
+      "item8": "Data Retention Period"
+    },
+    "commitment": {
+      "title": "Our Commitment to Your Privacy",
+      "description": "Your privacy is not just a legal obligation for us — it is a core principle in how we operate. We do not sell or share your data except as expressly stated in this policy."
+    }
   }
 
 }
