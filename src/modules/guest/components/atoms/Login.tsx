@@ -6,7 +6,7 @@ function Login() {
       <Button className="bg-white text-[12px] md:text-[14px]">
         تسجيل الدخول
       </Button>
-      <Button className=" text-[#EBEBEB] bg-[#B9A666] py-2 px-4 text-[12px] md:text-[14px] ">
+      <Button className="hidden text-[#EBEBEB] bg-[#B9A666] py-2 px-4 text-[12px] sm:inline-flex md:text-[14px] ">
         + أضف عقار
       </Button>
     </div>

@@ -19,6 +19,10 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         "gold-outline":
           "border-primary bg-background text-(--color-text-title) hover:bg-primary aria-expanded:bg-primary",
+        chip:
+          "border-[0.5px] ds-bg-surface-light text-secondary hover:ds-bg-surface-light-hover hover:ds-text-light  aria-pressed:border-primary aria-pressed:bg-secondary aria-pressed:ds-text-light aria-pressed:hover:bg-secondary",
+         "icon-soft":
+          "ds-bg-surface-light ds-text-error-notification hover:ds-bg-surface-light-hover",
       },
       size: {
         default:
@@ -33,6 +37,8 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        chip: "h-11.5 rounded-(--radius-xl) px-4.5 py-1.75 text-(length:--text-body-lg) leading-[1.1] font-bold",
+        "icon-xl": "size-11 rounded-(--radius-control) [&_svg:not([class*='size-'])]:size-6",
         
       },
     },
@@ -57,5 +63,6 @@ function Button({
     />
   )
 }
+
 
 export { Button, buttonVariants }

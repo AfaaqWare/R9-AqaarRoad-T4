@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/shared/components/ui/button";
 
 export function AboutContactSection() {
-  const t = useTranslations("about.contactSection");
+  const t = useTranslations("guest.about.contactSection");
 
   return (
     <section className="ds-bg-form w-full py-10 md:py-16">

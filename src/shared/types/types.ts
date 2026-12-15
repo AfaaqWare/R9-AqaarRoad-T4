@@ -1,0 +1,53 @@
+import type { ReactNode } from "react"
+
+export type TextElement = "p" | "span" | "div"
+
+export type UserProfileSummary = {
+  name: string
+  initial: string
+  verifiedLabel: string
+  avatarUrl: string
+}
+
+// Property
+export type PropertyType = "apartment" | "villa" | "office"
+
+import type { ComponentType, SVGProps } from "react"
+
+
+export type PricePeriod = "sale" | "monthly" | "yearly"
+
+export type Property = {
+  id: string
+  title: string
+  type: PropertyType
+  imageUrl: string
+  location: { area: string; city: string }
+  price: number
+  pricePeriod: PricePeriod
+  bedrooms: number
+  bathrooms: number
+  areaSqm: number
+  isVerified: boolean
+  isFavorite: boolean
+}
+
+
+
+export type PropertySpecProps = {
+  icon: ComponentType<SVGProps<SVGSVGElement>>
+  label: string
+}
+
+
+// EmptyState
+export type EmptyStateVariant = "default" | "bordered"
+
+export type EmptyStateProps = {
+  variant?: EmptyStateVariant
+  icon?: ComponentType<SVGProps<SVGSVGElement>>
+  title?: string
+  message?: string
+  action?: ReactNode
+  className?: string
+}

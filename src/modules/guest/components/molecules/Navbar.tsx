@@ -2,6 +2,7 @@ import React from "react";
 import NavLogo from "../atoms/NavLogo";
 import Login from "../atoms/Login";
 import NavContent from "../atoms/NavContent";
+import LocaleSwitcher from "@/shared/components/molecules/LocaleSwitcher";
 
 function Navbar() {
   return (
@@ -9,7 +10,10 @@ function Navbar() {
       <div className="mx-auto flex h-16 items-center  px-4 sm:px-6 lg:px-20">
         <NavLogo />
         <NavContent />
-        <Login />
+        <div className="flex items-center gap-2">
+          <LocaleSwitcher />
+          <Login />
+        </div>
       </div>
     </header>
   );

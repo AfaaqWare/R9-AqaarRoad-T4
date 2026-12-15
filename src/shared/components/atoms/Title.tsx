@@ -4,10 +4,13 @@ import { cn } from "@/lib/utils"
 
 const titleVariants = cva("font-bold", {
   variants: {
-    size: {
+   
+     size: {
       md: "text-(length:--title-md) leading-(--leading-title)",
-      sm: "text-(length:--title-xs) leading-[1.1]",
+      sm: "text-(length:--title-sm) leading-(--leading-title)",
+      xs: "text-(length:--title-xs) leading-[1.1]",
     },
+  
     tone: {
       default: "text-(--color-text-title)",
     },

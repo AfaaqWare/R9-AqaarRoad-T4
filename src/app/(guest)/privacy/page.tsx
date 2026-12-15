@@ -1,13 +1,15 @@
 import PrivacyCommitmentCard from "@/modules/guest/privacy/components/organisms/privacyCommitmentCard";
 import PrivacyHeroSection from "@/modules/guest/privacy/components/organisms/privacyHeroSection";
 import PrivacyTablesSection from "@/modules/guest/privacy/components/organisms/privacyTablesSection";
-function PrivacyPage () {
+import { PrivacyBottomSection } from "@/modules/guest/privacy/components/organisms/PrivacyBottomSection";
+
+export default function PrivacyPage () {
     return (
-        <div>
+        <main className="ds-bg-form flex-1">
             <PrivacyHeroSection/>
             <PrivacyTablesSection/>
             <PrivacyCommitmentCard/>
-        </div>
+            <PrivacyBottomSection />
+        </main>
     )
 }
-export default PrivacyPage
