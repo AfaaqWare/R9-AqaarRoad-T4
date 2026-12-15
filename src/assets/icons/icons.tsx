@@ -17,4 +17,12 @@ export {
   EyeOff as EyeOffIcon,
   Check as CheckIcon,
   ChevronDown as ChevronDownIcon,
+  Search,
+  Send,
+  Camera,
+  Smile,
+  PlusCircle,
+  Play,
+  Pause,
+  CheckCheck,
 } from "lucide-react";
