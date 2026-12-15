@@ -112,7 +112,7 @@ export default function HeroSection({
   void handleDismissFeedback;
 
   return (
-    <div className="bg-background text-foreground ds-transition selection:bg-primary/30 min-h-screen font-sans">
+    <div className="bg-background text-foreground ds-transition font-sans selection:bg-(--gold-normal)/30">
       {/* Hero Section Wrapper */}
       <section aria-label={t("sectionAriaLabel")} className="relative w-full pb-28 sm:pb-32">
         {/* Background Image & Twilight Atmospheric Overlay */}
