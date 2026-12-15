@@ -24,10 +24,7 @@ export function PasswordStrengthBar({
       <span className="shrink-0 text-[11px] font-medium ds-text-primary-brand sm:text-xs">
         {label}
       </span>
-      <div
-        aria-hidden="true"
-        className="grid flex-1 grid-cols-4 gap-2"
-      >
+      <div aria-hidden="true" className="grid flex-1 grid-cols-4 gap-2">
         {STRENGTH_CHECKS.map((_, index) => {
           const isActive = index < score;
           return (

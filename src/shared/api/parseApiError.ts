@@ -1,44 +1,17 @@
 import { isAxiosError } from "axios";
-import apiClient from "@/services/ApiClient";
-import { getApiErrorMessage } from "@/shared/utils/getApiErrorMessage";
 import type {
   AspNetProblemDetails,
-  ParsedRegisterError,
-  RegisterFormValues,
-  RegisterRequestDto,
-  RegisterResponseDto,
-} from "@/modules/auth/types/auth.types";
-
-const AUTH_ENDPOINTS = {
-  register: "/api/Auth/register",
-} as const;
-
-// Maps case-insensitive ASP.NET Core DTO keys to client form field names.
-const REGISTER_FIELD_MAP: Record<string, keyof RegisterFormValues> = {
-  username: "userName",
-  email: "email",
-  password: "password",
-  confirmpassword: "confirmPassword",
-  firstname: "firstName",
-  lastname: "lastName",
-  phonenumber: "phoneNumber",
-  nationalid: "nationalId",
-  role: "role",
-};
-
-/** Submits a new user registration request to the Auth API. */
-export function registerUser(
-  payload: RegisterRequestDto,
-): Promise<RegisterResponseDto> {
-  return apiClient.post<RegisterResponseDto>(AUTH_ENDPOINTS.register, payload);
-}
+  ParsedApiError,
+} from "@/shared/types/api-error-response";
+import { getApiErrorMessage } from "@/shared/utils/getApiErrorMessage";
 
 /** Extracts field-level validation errors and a top-level message from an API error. */
-export function parseRegisterApiError(
+export function parseApiError<TField extends string = string>(
   error: unknown,
   fallbackMessage: string,
-): ParsedRegisterError {
-  const fieldErrors: Partial<Record<keyof RegisterFormValues, string>> = {};
+  fieldMap: Partial<Record<string, TField>> = {},
+): ParsedApiError<TField> {
+  const fieldErrors: Partial<Record<TField, string>> = {};
   const unmappedMessages: string[] = [];
 
   if (isAxiosError<AspNetProblemDetails>(error)) {
@@ -49,7 +22,7 @@ export function parseRegisterApiError(
         const message = Array.isArray(rawValue) ? rawValue.join(" ") : rawValue;
         if (typeof message !== "string" || !message.trim()) continue;
 
-        const mappedField = REGISTER_FIELD_MAP[rawKey.toLowerCase()];
+        const mappedField = fieldMap[rawKey.toLowerCase()];
         if (mappedField) {
           fieldErrors[mappedField] = message;
         } else {

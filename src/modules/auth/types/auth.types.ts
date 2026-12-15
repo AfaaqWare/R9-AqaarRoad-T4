@@ -27,22 +27,6 @@ export interface RegisterResponseDto {
   message: string;
 }
 
-/** ASP.NET Core ProblemDetails / ValidationProblemDetails error payload. */
-export interface AspNetProblemDetails {
-  type?: string | null;
-  title?: string | null;
-  status?: number | string | null;
-  detail?: string | null;
-  instance?: string | null;
-  errors?: Record<string, string[] | string>;
-}
-
-/** Structured result returned after parsing a registration API failure. */
-export interface ParsedRegisterError {
-  fieldErrors: Partial<Record<keyof RegisterFormValues, string>>;
-  formMessage: string | null;
-}
-
 /** Options accepted by the `useRegister` hook. */
 export interface UseRegisterOptions {
   defaultRole?: UserRole;
@@ -50,10 +34,6 @@ export interface UseRegisterOptions {
 }
 
 export type AuthLabelProps = ComponentProps<"label">;
-
-export interface AuthInputProps extends ComponentProps<"input"> {
-  hasError?: boolean;
-}
 
 export interface AuthErrorMessageProps {
   message?: string | null;
@@ -67,14 +47,14 @@ export interface PasswordStrengthBarProps {
   className?: string;
 }
 
-export interface AuthFormFieldProps extends AuthInputProps {
+export interface AuthFormFieldProps extends ComponentProps<"input"> {
   id: string;
   label: string;
   error?: string;
   containerClassName?: string;
 }
 
-export interface PhoneNumberFieldProps extends AuthInputProps {
+export interface PhoneNumberFieldProps extends ComponentProps<"input"> {
   id: string;
   label: string;
   countryCodeAriaLabel: string;
@@ -82,7 +62,7 @@ export interface PhoneNumberFieldProps extends AuthInputProps {
   error?: string;
 }
 
-export interface PasswordFieldProps extends Omit<AuthInputProps, "type"> {
+export interface PasswordFieldProps extends Omit<ComponentProps<"input">, "type"> {
   id: string;
   label: string;
   showLabel: string;
@@ -109,3 +89,24 @@ export interface SocialAuthSectionProps {
   hasAccountPrompt: string;
   loginLabel: string;
 }
+
+export type RegisterValidationKey =
+  | "firstNameRequired"
+  | "lastNameRequired"
+  | "usernameRequired"
+  | "emailRequired"
+  | "emailInvalid"
+  | "phoneRequired"
+  | "nationalIdRequired"
+  | "nationalIdInvalid"
+  | "passwordRequired"
+  | "passwordMinRegister"
+  | "passwordUppercase"
+  | "passwordLowercase"
+  | "passwordSpecial"
+  | "confirmPasswordRequired"
+  | "passwordsMismatch"
+  | "roleRequired"
+  | "acceptTermsRequired";
+
+export type RegisterValidationTranslator = (key: RegisterValidationKey) => string;

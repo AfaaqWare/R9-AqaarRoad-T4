@@ -7,15 +7,16 @@ import { AuthErrorMessage } from "@/modules/auth/components/atoms/AuthErrorMessa
 import { AuthFormField } from "@/modules/auth/components/molecules/AuthFormField";
 import { PasswordField } from "@/modules/auth/components/molecules/PasswordField";
 import { PhoneNumberField } from "@/modules/auth/components/molecules/PhoneNumberField";
-import { RoleSelectorField } from "@/modules/auth/components/molecules/RoleSelectorField";
 import { SocialAuthSection } from "@/modules/auth/components/molecules/SocialAuthSection";
-import { useRegister } from "@/modules/auth/hooks/useRegister";
+import { RoleSelectorField } from "@/modules/auth/register/components/molecules/RoleSelectorField";
+import { useRegisterForm } from "@/modules/auth/register/hooks/useRegisterForm";
 import { Button } from "@/shared/components/ui/button";
 
-// Renders the complete registration form integrated with useRegister and design tokens.
+// Renders the complete registration form integrated with useRegisterForm and design tokens.
 export function RegisterForm() {
   const t = useTranslations("auth.register");
-  const { form, onSubmit, isPending, isSuccess, data, apiError } = useRegister();
+  const { form, onSubmit, isPending, isSuccess, data, apiError } =
+    useRegisterForm();
 
   const {
     register,

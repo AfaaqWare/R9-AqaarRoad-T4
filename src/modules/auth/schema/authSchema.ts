@@ -1,26 +1,9 @@
 import * as yup from "yup";
-import type { RegisterFormValues, UserRole } from "@/modules/auth/types/auth.types";
-
-export type RegisterValidationKey =
-  | "firstNameRequired"
-  | "lastNameRequired"
-  | "usernameRequired"
-  | "emailRequired"
-  | "emailInvalid"
-  | "phoneRequired"
-  | "nationalIdRequired"
-  | "nationalIdInvalid"
-  | "passwordRequired"
-  | "passwordMinRegister"
-  | "passwordUppercase"
-  | "passwordLowercase"
-  | "passwordSpecial"
-  | "confirmPasswordRequired"
-  | "passwordsMismatch"
-  | "roleRequired"
-  | "acceptTermsRequired";
-
-export type RegisterValidationTranslator = (key: RegisterValidationKey) => string;
+import type {
+  RegisterFormValues,
+  RegisterValidationTranslator,
+  UserRole,
+} from "@/modules/auth/types/auth.types";
 
 /** Creates the localized Yup validation schema for the registration form. */
 export function createRegisterSchema(

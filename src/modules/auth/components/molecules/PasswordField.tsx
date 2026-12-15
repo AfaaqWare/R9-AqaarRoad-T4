@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { EyeIcon, EyeOffIcon } from "@/assets/icons/icons";
+import { cn } from "@/lib/utils";
 import { AuthErrorMessage } from "@/modules/auth/components/atoms/AuthErrorMessage";
-import { AuthInput } from "@/modules/auth/components/atoms/AuthInput";
 import { AuthLabel } from "@/modules/auth/components/atoms/AuthLabel";
-import { PasswordStrengthBar } from "@/modules/auth/components/atoms/PasswordStrengthBar";
+import InputForm from "@/modules/auth/components/atoms/InputForm";
+import { PasswordStrengthBar } from "@/modules/auth/register/components/atoms/PasswordStrengthBar";
 import type { PasswordFieldProps } from "@/modules/auth/types/auth.types";
 
 export function PasswordField({
@@ -17,6 +18,7 @@ export function PasswordField({
   strengthLabel,
   strengthPassword = "",
   showStrength = false,
+  className,
   ...inputProps
 }: PasswordFieldProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -26,11 +28,15 @@ export function PasswordField({
       <AuthLabel htmlFor={id}>{label}</AuthLabel>
 
       <div className="relative">
-        <AuthInput
+        <InputForm
           id={id}
           type={isVisible ? "text" : "password"}
-          hasError={Boolean(error)}
-          className="pe-11"
+          aria-invalid={Boolean(error) || undefined}
+          className={cn(
+            "h-11 w-full border-transparent ps-4 pe-11 py-0 md:h-11 md:w-full",
+            error && "ds-border-error focus:ds-border-error",
+            className,
+          )}
           {...inputProps}
         />
 
