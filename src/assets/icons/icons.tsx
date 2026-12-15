@@ -13,4 +13,12 @@ export {
   Calendar as CalendarIcon,
   FileText as FileTextIcon,
   X as CloseIcon,
+  Search,
+  Send,
+  Camera,
+  Smile,
+  PlusCircle,
+  Play,
+  Pause,
+  CheckCheck,
 } from "lucide-react";

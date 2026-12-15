@@ -522,5 +522,29 @@
       "area": "{value}م²",
       "specsLabel": "مواصفات العقار"
     }
+  },
+  "profile": {
+    "verifiedAccount": "حساب موثق",
+    "tabs": {
+      "messages": "الرسائل",
+      "notifications": "الإشعارات"
+    }
+  },
+  "messages": {
+    "now": "الآن",
+    "conversationsListAriaLabel": "قائمة المحادثات",
+    "searchLabel": "بحث في المحادثات",
+    "searchPlaceholder": "بحث...",
+    "noResults": "لا توجد محادثات مطابقة لنتائج البحث.",
+    "chatWindowAriaLabel": "نافذة المحادثة",
+    "defaultUserAlt": "المستخدم",
+    "pauseAudioAriaLabel": "إيقاف الرسالة الصوتية",
+    "playAudioAriaLabel": "تشغيل الرسالة الصوتية",
+    "addAttachmentAriaLabel": "إضافة مرفق",
+    "messageInputLabel": "اكتب رسالتك هنا",
+    "messageInputPlaceholder": "اكتب رسالتك هنا...",
+    "insertEmojiAriaLabel": "إدراج رمز تعبيري",
+    "attachImageAriaLabel": "إرفاق صورة",
+    "sendMessageAriaLabel": "إرسال الرسالة"
   }
 }

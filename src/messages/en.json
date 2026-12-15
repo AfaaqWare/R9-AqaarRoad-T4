@@ -411,5 +411,132 @@
         "description": "Your privacy is not just a legal obligation for us — it is a core principle in how we operate. We do not sell or share your data except as expressly stated in this policy."
       }
     }
+  },
+  "favorites": {
+    "meta": {
+      "title": "Favorites"
+    },
+    "title": "Favorites",
+    "filtersLabel": "Filter by property type",
+    "filters": {
+      "all": "All",
+      "apartment": "Apartments",
+      "villa": "Villas",
+      "office": "Offices"
+    },
+    "count": "<number>{count}</number> results",
+    "noResults": "No results found",
+    "empty": {
+      "title": "No saved properties yet",
+      "description": "Save the properties you like to find them again easily.",
+      "cta": "Browse properties"
+    }
+  },
+
+  "properties": {
+    "propertyCard": {
+      "verified": "Verified",
+      "favorite": "Save {title} to favorites",
+      "price": "{period, select, yearly {EGP {amount} / year} monthly {EGP {amount} / month} other {EGP {amount}}}",
+      "bedrooms": "{count, plural, one {# room} other {# rooms}}",
+      "bathrooms": "{count, plural, one {# bath} other {# baths}}",
+      "area": "{value} m²",
+      "specsLabel": "Property details"
+    }
+  },
+  "privacy": {
+    "bottomSection": {
+      "items": {
+        "collectedData": {
+          "title": "Data We Collect",
+          "body": "We collect basic information you provide when creating an account or contacting us, along with usage data needed to improve your experience."
+        },
+        "dataUsage": {
+          "title": "How We Use Your Data",
+          "body": "We use your data to provide real estate services, improve platform quality, and fulfill your requests accurately and securely."
+        },
+        "dataSharing": {
+          "title": "Data Sharing",
+          "body": "We do not sell your personal data to third parties, and only share it when necessary to operate the service or comply with law."
+        },
+        "dataSecurity": {
+          "title": "Data Protection & Security",
+          "body": "We apply technical and organizational safeguards to protect your data against unauthorized access, alteration, or loss."
+        },
+        "yourRights": {
+          "title": "Your Rights Over Your Data",
+          "body": "You have the right to access, update, request a copy of, or request deletion of your personal data under our policies."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "We use cookies to remember language and session preferences and improve page responsiveness."
+        },
+        "dataRetention": {
+          "title": "Data Retention Period",
+          "body": "We retain data while your account is active or for as long as needed to fulfill the purposes outlined in this policy."
+        }
+      },
+      "rights": {
+        "title": "Exercise Your Data Rights",
+        "description": "You can request access to, correction of, or deletion of your data at any time. Our team responds to all requests within 72 hours.",
+        "requestCopy": "Request a copy of my data",
+        "deleteData": "Request data deletion",
+        "copyRequested": "Your request for a data copy has been recorded; our team will respond within 72 hours.",
+        "deleteRequested": "Your data deletion request has been recorded; our team will review it within 72 hours."
+      },
+      "contact": {
+        "label": "For inquiries regarding the privacy policy",
+        "email": "privacy@aqarroad.com"
+      }
+    }
+  },
+  "privacyPage": {
+    "hero": {
+      "badge": "Legal Document",
+      "title": "Privacy Policy",
+      "subtitle": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
+      "lastUpdated": "Last updated: January 2026"
+    },
+    "contents": {
+      "sectionTitle": "Document Contents"
+    },
+    "cards": {
+      "item1": "Data We Collect",
+      "item2": "How We Use Your Data",
+      "item3": "Data Sharing",
+      "item4": "Data Protection and Security",
+      "item5": "Your Rights Regarding Your Data",
+      "item6": "Cookies",
+      "item7": "Data We Collect",
+      "item8": "Data Retention Period"
+    },
+    "commitment": {
+      "title": "Our Commitment to Your Privacy",
+      "description": "Your privacy is not just a legal obligation for us — it is a core principle in how we operate. We do not sell or share your data except as expressly stated in this policy."
+    }
+  },
+  "profile": {
+    "verifiedAccount": "Verified Account",
+    "tabs": {
+      "messages": "Messages",
+      "notifications": "Notifications"
+    }
+  },
+  "messages": {
+    "now": "Now",
+    "conversationsListAriaLabel": "Conversations list",
+    "searchLabel": "Search conversations",
+    "searchPlaceholder": "Search...",
+    "noResults": "No conversations match your search.",
+    "chatWindowAriaLabel": "Chat window",
+    "defaultUserAlt": "User",
+    "pauseAudioAriaLabel": "Pause voice message",
+    "playAudioAriaLabel": "Play voice message",
+    "addAttachmentAriaLabel": "Add attachment",
+    "messageInputLabel": "Write your message here",
+    "messageInputPlaceholder": "Write your message here...",
+    "insertEmojiAriaLabel": "Insert emoji",
+    "attachImageAriaLabel": "Attach image",
+    "sendMessageAriaLabel": "Send message"
   }
 }
