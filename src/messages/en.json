@@ -19,6 +19,8 @@
       "title": "Welcome Back",
       "subtitle": "Log in to access your account and continue your journey to find your ideal home",
       "phoneLabel": "Phone Number",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "user@example.com",
       "countryCodeAria": "Country code +20",
       "passwordLabel": "Password",
       "showPassword": "Show password",
@@ -38,6 +40,17 @@
       "subtitle": "Create your account now and explore a wide variety of properties easily and safely",
       "usernameLabel": "Create a New Account",
       "usernamePlaceholder": "Username",
+      "firstNameLabel": "First Name",
+      "firstNamePlaceholder": "First name",
+      "lastNameLabel": "Last Name",
+      "lastNamePlaceholder": "Last name",
+      "roleLabel": "Account Type",
+      "roles": {
+        "Buyer": "Buyer",
+        "Seller": "Seller",
+        "Broker": "Broker",
+        "Developer": "Developer"
+      },
       "nationalIdLabel": "National ID",
       "nationalIdPlaceholder": "As shown on your ID card",
       "emailLabel": "Email Address",
@@ -74,7 +87,39 @@
       "emailInvalid": "Please enter a valid email address",
       "confirmPasswordRequired": "Password confirmation is required",
       "passwordsMismatch": "Passwords do not match",
-      "acceptTermsRequired": "You must confirm the information above"
+      "acceptTermsRequired": "You must confirm the information above",
+      "firstNameRequired": "First name is required",
+      "lastNameRequired": "Last name is required",
+      "roleRequired": "Account type is required",
+      "tokenRequired": "Reset code is required"
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your email address and we will send you a reset code",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "user@example.com",
+      "submit": "Send Reset Code",
+      "submitting": "Sending...",
+      "successMessage": "If an account exists with this email, a reset code has been sent.",
+      "backToLogin": "Back to Log In",
+      "resetTitle": "Reset Password",
+      "resetSubtitle": "Enter the reset code and your new password",
+      "tokenLabel": "Reset Code",
+      "tokenPlaceholder": "Enter the code sent to your email",
+      "newPasswordLabel": "New Password",
+      "resetSubmit": "Reset Password",
+      "resetSubmitting": "Resetting...",
+      "resetSuccess": "Your password has been reset successfully. You can now log in."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "invalidCredentials": "Invalid email or password.",
+      "conflict": "An account with these details already exists.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    },
+    "success": {
+      "login": "Logged in successfully.",
+      "register": "Account created successfully. You can now log in."
     }
   },
   "site": {

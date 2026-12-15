@@ -19,6 +19,8 @@
       "title": "مرحبا بعودتك",
       "subtitle": "سجل دخول للوصول إلي حسابك و إستكمال رحلتك عن منزلك المثالي",
       "phoneLabel": "رقم الهاتف",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "user@example.com",
       "countryCodeAria": "كود الدولة +20",
       "passwordLabel": "كلمة المرور",
       "showPassword": "إظهار كلمة المرور",
@@ -38,6 +40,17 @@
       "subtitle": "أنشئ حسابك الآن و استكشف العديد من العقارات المتنوعة بسهولة و أمان",
       "usernameLabel": "إنشاء حساب جديد",
       "usernamePlaceholder": "اسم المستخدم",
+      "firstNameLabel": "الاسم الأول",
+      "firstNamePlaceholder": "الاسم الأول",
+      "lastNameLabel": "اسم العائلة",
+      "lastNamePlaceholder": "اسم العائلة",
+      "roleLabel": "نوع الحساب",
+      "roles": {
+        "Buyer": "مشتري",
+        "Seller": "بائع",
+        "Broker": "وسيط عقاري",
+        "Developer": "مطور عقاري"
+      },
       "nationalIdLabel": "الرقم القومي",
       "nationalIdPlaceholder": "كما هو موضح بالبطاقة",
       "emailLabel": "البريد الإلكتروني",
@@ -74,7 +87,39 @@
       "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
       "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
       "passwordsMismatch": "كلمتا المرور غير متطابقتين",
-      "acceptTermsRequired": "يجب الموافقة على البيانات الموجودة أعلاه"
+      "acceptTermsRequired": "يجب الموافقة على البيانات الموجودة أعلاه",
+      "firstNameRequired": "الاسم الأول مطلوب",
+      "lastNameRequired": "اسم العائلة مطلوب",
+      "roleRequired": "نوع الحساب مطلوب",
+      "tokenRequired": "رمز الاستعادة مطلوب"
+    },
+    "forgotPassword": {
+      "title": "استعادة كلمة المرور",
+      "subtitle": "أدخل بريدك الإلكتروني وسنرسل لك رمز استعادة كلمة المرور",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "user@example.com",
+      "submit": "إرسال رمز الاستعادة",
+      "submitting": "جاري الإرسال...",
+      "successMessage": "إذا كان هناك حساب مرتبط بهذا البريد، فقد تم إرسال رمز الاستعادة.",
+      "backToLogin": "العودة لتسجيل الدخول",
+      "resetTitle": "تعيين كلمة مرور جديدة",
+      "resetSubtitle": "أدخل رمز الاستعادة وكلمة المرور الجديدة",
+      "tokenLabel": "رمز الاستعادة",
+      "tokenPlaceholder": "أدخل الرمز المرسل إلى بريدك",
+      "newPasswordLabel": "كلمة المرور الجديدة",
+      "resetSubmit": "تحديث كلمة المرور",
+      "resetSubmitting": "جاري التحديث...",
+      "resetSuccess": "تم تحديث كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن."
+    },
+    "errors": {
+      "generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "conflict": "يوجد حساب مسجل بهذه البيانات بالفعل.",
+      "tooManyRequests": "طلبات كثيرة جداً. يرجى الانتظار قليلاً والمحاولة مرة أخرى."
+    },
+    "success": {
+      "login": "تم تسجيل الدخول بنجاح.",
+      "register": "تم إنشاء الحساب بنجاح. يمكنك تسجيل الدخول الآن."
     }
   },
   "site": {
