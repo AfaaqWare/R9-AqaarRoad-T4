@@ -75,6 +75,9 @@
 @utility ds-bg-blue-light-hover {
   background-color: var(--blue-light-hover);
 }
+@utility ds-bg-blue-badge {
+  background-color: var(--blue-light-badge);
+}
 
 @utility ds-bg-gold-light-hover {
   background-color: var(--gold-light-hover);
