@@ -2,10 +2,17 @@ import type { ReactNode } from "react"
 
 export type TextElement = "p" | "span" | "div"
 
+export type UserProfileSummary = {
+  name: string
+  initial: string
+  verifiedLabel: string
+  avatarUrl: string
+}
+
 // Property
 export type PropertyType = "apartment" | "villa" | "office"
 
-import type { ComponentProps, ComponentType, SVGProps } from "react"
+import type { ComponentType, SVGProps } from "react"
 
 
 export type PricePeriod = "sale" | "monthly" | "yearly"
@@ -25,13 +32,7 @@ export type Property = {
   isFavorite: boolean
 }
 
-// PropertyCard
-export type PropertyCardProps = Omit<ComponentProps<"div">, "children"| "property"> & {
-  property: Property
-  href: string
-  onFavoriteToggle?: (propertyId: string) => void
-  imageSizes?: string
-}
+
 
 export type PropertySpecProps = {
   icon: ComponentType<SVGProps<SVGSVGElement>>

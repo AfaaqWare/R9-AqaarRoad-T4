@@ -1,3 +1,5 @@
+
+ import UserJourney from "@/modules/guest/home/components/organisms/userjourney";
 import { MapSearchSection } from "@/modules/guest/home/components/organisms/MapSearchSection";
 import { SpecialDevelopersSec } from "@/modules/guest/components/organisms/SpecialDevelopersSec";
 import ReviewSection from "@/modules/guest/components/organisms/ReviewSection";
@@ -8,6 +10,7 @@ export default function Home() {
   return (
     <main>
       <HeroSection />
+        <UserJourney/>
       <MapSearchSection />
       <SpecialDevelopersSec />
       <ReviewSection />
