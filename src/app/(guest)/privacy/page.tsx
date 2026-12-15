@@ -5,7 +5,7 @@ import { PrivacyBottomSection } from "@/modules/guest/privacy/components/organis
 
 export default function PrivacyPage () {
     return (
-        <main className="ds-bg-form flex-1">
+        <main className="ds-bg-primary-300 flex-1">
             <PrivacyHeroSection/>
             <PrivacyTablesSection/>
             <PrivacyCommitmentCard/>
