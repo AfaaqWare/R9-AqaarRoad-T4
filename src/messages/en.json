@@ -107,6 +107,21 @@
   },
   "guest": {
     "home": {
+      "stats": {
+        "title": "Aqar Road in numbers",
+        "trustedPartners": {
+          "value": "120+",
+          "label": "Trusted partners"
+        },
+        "exclusiveProjects": {
+          "value": "500+",
+          "label": "Exclusive projects"
+        },
+        "availableProperties": {
+          "value": "15k+",
+          "label": "Available properties"
+        }
+      },
       "mapSection": {
         "badge": "New & exclusive",
         "title": "Search with the interactive map",
@@ -168,7 +183,7 @@
         "addProperty": "Add your property for free",
         "contactUs": "Contact us"
       },
-        "our-team": {
+      "our-team": {
         "title": "Our Team",
         "description": "The minds driven by a passion for real estate and technology",
         "members": {
@@ -347,7 +362,7 @@
       }
     }
   },
-   "privacyPage": {
+  "privacyPage": {
     "hero": {
       "badge": "Legal Document",
       "title": "Privacy Policy",
@@ -372,5 +387,4 @@
       "description": "Your privacy is not just a legal obligation for us — it is a core principle in how we operate. We do not sell or share your data except as expressly stated in this policy."
     }
   }
-
 }

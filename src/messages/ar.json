@@ -107,6 +107,21 @@
   },
   "guest": {
     "home": {
+      "stats": {
+        "title": "عقار رود بالأرقام",
+        "trustedPartners": {
+          "value": "120+",
+          "label": "شريك معتمد"
+        },
+        "exclusiveProjects": {
+          "value": "500+",
+          "label": "مشروع حصري"
+        },
+        "availableProperties": {
+          "value": "15k+",
+          "label": "عقار متاح"
+        }
+      },
       "mapSection": {
         "badge": "جديد وحصري",
         "title": "ابحث بالخريطة التفاعلية",

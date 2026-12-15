@@ -1,21 +1,22 @@
 
 import HeroSection from "@/modules/guest/home/components/organisms/HeroSection";
-import { SpecialDevelopersSec } from "@/modules/guest/components/organisms/SpecialDevelopersSec";
+import HomeStats from "@/modules/guest/home/components/molecules/HomeStats";
 import UserJourney from "@/modules/guest/home/components/organisms/userjourney";
 import { MapSearchSection } from "@/modules/guest/home/components/organisms/MapSearchSection";
-import ReviewSection from "@/modules/guest/components/organisms/ReviewSection";
-import TestimonialCard from "@/modules/guest/components/organisms/TestimonialCard";
+import { SpecialDevelopersSec } from "@/modules/guest/components/organisms/SpecialDevelopersSec";
+import TestimonialSection from "@/modules/guest/home/components/organisms/TestimonialSection";
 
 export default function Home() {
   return (
     <main>
-      {/* <MapSearchSection /> */}
-      <HeroSection />
-      <UserJourney/>
+      <div className="min-h-[93vh]">
+        <HeroSection />
+        <HomeStats />
+      </div>
+      <UserJourney />
       <MapSearchSection />
       <SpecialDevelopersSec />
-      <ReviewSection />
-      <TestimonialCard />
+      <TestimonialSection />
     </main>
   );
 }
