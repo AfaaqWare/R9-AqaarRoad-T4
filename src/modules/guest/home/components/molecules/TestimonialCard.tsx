@@ -1,5 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
-import Paragraph from "@/modules/guest/components/atoms/Paragraph";
+import { Text } from "@/shared/components/atoms/Text";
 
 interface TestimonialCardProps {
   id: number;
@@ -17,7 +17,7 @@ export default function TestimonialCard({
   content,
 }: TestimonialCardProps) {
   return (
-    <div className="card p-4 border-1 border-[#B9A666] rounded-[5px]">
+    <div className="card p-4 border-1 w-full md:w-1/4 border-[#B9A666] rounded-[5px]">
       <div className="flex gap-[12px] items-center mb-[12px]">
         <Image
           src={avatar}
@@ -34,7 +34,7 @@ export default function TestimonialCard({
           ))}
         </div>
       </div>
-      <Paragraph>{content}</Paragraph>
+      <Text>{content}</Text>
     </div>
   );
 }

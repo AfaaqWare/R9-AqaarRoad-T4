@@ -22,10 +22,17 @@ const cardVariants = cva(
 function Card({
   className,
   variant,
+  size = "default",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof cardVariants> & { size?: "default" | "sm" }) {
   return (
-    <div data-slot="card" className={cn(cardVariants({ variant }), className)} {...props} />
+    <div
+      data-slot="card"
+      data-size={size}
+      className={cn(cardVariants({ variant }), className)}
+      {...props}
+    />
   )
 }
 
