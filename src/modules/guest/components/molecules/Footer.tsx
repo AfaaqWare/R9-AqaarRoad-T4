@@ -38,10 +38,10 @@ function Footer() {
                 <a href="">تعرف علينا</a>
               </li>
               <li>
-                <a href="">سياسة الخصوصية</a>
+                <a href="/privacy">سياسة الخصوصية</a>
               </li>
               <li>
-                <a href="">الشروط والأحكام</a>
+                <a href="/terms-and-conditions">الشروط والأحكام</a>
               </li>
               <li>
                 <a href="">اتصل بنا</a>
