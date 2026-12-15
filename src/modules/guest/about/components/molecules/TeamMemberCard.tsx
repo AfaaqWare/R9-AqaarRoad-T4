@@ -1,6 +1,8 @@
 
 import Image from "next/image";
-import { TeamMemberCardProps } from "@/modules/guest/types/our-team.types";
+import { TeamMemberCardProps } from "@/modules/guest/types/types";
+import { Text } from "@/shared/components/atoms/Text";
+import { Title } from "@/shared/components/atoms/Title";
 
 export default function TeamMemberCard({ name, image, jop }: TeamMemberCardProps) {
     return (
@@ -9,30 +11,31 @@ export default function TeamMemberCard({ name, image, jop }: TeamMemberCardProps
                 w-full cursor-pointer text-center
                 overflow-hidden rounded-[16px]
                 ds-bg-primary-300
-                ds-shadow-sm
+                ds-shadow-md
                 transition-all duration-500 ease-in-out
                 hover:-translate-y-1
-                hover:ds-shadow-md
-            ">
-
+                hover:ds-shadow-lg
+                "
+            >
                 <div className="relative h-[189px] w-full">
                     <Image
-                        src={image}
-                        alt={name}
-                        fill
-                        sizes="246px"
-                        className="object-cover object-center"
+                      src={image}
+                      alt={name}
+                      fill
+                      sizes="246px"
+											className="object-cover object-center"
+											loading="lazy"
                     />
                 </div>
 
                 <div className="px-[16px] py-[20px] lg:py-[28px]">
-                    <h2 className="text-[16px] font-bold ds-text-primary-brand sm:text-[18px]">
+                    <Title as="h2" className="text-[16px]! ds-text-primary-brand! sm:text-[20px]!">
                         {name}
-                    </h2>
+                    </Title>
 
-                    <p className="text-[16px] font-light ds-text-secondary-brand sm:text-[18px] lg:text-[20px]">
+                    <Text className="font-light! ds-text-secondary-brand sm:text-[18px]!">
                         {jop}
-                    </p>
+                    </Text>
                 </div>
 
             </div>
