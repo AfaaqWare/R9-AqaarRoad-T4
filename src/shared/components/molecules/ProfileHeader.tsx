@@ -1,27 +1,29 @@
 import { BadgeCheck } from "lucide-react";
 import type { UserProfileSummary } from "../../types/types";
+import { useTranslations } from "next-intl";
 
 interface ProfileHeaderProps {
   profile: UserProfileSummary;
 }
 
 export function ProfileHeader({ profile }: ProfileHeaderProps) {
+  const t = useTranslations("profile");
   return (
-    <header className="flex items-center justify-start gap-3.5 mb-6">
+    <header className="mb-6 flex items-center justify-start gap-3.5">
       <div
-        className="size-11 rounded-full ds-bg-primary-600 text-secondary-foreground font-bold text-base flex items-center justify-center ds-shadow-sm shrink-0"
+        className="ds-bg-primary-600 text-secondary-foreground ds-shadow-sm flex size-11 shrink-0 items-center justify-center rounded-full text-base font-bold"
         aria-hidden="true"
       >
         {profile.initial}
       </div>
 
       <div className="flex flex-col">
-        <h1 className="font-heading ds-text-primary text-base sm:text-lg font-extrabold leading-snug">
+        <h1 className="font-heading ds-text-primary text-base leading-snug font-extrabold sm:text-lg">
           {profile.name}
         </h1>
-        <div className="flex items-center gap-1.5 ds-text-primary-brand text-xs font-bold mt-0.5">
+        <div className="ds-text-primary-brand mt-2 flex items-center gap-1.5 text-xs font-bold">
           <BadgeCheck className="size-4" strokeWidth={2.2} aria-hidden="true" />
-          <span>{profile.verifiedLabel}</span>
+          <span>{t("verifiedAccount")}</span>
         </div>
       </div>
     </header>
