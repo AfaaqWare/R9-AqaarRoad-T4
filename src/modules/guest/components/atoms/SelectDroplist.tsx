@@ -36,7 +36,7 @@ export default function SelectDroplist({
         suppressHydrationWarning
         value={currentValue}
         onChange={callback}
-        className="focus:bg-card ds-text-secondary focus:ds-text-primary ds-border-alt focus:ds-border-focus ds-transition-fast h-13 w-full cursor-pointer appearance-none rounded-xl border bg-(--gold-light)/80 ps-11 pe-9 text-sm font-medium hover:bg-(--gold-light-hover) focus:ring-2 focus:ring-(--gold-normal)/25 focus:outline-none"
+        className="ds-bg-form focus:ds-bg-card ds-text-secondary focus:ds-text-primary focus:ds-border-focus focus:ring-ring/25 ds-transition-fast h-13 w-full cursor-pointer appearance-none rounded-md border border-transparent ps-11 pe-9 text-sm font-medium focus:ring-2 focus:outline-none"
       >
         <option value="">{text}</option>
         {options.map(option => (

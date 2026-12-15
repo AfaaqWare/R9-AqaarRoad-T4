@@ -112,7 +112,7 @@ export default function HeroSection({
   void handleDismissFeedback;
 
   return (
-    <div className="bg-background text-foreground ds-transition font-sans selection:bg-(--gold-normal)/30">
+    <div className="bg-background text-foreground ds-transition selection:bg-primary/30 min-h-screen font-sans">
       {/* Hero Section Wrapper */}
       <section aria-label={t("sectionAriaLabel")} className="relative w-full pb-28 sm:pb-32">
         {/* Background Image & Twilight Atmospheric Overlay */}
@@ -127,16 +127,19 @@ export default function HeroSection({
             className="-z-20 object-cover object-center select-none"
           />
 
-          <div
-            className="from-blue-darker/75 via-blue-dark/40 to-blue-darker/65 absolute inset-0 -z-10 bg-linear-to-b"
-            aria-hidden="true"
-          />
-
           {/* Main Centered Hero Content */}
           <header className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-            <div className="ds-shadow-card border-card/15 bg-blue-dark/55 relative w-full max-w-220 rounded-2xl border px-6 pt-0 pb-7 backdrop-blur-lg sm:px-10 sm:pb-8">
-              <div className="ds-shadow-sm ds-border-muted bg-accent/95 ds-text-gold-darker mx-auto w-fit rounded-t-lg rounded-b-2xl border-x border-b px-8 py-2 backdrop-blur-sm sm:px-12">
-                <span className="text-xs font-bold tracking-wide sm:text-sm">{t("badge")}</span>
+            <div className="ds-shadow-card border-card/15 bg-blue-dark/55 relative w-full max-w-220 rounded-2xl border px-7 py-6 backdrop-blur-lg sm:px-10 sm:pb-8">
+              <div className="ds-bg-blue-badge mx-auto w-fit rounded-full px-8 py-2">
+                <Text
+                  as="span"
+                  tone="light"
+                  size="md"
+                  weight="semibold"
+                  className="tracking-wide sm:text-sm"
+                >
+                  {t("badge")}
+                </Text>
               </div>
               <Text size="xl" tone="gold" weight="bold" className="mt-5 leading-relaxed sm:mt-6">
                 {t("descriptionLine1")}

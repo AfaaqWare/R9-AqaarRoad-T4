@@ -6,6 +6,7 @@ import { Banknote, Building2, MapPin, Search } from "lucide-react";
 import SelectDroplist from "../../../components/atoms/SelectDroplist";
 import { BUDGET_RANGES, CATEGORY_TABS, PROPERTY_TYPES } from "../../../utils/data";
 import { SearchFilters, SearchPropType } from "../../../types/types";
+import { Button } from "@/shared/components/ui/button";
 
 export default function SearchComponent({ onSearchSubmit, filters, setFilters }: SearchPropType) {
   const t = useTranslations("guest.home.hero.search");
@@ -69,7 +70,7 @@ export default function SearchComponent({ onSearchSubmit, filters, setFilters }:
                   }))
                 }
                 className={`ds-transition-fast relative cursor-pointer rounded-sm pb-1 text-sm font-bold focus-visible:ring-2 focus-visible:ring-(--focus-ring-color) focus-visible:outline-none sm:text-[15px] ${
-                  isActive ? "ds-text-primary" : "ds-text-secondary hover:text-(--gold-dark)"
+                  isActive ? "ds-text-primary" : "ds-text-secondary hover:ds-text-gold-dark"
                 }`}
               >
                 {getTabLabel(tab.id, tab.label)}
@@ -97,7 +98,7 @@ export default function SearchComponent({ onSearchSubmit, filters, setFilters }:
               {t("locationLabel")}
             </label>
             <MapPin
-              className="ds-text-secondary pointer-events-none absolute inset-s-4 h-5 w-5"
+              className="ds-text-secondary pointer-events-none absolute inset-s-4 size-5"
               strokeWidth={1.8}
               aria-hidden="true"
             />
@@ -115,7 +116,7 @@ export default function SearchComponent({ onSearchSubmit, filters, setFilters }:
                 }))
               }
               placeholder={t("locationPlaceholder")}
-              className="focus:bg-card ds-text-primary placeholder:ds-text-secondary ds-border-alt focus:ds-border-focus ds-transition-fast h-13 w-full rounded-xl border bg-(--gold-light)/80 ps-11 pe-4 text-sm font-medium hover:bg-(--gold-light-hover) focus:ring-2 focus:ring-(--gold-normal)/25 focus:outline-none"
+              className="ds-bg-form focus:ds-bg-card ds-text-primary placeholder:ds-text-secondary focus:ds-border-focus focus:ring-ring/25 ds-transition-fast h-13 w-full rounded-md border border-transparent ps-11 pe-4 text-sm font-medium focus:ring-2 focus:outline-none"
             />
           </div>
 
@@ -123,7 +124,7 @@ export default function SearchComponent({ onSearchSubmit, filters, setFilters }:
           <SelectDroplist
             icon={
               <Building2
-                className="ds-text-secondary pointer-events-none absolute inset-s-4 h-5 w-5"
+                className="ds-text-secondary pointer-events-none absolute inset-s-4 size-5"
                 strokeWidth={1.8}
                 aria-hidden="true"
               />
@@ -145,7 +146,7 @@ export default function SearchComponent({ onSearchSubmit, filters, setFilters }:
             type="budget"
             icon={
               <Banknote
-                className="ds-text-secondary pointer-events-none absolute inset-s-3.5 h-5 w-5"
+                className="ds-text-secondary pointer-events-none absolute inset-s-3.5 size-5"
                 strokeWidth={1.8}
                 aria-hidden="true"
               />
@@ -163,17 +164,17 @@ export default function SearchComponent({ onSearchSubmit, filters, setFilters }:
 
           {/* 4. Search CTA Button */}
           <div className="md:col-span-2">
-            <button
+            <Button
               type="submit"
-              className="bg-primary hover:bg-primary-hover text-primary-foreground ds-shadow-sm ds-transition-fast flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-sm font-bold focus-visible:ring-2 focus-visible:ring-(--blue-darker) focus-visible:outline-none active:scale-[0.99] active:bg-(--gold-normal-active) sm:text-[15px]"
+              className="bg-primary hover:bg-primary-hover text-primary-foreground ds-shadow-sm ds-transition-fast flex h-13 w-full items-center justify-center gap-2 rounded-md text-sm font-bold sm:text-base"
             >
               <Search
-                className="text-primary-foreground h-4 w-4"
+                className="text-primary-foreground size-4"
                 strokeWidth={2.2}
                 aria-hidden="true"
               />
               <span>{t("searchButton")}</span>
-            </button>
+            </Button>
           </div>
         </form>
       </div>
