@@ -1,6 +1,7 @@
 // Home page types
 import { ElementType } from "react";
 export type CategoryId = "buy" | "rent" | "commercial" | "projects";
+import { StaticImageData } from "next/image";
 
 export interface SearchFilters {
   category: CategoryId;
@@ -82,3 +83,10 @@ export interface TermsLegalCtaProps {
   buttonLabel: string;
   className?: string;
 }
+
+// Our team section
+export type TeamMemberCardProps = {
+    name: string;
+    image: StaticImageData;
+    jop: string;
+};

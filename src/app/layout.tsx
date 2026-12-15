@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={direction}
       className={`${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className=" min-h-full">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ReactQueryProvider>
             <Navbar />
