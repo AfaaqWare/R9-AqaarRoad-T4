@@ -34,7 +34,7 @@ export default function HeroSection({
   void handleDismissFeedback;
 
   return (
-    <div className="font-sans min-h-screen bg-background text-foreground ds-transition selection:bg-(--gold-normal)/30">
+    <div className="font-sans bg-background text-foreground ds-transition selection:bg-(--gold-normal)/30">
       {/* Hero Section Wrapper */}
       <section
         aria-label="البحث عن العقارات"
