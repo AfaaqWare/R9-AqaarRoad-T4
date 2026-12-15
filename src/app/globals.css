@@ -75,6 +75,9 @@
 @utility ds-bg-blue-light-hover {
   background-color: var(--blue-light-hover);
 }
+@utility ds-bg-blue-badge {
+  background-color: var(--blue-light-badge);
+}
 
 @utility ds-bg-gold-light-hover {
   background-color: var(--gold-light-hover);
@@ -252,6 +255,47 @@
   color: var(--color-error-notification);
 }
 
+@utility ds-text-description {
+  color: var(--color-text-description);
+}
+@utility ds-text-header {
+  color: var(--color-text-dash);
+}
+@utility ds-text-white-alt {
+  color: var(--white-alt);
+}
+@utility ds-text-light {
+  color: var(--color-text-light);
+}
+@utility ds-text-error-notification {
+  color: var(--color-error-notification);
+}
+@utility ds-text-gold-darker {
+  color: var(--gold-darker);
+}
+@utility ds-title-xl {
+  font-size: var(--title-xl);
+}
+@utility ds-text-body-xl {
+  font-size: var(--text-body-xl);
+}
+
+@utility ds-text-description {
+  color: var(--color-text-description);
+}
+@utility ds-text-header {
+  color: var(--color-text-dash);
+}
+@utility ds-text-white-alt {
+  color: var(--white-alt);
+}
+@utility ds-text-light {
+  color: var(--color-text-light);
+}
+@utility ds-text-error-notification {
+  color: var(--color-error-notification);
+}
+
 /* ================= Borders ================= */
 @utility ds-border {
   border-color: var(--border-color);
@@ -317,6 +361,10 @@
 }
 @utility ds-shadow-verified-badge {
   box-shadow: var(--shadow-verified-badge);
+}
+
+@utility ds-shadow-text {
+  filter: drop-shadow(var(--shadow-text));
 }
 
 /* ================= Focus & motion ================= */
