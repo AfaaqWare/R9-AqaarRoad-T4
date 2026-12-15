@@ -23,6 +23,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--gold-normal);
+  --color-comment: var(--color-bg-comment);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--gold-normal-hover);
   --color-secondary: var(--blue-normal);
@@ -95,6 +96,8 @@
     --gold-dark-active: #534b2e;
     --gold-darker: #413a24;
 
+    /* White */
+    --white-alt: #e0e2e7;
 
     /* Brand Colors */
     --color-primary: var(--gold-normal);
@@ -106,9 +109,10 @@
     --color-secondary-hover: var(--blue-normal-hover);
 
     /* UI Backgrounds */
-    --color-bg: #F5F2E8;
+    --color-bg: #f5f2e8;
     --color-bg-alt: #f9f9fb;
     --color-bg-card: #ffffff;
+    --color-bg-comment:#EBEBEB66;
     --color-dashboard-control-active-border: #1bbfc4;
     --color-dashboard-role-selected-bg: #e9f7f8;
     --color-dashboard-role-icon-bg: #f7f9fb;
@@ -117,15 +121,14 @@
     --color-text-panel: #ffffff;
     --color-bg-disabled: #eff0f3;
     --color-bg-table: #f8f9fb;
+    --color-privacy-card:#F5F0E8;
     --color-badge-gold-bg: #eadfbb;
-    --color-surface-light: #E0E2E7;       
-    --color-surface-light-hover: var(--blue-normal ); 
-    --color-bg-secondary:#fffdf7;
-    --color-bg-property-card: var(--gold-light-hover);    
-    --color-done: #0b8f1a;                                
-    --color-error-notification: #be2121;                   
-   
-
+    --color-surface-light: #e0e2e7;
+    --color-surface-light-hover: var(--blue-normal);
+    --color-bg-secondary: #fffdf7;
+    --color-bg-property-card: var(--gold-light-hover);
+    --color-done: #0b8f1a;
+    --color-error-notification: #be2121;
 
     /* Status Colors */
     --color-success: #16a34a;
@@ -141,14 +144,15 @@
     --color-text-faqcard: #1e1f24;
     --color-text-dash: #000;
     --color-text-dash-secondary: #000;
-    --color-text-title:#1c2638;
+
+    --color-text-description: #6f643d;
+
+    --color-text-title: #1c2638;
     --color-text-description: #5e5d5d;
     --color-text-gold: #6f643d;
+
     --color-error: #ef4444;
-    --color-text-light: var(--blue-light-hover);           
-    
-
-
+    --color-text-light: var(--blue-light-hover);
 
     /* Dashboard */
     --color-stats-teal: #00b7c1;
@@ -173,9 +177,10 @@
     --border-color: #e5e7eb;
     --border-color-alt: #d1d5db;
     --border-color-card: #f5f5f5;
+    --border-color-privacy-card:#B9A666;
     --border-color-muted: var(--color-primary-200);
     --border-color-focus: var(--color-primary-600);
-    --border-color-empty-state: var(--color-text-description);  
+    --border-color-empty-state: var(--color-text-description);
 
     /* Border Radius */
     --radius-sm: 4px;
@@ -187,7 +192,7 @@
     --radius-2xl: 24px;
     --radius-3xl: 28px;
     --radius-4xl: 32px;
-    --radius-card: 14px;                                 
+    --radius-card: 14px;
 
     /* Shadows */
     --shadow-sm: 0 1px 3px rgba(233, 227, 227, 0.31);
@@ -228,17 +233,17 @@
     --text-md: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
     --text-lg: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
     --text-xl: clamp(2rem, 1.4rem + 3vw, 3rem);
-    --text-body-lg: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);     /* 16 → 18px */
+    --text-body-lg: clamp(1rem, 0.95rem + 0.22vw, 1.125rem); /* 16 → 18px */
     --text-body-xl: clamp(1.125rem, 1.02rem + 0.44vw, 1.375rem); /* 18 → 22px */
     --text-count: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); /* 22 → 28px */
-    
+
     /* Line Heights */
     --leading-tight: 1.2;
     --leading-dashboard-control: 1.4;
     --leading-dashboard-option: 1.5;
     --leading-normal: 1.5;
     --leading-relaxed: 1.75;
-    --leading-title: 1.25; 
+    --leading-title: 1.25;
 
     /* Spacing */
     --space-2xs: 1px;
@@ -265,7 +270,7 @@
     --font-bold: 700;
     --font-extrabold: 900;
 
-   /* Layout */
+    /* Layout */
     --container-width: 1240px;
     --width-empty-state: 807px;
 

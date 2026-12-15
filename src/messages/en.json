@@ -1,4 +1,82 @@
 {
+  "auth": {
+    "brandName": "Aqar Road",
+    "brandLogoAlt": "Aqar Road Logo",
+    "closeLabel": "Back to home page",
+    "guard": {
+      "checking": "Verifying your account session..."
+    },
+    "tabs": {
+      "ariaLabel": "Switch between login and create account",
+      "register": "Create Account",
+      "login": "Log In"
+    },
+    "login": {
+      "meta": {
+        "title": "Log In",
+        "description": "Log in to access your account and continue your search for your ideal home."
+      },
+      "title": "Welcome Back",
+      "subtitle": "Log in to access your account and continue your journey to find your ideal home",
+      "phoneLabel": "Phone Number",
+      "countryCodeAria": "Country code +20",
+      "passwordLabel": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Log In",
+      "submitting": "Logging in...",
+      "noAccountPrompt": "Don't have an account?",
+      "createAccountLink": "Create a new account"
+    },
+    "register": {
+      "meta": {
+        "title": "Create Account",
+        "description": "Create your account now and explore diverse properties easily and safely."
+      },
+      "title": "Start Your Journey With Us",
+      "subtitle": "Create your account now and explore a wide variety of properties easily and safely",
+      "usernameLabel": "Create a New Account",
+      "usernamePlaceholder": "Username",
+      "nationalIdLabel": "National ID",
+      "nationalIdPlaceholder": "As shown on your ID card",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "USER@EXAMPLE.COM",
+      "phoneLabel": "Phone Number",
+      "countryCodeAria": "Country code +20",
+      "passwordLabel": "Password",
+      "passwordStrength": "Password Strength",
+      "confirmPasswordLabel": "Confirm Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "showConfirmPassword": "Show confirm password",
+      "hideConfirmPassword": "Hide confirm password",
+      "acceptTerms": "I confirm that the information above is accurate",
+      "submit": "Create Account",
+      "submitting": "Creating account...",
+      "orDivider": "Or",
+      "googleButton": "Sign up with Google",
+      "appleButton": "Sign up with Apple",
+      "hasAccountPrompt": "Already have an account?",
+      "loginLink": "Log In"
+    },
+    "validation": {
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Please enter a valid Egyptian phone number (10 digits)",
+      "passwordRequired": "Password is required",
+      "passwordMinLogin": "Password must be at least 6 characters",
+      "passwordMinRegister": "Password must be at least 8 characters",
+      "usernameRequired": "Username is required",
+      "usernameMin": "Username must be at least 3 characters",
+      "nationalIdRequired": "National ID is required",
+      "nationalIdInvalid": "National ID must be exactly 14 digits",
+      "emailRequired": "Email address is required",
+      "emailInvalid": "Please enter a valid email address",
+      "confirmPasswordRequired": "Password confirmation is required",
+      "passwordsMismatch": "Passwords do not match",
+      "acceptTermsRequired": "You must confirm the information above"
+    }
+  },
   "site": {
     "meta": {
       "description": "A real estate platform that connects property seekers with property owners and real estate agents"
@@ -21,6 +99,7 @@
       "backHome": "Back to home"
     }
   },
+
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -46,6 +125,28 @@
         "dialogTitle": "Location map",
         "mapAlt": "Map showing the selected location",
         "close": "Close"
+      },
+      "specialDevelopers": {
+        "title": "Featured Developers",
+        "subtitle": "Our success partners and some of the largest real estate developers in Egypt"
+      },
+      "userJourney": {
+        "title": "User Journey",
+        "subtitle": "Smart solutions for all your real estate needs under one roof",
+        "cards": {
+          "choosingProperty": {
+            "title": "Choosing the Right Property",
+            "description": "Browse and filter the best available options to find the property that accurately meets your needs"
+          },
+          "inspection": {
+            "title": "Inspection and Direct Communication",
+            "description": "Schedule appointments to inspect the property on-site and communicate directly with the owner to finalize the deal"
+          },
+          "contracts": {
+            "title": "Reviewing Papers and Signing Contracts",
+            "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
+          }
+        }
       }
     },
     "about": {
@@ -109,6 +210,31 @@
         "title": "Have a legal inquiry?",
         "subtitle": "Our legal support team is available to answer all your questions.",
         "buttonLabel": "Contact our legal team"
+      }
+    },
+    "privacy": {
+      "hero": {
+        "badge": "Legal Document",
+        "title": "Privacy Policy",
+        "description": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
+        "lastUpdated": "Last updated: January 2026"
+      },
+      "contents": {
+        "title": "Document Contents"
+      },
+      "topics": {
+        "collectedData": "Data We Collect",
+        "dataUsage": "How We Use Your Data",
+        "dataSharing": "Data Sharing",
+        "dataSecurity": "Data Protection and Security",
+        "dataRights": "Your Data Rights",
+        "cookies": "Cookies",
+        "dataTypes": "Types of Data We Collect",
+        "dataRetention": "Data Retention Period"
+      },
+      "commitment": {
+        "title": "Our Commitment to Your Privacy",
+        "description": "Your privacy is more than a legal obligation; it is a fundamental principle of how we operate. We do not sell your data or share it except in the cases expressly stated in this policy."
       }
     }
   },
