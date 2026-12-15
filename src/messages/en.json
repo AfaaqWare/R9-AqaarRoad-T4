@@ -107,6 +107,21 @@
   },
   "guest": {
     "home": {
+      "stats": {
+        "title": "Aqar Road in numbers",
+        "trustedPartners": {
+          "value": "120+",
+          "label": "Trusted partners"
+        },
+        "exclusiveProjects": {
+          "value": "500+",
+          "label": "Exclusive projects"
+        },
+        "availableProperties": {
+          "value": "15k+",
+          "label": "Available properties"
+        }
+      },
       "mapSection": {
         "badge": "New & exclusive",
         "title": "Search with the interactive map",
@@ -167,6 +182,38 @@
         "description": "Join thousands of seekers and advertisers on Aqar Road today",
         "addProperty": "Add your property for free",
         "contactUs": "Contact us"
+      },
+      "our-team": {
+        "title": "Our Team",
+        "description": "The minds driven by a passion for real estate and technology",
+        "members": {
+          "ahmed": {
+            "name": "Ahmed Elsharkawy",
+            "role": "Executive Director"
+          },
+          "noor": {
+            "name": "Noor Elhoda",
+            "role": "Marketing Manager"
+          },
+          "kareem": {
+            "name": "Kareem Nabil",
+            "role": "Technology Manager"
+          },
+          "mostafa": {
+            "name": "Mostafa Mohamed",
+            "role": "Production Manager"
+          },
+          "sara": {
+            "name": "Sara Mansour",
+            "role": "Product Manager"
+          }
+        }
+      },
+      "cta": {
+        "title": "Are you ready to start your real estate journey?",
+        "description": "Join thousands of property seekers and advertisers on Aqar Road today",
+        "contact": "Contact Us",
+        "add-property": "List Your Property for Free"
       }
     },
     "terms": {
@@ -316,7 +363,31 @@
       }
     }
   },
-
+  "privacyPage": {
+    "hero": {
+      "badge": "Legal Document",
+      "title": "Privacy Policy",
+      "subtitle": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
+      "lastUpdated": "Last updated: January 2026"
+    },
+    "contents": {
+      "sectionTitle": "Document Contents"
+    },
+    "cards": {
+      "item1": "Data We Collect",
+      "item2": "How We Use Your Data",
+      "item3": "Data Sharing",
+      "item4": "Data Protection and Security",
+      "item5": "Your Rights Regarding Your Data",
+      "item6": "Cookies",
+      "item7": "Data We Collect",
+      "item8": "Data Retention Period"
+    },
+    "commitment": {
+      "title": "Our Commitment to Your Privacy",
+      "description": "Your privacy is not just a legal obligation for us — it is a core principle in how we operate. We do not sell or share your data except as expressly stated in this policy."
+    }
+  },
   "profile": {
     "verifiedAccount": "Verified Account",
     "tabs": {

@@ -9,6 +9,7 @@ import "./globals.css";
 import { getTranslations } from "next-intl/server";
 import { defaultSeo } from "@/core/seo/seo.config";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
+import { Toaster } from "@/shared/components/ui/sonner";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -50,7 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={direction}
       className={`${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className=" min-h-full">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ReactQueryProvider>
             <Navbar />
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </DirectionProvider>
             <Footer />
+            <Toaster />
           </ReactQueryProvider>
         </NextIntlClientProvider>
       </body>

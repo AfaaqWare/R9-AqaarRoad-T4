@@ -93,8 +93,12 @@
     --gold-normal-active: #948552;
     --gold-dark: #8b7d4d;
     --gold-dark-hover: #6f643d;
+    --gold-dark-: #6f643d;
+
     --gold-dark-active: #534b2e;
     --gold-darker: #413a24;
+    --gold-glass: #433e2594;
+    --gold-solid: #ffe48e;
 
     /* White */
     --white-alt: #e0e2e7;
@@ -121,6 +125,7 @@
     --color-text-panel: #ffffff;
     --color-bg-disabled: #eff0f3;
     --color-bg-table: #f8f9fb;
+    --color-bg-body: #E0E2E7;
     --color-privacy-card:#F5F0E8;
     --color-badge-gold-bg: #eadfbb;
     --color-surface-light: #e0e2e7;

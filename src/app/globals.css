@@ -69,6 +69,20 @@
 @utility ds-bg-primary-300 {
   background-color: var(--color-primary-300);
 }
+@utility ds-bg-blue-light {
+  background-color: var(--blue-light-hover);
+}
+@utility ds-bg-blue-light-hover {
+  background-color: var(--blue-light-hover);
+}
+
+@utility ds-bg-gold-light-hover {
+  background-color: var(--gold-light-hover);
+}
+
+@utility ds-bg-dash {
+  background-color: var(--color-text-dash);
+}
 @utility ds-bg-surface-light {
   background-color: var(--color-surface-light);
 }
@@ -105,6 +119,15 @@
 }
 @utility ds-bg-stats-orange-soft {
   background-color: var(--color-stats-orange-bg);
+}
+@utility ds-bg-stats-gold-normal {
+  background-color: var(--gold-normal);
+}
+@utility ds-bg-stats-gold-glass {
+  background-color: var(--gold-glass);
+}
+@utility ds-bg-stats-gold-light {
+  background-color: var(--gold-light-active);
 }
 @utility ds-bg-stats-green {
   background-color: var(--color-stats-green);
@@ -161,6 +184,9 @@
 @utility ds-text-faqcard {
   color: var(--color-text-faqcard);
 }
+@utility ds-text-description {
+  color: var(--color-text-description);
+}
 @utility ds-text-dash {
   color: var(--color-text-dash);
 }
@@ -185,15 +211,17 @@
 @utility ds-text-role {
   color: var(--color-role);
 }
+@utility ds-text-gold-solid {
+  color: var(--gold-solid);
+}
 @utility ds-text-gold-dark {
   color: var(--gold-dark);
 }
-
+@utility ds-text-blue-dark-hover {
+  color: var(--blue-dark-hover);
+}
 @utility ds-text-blue-dark {
   color: var(--blue-dark);
-}
-@utility ds-text-description {
-  color: var(--color-text-description);
 }
 @utility ds-text-header {
   color: var(--color-text-dash);
@@ -207,6 +235,7 @@
 @utility ds-text-error-notification {
   color: var(--color-error-notification);
 }
+
 @utility ds-text-description {
   color: var(--color-text-description);
 }
@@ -230,6 +259,11 @@
 @utility ds-border-privacy {
   border-color: var(--border-color-privacy-card);
 }
+
+@utility ds-border-gold-dark-hover {
+  border-color: var(--gold-dark-hover);
+}
+
 @utility ds-border-alt {
   border-color: var(--border-color-alt);
 }
@@ -256,6 +290,11 @@
 @utility ds-border-error {
   border-color: var(--color-error);
 }
+
+@utility ds-border-gold-normal {
+  border-color: var(--gold-normal);
+}
+
 @utility ds-border-empty-state {
   border-color: var(--border-color-empty-state);
 }
