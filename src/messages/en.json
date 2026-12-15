@@ -40,7 +40,7 @@
       "firstNamePlaceholder": "First Name",
       "lastNameLabel": "Last Name",
       "lastNamePlaceholder": "Last Name",
-      "usernameLabel": "Create a New Account",
+      "usernameLabel": "Username",
       "usernamePlaceholder": "Username",
       "roleLabel": "Account Type",
       "roles": {

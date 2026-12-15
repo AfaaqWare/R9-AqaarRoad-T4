@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { AuthErrorMessage } from "@/modules/auth/components/atoms/AuthErrorMessage";
 import { AuthLabel } from "@/modules/auth/components/atoms/AuthLabel";
 import InputForm from "@/modules/auth/components/atoms/InputForm";
-import { PasswordStrengthBar } from "@/modules/auth/register/components/atoms/PasswordStrengthBar";
+import { PasswordStrengthBar } from "@/modules/auth/components/atoms/PasswordStrengthBar";
 import type { PasswordFieldProps } from "@/modules/auth/types/auth.types";
 
 export function PasswordField({

@@ -1,15 +1,8 @@
 import { cn } from "@/lib/utils";
 import { AuthErrorMessage } from "@/modules/auth/components/atoms/AuthErrorMessage";
 import { AuthLabel } from "@/modules/auth/components/atoms/AuthLabel";
-import type {
-  RoleSelectorFieldProps,
-  UserRole,
-} from "@/modules/auth/types/auth.types";
-
-const ROLE_OPTIONS: readonly { value: UserRole; labelKey: "buyer" | "seller" }[] = [
-  { value: "buyer", labelKey: "buyer" },
-  { value: "seller", labelKey: "seller" },
-];
+import { ROLE_OPTIONS } from "@/modules/auth/register/utils/data";
+import type { RoleSelectorFieldProps } from "@/modules/auth/types/auth.types";
 
 export function RoleSelectorField({
   label,

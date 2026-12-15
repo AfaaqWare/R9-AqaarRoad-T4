@@ -6,7 +6,7 @@ import { CheckIcon } from "@/assets/icons/icons";
 import { AuthErrorMessage } from "@/modules/auth/components/atoms/AuthErrorMessage";
 import { AuthFormField } from "@/modules/auth/components/molecules/AuthFormField";
 import { PasswordField } from "@/modules/auth/components/molecules/PasswordField";
-import { PhoneNumberField } from "@/modules/auth/components/molecules/PhoneNumberField";
+import { PhoneNumberField } from "@/modules/auth/register/components/molecules/PhoneNumberField";
 import { SocialAuthSection } from "@/modules/auth/components/molecules/SocialAuthSection";
 import { RoleSelectorField } from "@/modules/auth/register/components/molecules/RoleSelectorField";
 import { useRegisterForm } from "@/modules/auth/register/hooks/useRegisterForm";

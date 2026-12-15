@@ -40,7 +40,7 @@
       "firstNamePlaceholder": "الاسم الأول",
       "lastNameLabel": "الاسم الأخير",
       "lastNamePlaceholder": "الاسم الأخير",
-      "usernameLabel": "إنشاء حساب جديد",
+      "usernameLabel": "اسم المستخدم",
       "usernamePlaceholder": "اسم المستخدم",
       "roleLabel": "نوع الحساب",
       "roles": {
