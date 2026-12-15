@@ -118,8 +118,8 @@
         "search": {
           "tabsAriaLabel": "Property search category",
           "formAriaLabel": "Property search form",
-          "locationLabel": "City, neighborhood, or landmark",
-          "locationPlaceholder": "City, neighborhood, or landmark...",
+          "locationLabel": "City, neighborhood",
+          "locationPlaceholder": "City, neighborhood",
           "propertyType": "Property Type",
           "budget": "Budget",
           "searchButton": "Search",

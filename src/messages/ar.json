@@ -118,8 +118,8 @@
         "search": {
           "tabsAriaLabel": "فئة البحث العقاري",
           "formAriaLabel": "نموذج البحث عن عقار",
-          "locationLabel": "المدينة، الحي أو المعلم المفضل",
-          "locationPlaceholder": "المدينة، الحي أو المعلم المفضل...",
+          "locationLabel": "المدينة، الحي",
+          "locationPlaceholder": "المدينة، الحي...",
           "propertyType": "نوع العقار",
           "budget": "الميزانية",
           "searchButton": "بحث",
