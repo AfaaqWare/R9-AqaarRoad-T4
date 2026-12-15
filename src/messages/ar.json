@@ -384,8 +384,8 @@
       "area": "{value}م²",
       "specsLabel": "مواصفات العقار"
     }
-  }
-    "profile": {
+  },
+  "profile": {
     "verifiedAccount": "حساب موثق",
     "tabs": {
       "messages": "الرسائل",
@@ -407,5 +407,6 @@
     "messageInputPlaceholder": "اكتب رسالتك هنا...",
     "insertEmojiAriaLabel": "إدراج رمز تعبيري",
     "attachImageAriaLabel": "إرفاق صورة",
-    "sendMessageAriaLabel": "إرسال الرسالة"}
+    "sendMessageAriaLabel": "إرسال الرسالة"
+  }
 }
