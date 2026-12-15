@@ -126,284 +126,309 @@
   },
   "guest": {
     "home": {
-      "stats": {
-        "title": "Aqar Road in numbers",
-        "trustedPartners": {
-          "value": "120+",
-          "label": "Trusted partners"
-        },
-        "exclusiveProjects": {
-          "value": "500+",
-          "label": "Exclusive projects"
-        },
-        "availableProperties": {
-          "value": "15k+",
-          "label": "Available properties"
-        }
-      },
-      "mapSection": {
-        "badge": "New & exclusive",
-        "title": "Search with the interactive map",
-        "description": "Discover promising neighborhoods and compare prices in your favorite areas directly through our smart, real-time map.",
-        "features": {
-          "location": {
-            "title": "Precise location",
-            "description": "Find nearby services such as schools and hospitals."
-          },
-          "prices": {
-            "title": "Neighborhood price insights",
-            "description": "A chart showing how price per meter changes in each neighborhood."
-          }
-        },
-        "cta": "Enable location",
-        "dialogTitle": "Location map",
-        "mapAlt": "Map showing the selected location",
-        "close": "Close"
-      },
-      "specialDevelopers": {
-        "title": "Featured Developers",
-        "subtitle": "Our success partners and some of the largest real estate developers in Egypt"
-      },
-      "userJourney": {
-        "title": "User Journey",
-        "subtitle": "Smart solutions for all your real estate needs under one roof",
-        "cards": {
-          "choosingProperty": {
-            "title": "Choosing the Right Property",
-            "description": "Browse and filter the best available options to find the property that accurately meets your needs"
-          },
-          "inspection": {
-            "title": "Inspection and Direct Communication",
-            "description": "Schedule appointments to inspect the property on-site and communicate directly with the owner to finalize the deal"
-          },
-          "contracts": {
-            "title": "Reviewing Papers and Signing Contracts",
-            "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
-          }
-        }
-      }
-    },
-    "about": {
       "hero": {
-        "titleLine1": "Reshaping the Real Estate",
-        "titleLine2": "Search Experience in Egypt",
-        "subtitleLine1": "Our goal is for every Egyptian to find their dream home easily and safely.",
-        "subtitleLine2": "Today, we are proud to serve more than 120,000 monthly users.",
+        "sectionAriaLabel": "Property search",
+        "imageAlt": "Modern luxury villa facade at sunset",
+        "badge": "Egypt's Leading Real Estate Platform",
+        "descriptionLine1": "We offer an integrated property search experience combining advanced technology",
+        "descriptionLine2": "with local expertise to help you find the ideal place.",
+        "titleLine1": "Discover Your Next Home ",
+        "titleLine2": "in the Heart of the Republic",
+        "search": {
+          "tabsAriaLabel": "Property search category",
+          "formAriaLabel": "Property search form",
+          "locationLabel": "City, neighborhood",
+          "locationPlaceholder": "City, neighborhood",
+          "propertyType": "Property Type",
+          "budget": "Budget",
+          "searchButton": "Search",
+          "defaults": {
+            "location": "All areas in Egypt",
+            "propertyType": "All property types",
+            "budget": "Open"
+          },
+          "tabs": {
+            "buy": "Buy",
+            "rent": "Rent",
+            "commercial": "Commercial & Admin",
+            "projects": "New Projects"
+          }
+        },
         "stats": {
-          "activeUsers": "Active Users",
-          "listedProperties": "Listed Properties",
-          "realEstateAgents": "Real Estate Agents",
-          "yearsExperience": "Years of Experience"
-        }
-      },
-      "contactSection": {
-        "title": "Are you ready to start your real estate journey?",
-        "description": "Join thousands of seekers and advertisers on Aqar Road today",
-        "addProperty": "Add your property for free",
-        "contactUs": "Contact us"
-      },
-      "our-team": {
-        "title": "Our Team",
-        "description": "The minds driven by a passion for real estate and technology",
-        "members": {
-          "ahmed": {
-            "name": "Ahmed Elsharkawy",
-            "role": "Executive Director"
+          "title": "Aqar Road in numbers",
+          "trustedPartners": {
+            "value": "120+",
+            "label": "Trusted partners"
           },
-          "noor": {
-            "name": "Noor Elhoda",
-            "role": "Marketing Manager"
+          "exclusiveProjects": {
+            "value": "500+",
+            "label": "Exclusive projects"
           },
-          "kareem": {
-            "name": "Kareem Nabil",
-            "role": "Technology Manager"
+          "availableProperties": {
+            "value": "15k+",
+            "label": "Available properties"
+          }
+        },
+        "mapSection": {
+          "badge": "New & exclusive",
+          "title": "Search with the interactive map",
+          "description": "Discover promising neighborhoods and compare prices in your favorite areas directly through our smart, real-time map.",
+          "features": {
+            "location": {
+              "title": "Precise location",
+              "description": "Find nearby services such as schools and hospitals."
+            },
+            "prices": {
+              "title": "Neighborhood price insights",
+              "description": "A chart showing how price per meter changes in each neighborhood."
+            }
           },
-          "mostafa": {
-            "name": "Mostafa Mohamed",
-            "role": "Production Manager"
-          },
-          "sara": {
-            "name": "Sara Mansour",
-            "role": "Product Manager"
+          "cta": "Enable location",
+          "dialogTitle": "Location map",
+          "mapAlt": "Map showing the selected location",
+          "close": "Close"
+        },
+        "userJourney": {
+          "title": "User Journey",
+          "subtitle": "Smart solutions for all your real estate needs under one roof",
+          "cards": {
+            "choosingProperty": {
+              "title": "Choosing the Right Property",
+              "description": "Browse and filter the best available options to find the property that accurately meets your needs"
+            },
+            "inspection": {
+              "title": "Inspection and Direct Communication",
+              "description": "Schedule appointments to inspect the property on-site and communicate directly with the owner to finalize the deal"
+            },
+            "contracts": {
+              "title": "Reviewing Papers and Signing Contracts",
+              "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
+            }
           }
         }
       },
-      "cta": {
-        "title": "Are you ready to start your real estate journey?",
-        "description": "Join thousands of property seekers and advertisers on Aqar Road today",
-        "contact": "Contact Us",
-        "add-property": "List Your Property for Free"
-      }
-    },
-    "terms": {
-      "sectionLabel": "Terms & Conditions",
-      "introNotice": "This agreement is made between you and Aqar Road Digital Real Estate Services. By accessing the website or app, or using any of our services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.",
-      "items": {
-        "acceptance": {
-          "title": "Acceptance of Terms",
-          "description": "By using the Aqar Road platform, you agree to comply with these Terms and Conditions and all applicable laws and regulations. If you do not agree to any of these terms, please refrain from using the platform. Aqar Road reserves the right to modify these terms at any time, and your continued use of the platform after any changes are posted constitutes your acceptance of those changes."
+      "about": {
+        "hero": {
+          "titleLine1": "Reshaping the Real Estate",
+          "titleLine2": "Search Experience in Egypt",
+          "subtitleLine1": "Our goal is for every Egyptian to find their dream home easily and safely.",
+          "subtitleLine2": "Today, we are proud to serve more than 120,000 monthly users.",
+          "stats": {
+            "activeUsers": "Active Users",
+            "listedProperties": "Listed Properties",
+            "realEstateAgents": "Real Estate Agents",
+            "yearsExperience": "Years of Experience"
+          }
         },
-        "serviceNature": {
-          "title": "Nature of Service",
-          "description": "Aqar Road is a digital real estate brokerage platform designed to connect property seekers with verified agents and developers. The platform does not directly sell or rent properties; rather, it provides a safe and reliable digital environment to facilitate communication between parties. All listings published on the platform are the direct responsibility of their owners, and Aqar Road strives to make its best efforts to verify the accuracy of advertised information."
+        "contactSection": {
+          "title": "Are you ready to start your real estate journey?",
+          "description": "Join thousands of seekers and advertisers on Aqar Road today",
+          "addProperty": "Add your property for free",
+          "contactUs": "Contact us"
         },
-        "userAccount": {
-          "title": "User Account",
-          "description": "Upon registration, users are required to provide accurate, true, and complete information. You are solely responsible for maintaining the confidentiality of your account credentials and password, as well as for all activities carried out under your account. Aqar Road reserves the right to suspend or delete any account suspected of violating these terms or using the platform for unlawful purposes."
+        "our-team": {
+          "title": "Our Team",
+          "description": "The minds driven by a passion for real estate and technology",
+          "members": {
+            "ahmed": {
+              "name": "Ahmed Elsharkawy",
+              "role": "Executive Director"
+            },
+            "noor": {
+              "name": "Noor Elhoda",
+              "role": "Marketing Manager"
+            },
+            "kareem": {
+              "name": "Kareem Nabil",
+              "role": "Technology Manager"
+            },
+            "mostafa": {
+              "name": "Mostafa Mohamed",
+              "role": "Production Manager"
+            },
+            "sara": {
+              "name": "Sara Mansour",
+              "role": "Product Manager"
+            }
+          }
         },
-        "intellectualProperty": {
-          "title": "Intellectual Property",
-          "description": "All content displayed on the Aqar Road platform—including logos, text, images, designs, and software—is the exclusive property of Aqar Road or licensed to it, and is protected under Egyptian intellectual property laws. Copying, redistributing, modifying, or commercially exploiting any of this content without prior written permission is strictly prohibited."
-        },
-        "acceptableUse": {
-          "title": "Acceptable Use",
-          "description": "Using the platform for any unlawful purpose or in a way that could harm the reputation of Aqar Road or its users is strictly prohibited. This includes posting misleading or fake listings, impersonating any person or entity, attempting to breach platform security, or collecting user data through unauthorized means. Posting any offensive content or content that violates Egyptian law or public morals is also prohibited."
-        },
-        "disclaimer": {
-          "title": "Disclaimer",
-          "description": "Aqar Road services are provided \"as is\" without any express or implied warranties. The platform is not liable for any financial losses or direct or indirect damages arising from reliance on published information or from any real estate transactions conducted outside the platform. Users are responsible for verifying all legal and financial details before completing any property transaction."
-        },
-        "governingLaw": {
-          "title": "Governing Law",
-          "description": "These Terms and Conditions are governed by and construed in accordance with the laws of the Arab Republic of Egypt. In the event of any dispute related to the use of the platform, the competent courts in Cairo shall have exclusive jurisdiction. Both parties agree to attempt an amicable settlement before resorting to litigation."
-        },
-        "updates": {
-          "title": "Updates & Modifications",
-          "description": "Aqar Road reserves the right to modify these terms at any time. Users will be notified of any material changes via their registered email address or through a prominent notice on the platform. These terms were last updated in January 2026."
+        "cta": {
+          "title": "Are you ready to start your real estate journey?",
+          "description": "Join thousands of property seekers and advertisers on Aqar Road today",
+          "contact": "Contact Us",
+          "add-property": "List Your Property for Free"
         }
       },
-      "legalCta": {
-        "title": "Have a legal inquiry?",
-        "subtitle": "Our legal support team is available to answer all your questions.",
-        "buttonLabel": "Contact our legal team"
+      "terms": {
+        "sectionLabel": "Terms & Conditions",
+        "introNotice": "This agreement is made between you and Aqar Road Digital Real Estate Services. By accessing the website or app, or using any of our services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.",
+        "items": {
+          "acceptance": {
+            "title": "Acceptance of Terms",
+            "description": "By using the Aqar Road platform, you agree to comply with these Terms and Conditions and all applicable laws and regulations. If you do not agree to any of these terms, please refrain from using the platform. Aqar Road reserves the right to modify these terms at any time, and your continued use of the platform after any changes are posted constitutes your acceptance of those changes."
+          },
+          "serviceNature": {
+            "title": "Nature of Service",
+            "description": "Aqar Road is a digital real estate brokerage platform designed to connect property seekers with verified agents and developers. The platform does not directly sell or rent properties; rather, it provides a safe and reliable digital environment to facilitate communication between parties. All listings published on the platform are the direct responsibility of their owners, and Aqar Road strives to make its best efforts to verify the accuracy of advertised information."
+          },
+          "userAccount": {
+            "title": "User Account",
+            "description": "Upon registration, users are required to provide accurate, true, and complete information. You are solely responsible for maintaining the confidentiality of your account credentials and password, as well as for all activities carried out under your account. Aqar Road reserves the right to suspend or delete any account suspected of violating these terms or using the platform for unlawful purposes."
+          },
+          "intellectualProperty": {
+            "title": "Intellectual Property",
+            "description": "All content displayed on the Aqar Road platform—including logos, text, images, designs, and software—is the exclusive property of Aqar Road or licensed to it, and is protected under Egyptian intellectual property laws. Copying, redistributing, modifying, or commercially exploiting any of this content without prior written permission is strictly prohibited."
+          },
+          "acceptableUse": {
+            "title": "Acceptable Use",
+            "description": "Using the platform for any unlawful purpose or in a way that could harm the reputation of Aqar Road or its users is strictly prohibited. This includes posting misleading or fake listings, impersonating any person or entity, attempting to breach platform security, or collecting user data through unauthorized means. Posting any offensive content or content that violates Egyptian law or public morals is also prohibited."
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "description": "Aqar Road services are provided \"as is\" without any express or implied warranties. The platform is not liable for any financial losses or direct or indirect damages arising from reliance on published information or from any real estate transactions conducted outside the platform. Users are responsible for verifying all legal and financial details before completing any property transaction."
+          },
+          "governingLaw": {
+            "title": "Governing Law",
+            "description": "These Terms and Conditions are governed by and construed in accordance with the laws of the Arab Republic of Egypt. In the event of any dispute related to the use of the platform, the competent courts in Cairo shall have exclusive jurisdiction. Both parties agree to attempt an amicable settlement before resorting to litigation."
+          },
+          "updates": {
+            "title": "Updates & Modifications",
+            "description": "Aqar Road reserves the right to modify these terms at any time. Users will be notified of any material changes via their registered email address or through a prominent notice on the platform. These terms were last updated in January 2026."
+          }
+        },
+        "legalCta": {
+          "title": "Have a legal inquiry?",
+          "subtitle": "Our legal support team is available to answer all your questions.",
+          "buttonLabel": "Contact our legal team"
+        }
+      },
+      "privacy": {
+        "hero": {
+          "badge": "Legal Document",
+          "title": "Privacy Policy",
+          "description": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
+          "lastUpdated": "Last updated: January 2026"
+        },
+        "contents": {
+          "title": "Document Contents"
+        },
+        "topics": {
+          "collectedData": "Data We Collect",
+          "dataUsage": "How We Use Your Data",
+          "dataSharing": "Data Sharing",
+          "dataSecurity": "Data Protection and Security",
+          "dataRights": "Your Data Rights",
+          "cookies": "Cookies",
+          "dataTypes": "Types of Data We Collect",
+          "dataRetention": "Data Retention Period"
+        },
+        "commitment": {
+          "title": "Our Commitment to Your Privacy",
+          "description": "Your privacy is more than a legal obligation; it is a fundamental principle of how we operate. We do not sell your data or share it except in the cases expressly stated in this policy."
+        }
+      }
+    },
+    "favorites": {
+      "meta": {
+        "title": "Favorites"
+      },
+      "title": "Favorites",
+      "filtersLabel": "Filter by property type",
+      "filters": {
+        "all": "All",
+        "apartment": "Apartments",
+        "villa": "Villas",
+        "office": "Offices"
+      },
+      "count": "<number>{count}</number> results",
+      "noResults": "No results found",
+      "empty": {
+        "title": "No saved properties yet",
+        "description": "Save the properties you like to find them again easily.",
+        "cta": "Browse properties"
+      }
+    },
+    "properties": {
+      "propertyCard": {
+        "verified": "Verified",
+        "favorite": "Save {title} to favorites",
+        "price": "{period, select, yearly {EGP {amount} / year} monthly {EGP {amount} / month} other {EGP {amount}}}",
+        "bedrooms": "{count, plural, one {# room} other {# rooms}}",
+        "bathrooms": "{count, plural, one {# bath} other {# baths}}",
+        "area": "{value} m²",
+        "specsLabel": "Property details"
       }
     },
     "privacy": {
+      "bottomSection": {
+        "items": {
+          "collectedData": {
+            "title": "Data We Collect",
+            "body": "We collect basic information you provide when creating an account or contacting us, along with usage data needed to improve your experience."
+          },
+          "dataUsage": {
+            "title": "How We Use Your Data",
+            "body": "We use your data to provide real estate services, improve platform quality, and fulfill your requests accurately and securely."
+          },
+          "dataSharing": {
+            "title": "Data Sharing",
+            "body": "We do not sell your personal data to third parties, and only share it when necessary to operate the service or comply with law."
+          },
+          "dataSecurity": {
+            "title": "Data Protection & Security",
+            "body": "We apply technical and organizational safeguards to protect your data against unauthorized access, alteration, or loss."
+          },
+          "yourRights": {
+            "title": "Your Rights Over Your Data",
+            "body": "You have the right to access, update, request a copy of, or request deletion of your personal data under our policies."
+          },
+          "cookies": {
+            "title": "Cookies",
+            "body": "We use cookies to remember language and session preferences and improve page responsiveness."
+          },
+          "dataRetention": {
+            "title": "Data Retention Period",
+            "body": "We retain data while your account is active or for as long as needed to fulfill the purposes outlined in this policy."
+          }
+        },
+        "rights": {
+          "title": "Exercise Your Data Rights",
+          "description": "You can request access to, correction of, or deletion of your data at any time. Our team responds to all requests within 72 hours.",
+          "requestCopy": "Request a copy of my data",
+          "deleteData": "Request data deletion",
+          "copyRequested": "Your request for a data copy has been recorded; our team will respond within 72 hours.",
+          "deleteRequested": "Your data deletion request has been recorded; our team will review it within 72 hours."
+        },
+        "contact": {
+          "label": "For inquiries regarding the privacy policy",
+          "email": "privacy@aqarroad.com"
+        }
+      }
+    },
+    "privacyPage": {
       "hero": {
         "badge": "Legal Document",
         "title": "Privacy Policy",
-        "description": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
+        "subtitle": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
         "lastUpdated": "Last updated: January 2026"
       },
       "contents": {
-        "title": "Document Contents"
+        "sectionTitle": "Document Contents"
       },
-      "topics": {
-        "collectedData": "Data We Collect",
-        "dataUsage": "How We Use Your Data",
-        "dataSharing": "Data Sharing",
-        "dataSecurity": "Data Protection and Security",
-        "dataRights": "Your Data Rights",
-        "cookies": "Cookies",
-        "dataTypes": "Types of Data We Collect",
-        "dataRetention": "Data Retention Period"
+      "cards": {
+        "item1": "Data We Collect",
+        "item2": "How We Use Your Data",
+        "item3": "Data Sharing",
+        "item4": "Data Protection and Security",
+        "item5": "Your Rights Regarding Your Data",
+        "item6": "Cookies",
+        "item7": "Data We Collect",
+        "item8": "Data Retention Period"
       },
       "commitment": {
         "title": "Our Commitment to Your Privacy",
-        "description": "Your privacy is more than a legal obligation; it is a fundamental principle of how we operate. We do not sell your data or share it except in the cases expressly stated in this policy."
+        "description": "Your privacy is not just a legal obligation for us — it is a core principle in how we operate. We do not sell or share your data except as expressly stated in this policy."
       }
-    }
-  },
-  "favorites": {
-    "meta": {
-      "title": "Favorites"
-    },
-    "title": "Favorites",
-    "filtersLabel": "Filter by property type",
-    "filters": {
-      "all": "All",
-      "apartment": "Apartments",
-      "villa": "Villas",
-      "office": "Offices"
-    },
-    "count": "<number>{count}</number> results",
-    "noResults": "No results found",
-    "empty": {
-      "title": "No saved properties yet",
-      "description": "Save the properties you like to find them again easily.",
-      "cta": "Browse properties"
-    }
-  },
-  "properties": {
-    "propertyCard": {
-      "verified": "Verified",
-      "favorite": "Save {title} to favorites",
-      "price": "{period, select, yearly {EGP {amount} / year} monthly {EGP {amount} / month} other {EGP {amount}}}",
-      "bedrooms": "{count, plural, one {# room} other {# rooms}}",
-      "bathrooms": "{count, plural, one {# bath} other {# baths}}",
-      "area": "{value} m²",
-      "specsLabel": "Property details"
-    }
-  },
-  "privacy": {
-    "bottomSection": {
-      "items": {
-        "collectedData": {
-          "title": "Data We Collect",
-          "body": "We collect basic information you provide when creating an account or contacting us, along with usage data needed to improve your experience."
-        },
-        "dataUsage": {
-          "title": "How We Use Your Data",
-          "body": "We use your data to provide real estate services, improve platform quality, and fulfill your requests accurately and securely."
-        },
-        "dataSharing": {
-          "title": "Data Sharing",
-          "body": "We do not sell your personal data to third parties, and only share it when necessary to operate the service or comply with law."
-        },
-        "dataSecurity": {
-          "title": "Data Protection & Security",
-          "body": "We apply technical and organizational safeguards to protect your data against unauthorized access, alteration, or loss."
-        },
-        "yourRights": {
-          "title": "Your Rights Over Your Data",
-          "body": "You have the right to access, update, request a copy of, or request deletion of your personal data under our policies."
-        },
-        "cookies": {
-          "title": "Cookies",
-          "body": "We use cookies to remember language and session preferences and improve page responsiveness."
-        },
-        "dataRetention": {
-          "title": "Data Retention Period",
-          "body": "We retain data while your account is active or for as long as needed to fulfill the purposes outlined in this policy."
-        }
-      },
-      "rights": {
-        "title": "Exercise Your Data Rights",
-        "description": "You can request access to, correction of, or deletion of your data at any time. Our team responds to all requests within 72 hours.",
-        "requestCopy": "Request a copy of my data",
-        "deleteData": "Request data deletion",
-        "copyRequested": "Your request for a data copy has been recorded; our team will respond within 72 hours.",
-        "deleteRequested": "Your data deletion request has been recorded; our team will review it within 72 hours."
-      },
-      "contact": {
-        "label": "For inquiries regarding the privacy policy",
-        "email": "privacy@aqarroad.com"
-      }
-    }
-  },
-  "privacyPage": {
-    "hero": {
-      "badge": "Legal Document",
-      "title": "Privacy Policy",
-      "subtitle": "We are committed to protecting your privacy and personal data. Learn how we collect, use, and protect your information.",
-      "lastUpdated": "Last updated: January 2026"
-    },
-    "contents": {
-      "sectionTitle": "Document Contents"
-    },
-    "cards": {
-      "item1": "Data We Collect",
-      "item2": "How We Use Your Data",
-      "item3": "Data Sharing",
-      "item4": "Data Protection and Security",
-      "item5": "Your Rights Regarding Your Data",
-      "item6": "Cookies",
-      "item7": "Data We Collect",
-      "item8": "Data Retention Period"
-    },
-    "commitment": {
-      "title": "Our Commitment to Your Privacy",
-      "description": "Your privacy is not just a legal obligation for us — it is a core principle in how we operate. We do not sell or share your data except as expressly stated in this policy."
     }
   }
 }
