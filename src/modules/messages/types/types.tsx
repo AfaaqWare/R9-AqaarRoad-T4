@@ -19,3 +19,12 @@ export interface Conversation {
   initials?: string;
   messages: ChatMessage[];
 }
+
+export interface UseMessagesResult {
+  conversations: Conversation[];
+  activeConversation: Conversation | null;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  selectConversation: (id: string) => void;
+  sendMessage: (text: string) => void;
+}
