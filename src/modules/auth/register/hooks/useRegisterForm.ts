@@ -1,17 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { useRegister } from "@/modules/auth/register/hooks/useRegister";
 import { createRegisterSchema } from "@/modules/auth/schema/authSchema";
 import type {
   RegisterFormValues,
-  RegisterValidationKey,
   UseRegisterOptions,
 } from "@/modules/auth/types/auth.types";
 import { parseApiError } from "@/shared/api/parseApiError";
+
+const registerSchema = createRegisterSchema();
 
 // Maps case-insensitive ASP.NET Core DTO keys to RegisterFormValues field names.
 const REGISTER_FIELD_MAP: Record<string, keyof RegisterFormValues> = {
@@ -32,18 +34,12 @@ export function useRegisterForm({
   onSuccess,
 }: UseRegisterOptions = {}) {
   const tAuth = useTranslations("auth");
+  const router = useRouter();
   const [apiError, setApiError] = useState<string | null>(null);
-
-  const schema = useMemo(
-    () =>
-      createRegisterSchema((key: RegisterValidationKey) =>
-        tAuth(`validation.${key}`),
-      ),
-    [tAuth],
-  );
+  const [dialCode, setDialCode] = useState("+20");
 
   const form = useForm<RegisterFormValues>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(registerSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -59,18 +55,40 @@ export function useRegisterForm({
     mode: "onTouched",
   });
 
+  const { errors } = form.formState;
+
+  function getFieldError(field: keyof RegisterFormValues): string | undefined {
+    const fieldError = errors[field];
+    if (!fieldError?.message) return undefined;
+    if (fieldError.type === "server") return fieldError.message;
+
+    const translationKey = `validation.${fieldError.message}`;
+    return tAuth.has(translationKey)
+      ? tAuth(translationKey)
+      : fieldError.message;
+  }
+
   const registerMutation = useRegister();
 
   const onSubmit = form.handleSubmit((values) => {
     setApiError(null);
-    // Exclude client-only terms checkbox before sending RegisterRequestDto.
-    const { acceptTerms: _acceptTerms, ...payload } = values;
+    // Exclude client-only terms checkbox and prepend active dial code if not already present.
+    const { acceptTerms: _acceptTerms, phoneNumber, ...rest } = values;
     void _acceptTerms;
+    const trimmedPhone = phoneNumber.trim();
+    const formattedPhone = trimmedPhone.startsWith("+")
+      ? trimmedPhone
+      : `${dialCode}${trimmedPhone}`;
 
-    registerMutation.mutate(payload, {
+    registerMutation.mutate(
+      { ...rest, phoneNumber: formattedPhone },
+      {
       onSuccess: (data) => {
         setApiError(null);
         onSuccess?.(data);
+        router.replace(
+          `/otp-verification?email=${encodeURIComponent(data.email)}`,
+        );
       },
       onError: (error) => {
         const { fieldErrors, formMessage } = parseApiError<
@@ -93,6 +111,8 @@ export function useRegisterForm({
 
   return {
     form,
+    getFieldError,
+    setDialCode,
     onSubmit,
     registerMutation,
     isPending: registerMutation.isPending,

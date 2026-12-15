@@ -16,4 +16,5 @@ export {
   Eye as EyeIcon,
   EyeOff as EyeOffIcon,
   Check as CheckIcon,
+  ChevronDown as ChevronDownIcon,
 } from "lucide-react";

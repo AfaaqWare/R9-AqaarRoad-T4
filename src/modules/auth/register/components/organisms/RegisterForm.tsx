@@ -15,15 +15,18 @@ import { Button } from "@/shared/components/ui/button";
 // Renders the complete registration form integrated with useRegisterForm and design tokens.
 export function RegisterForm() {
   const t = useTranslations("auth.register");
-  const { form, onSubmit, isPending, isSuccess, data, apiError } =
-    useRegisterForm();
-
   const {
-    register,
-    control,
-    setValue,
-    formState: { errors },
-  } = form;
+    form,
+    getFieldError,
+    setDialCode,
+    onSubmit,
+    isPending,
+    isSuccess,
+    data,
+    apiError,
+  } = useRegisterForm();
+
+  const { register, control, setValue } = form;
 
   const passwordValue = useWatch({ control, name: "password" });
   const selectedRole = useWatch({ control, name: "role" });
@@ -50,7 +53,7 @@ export function RegisterForm() {
           label={t("firstNameLabel")}
           placeholder={t("firstNamePlaceholder")}
           autoComplete="given-name"
-          error={errors.firstName?.message}
+          error={getFieldError("firstName")}
           {...register("firstName")}
         />
 
@@ -59,7 +62,7 @@ export function RegisterForm() {
           label={t("lastNameLabel")}
           placeholder={t("lastNamePlaceholder")}
           autoComplete="family-name"
-          error={errors.lastName?.message}
+          error={getFieldError("lastName")}
           {...register("lastName")}
         />
       </div>
@@ -69,7 +72,7 @@ export function RegisterForm() {
         label={t("usernameLabel")}
         placeholder={t("usernamePlaceholder")}
         autoComplete="username"
-        error={errors.userName?.message}
+        error={getFieldError("userName")}
         {...register("userName")}
       />
 
@@ -79,7 +82,7 @@ export function RegisterForm() {
         placeholder={t("nationalIdPlaceholder")}
         inputMode="numeric"
         maxLength={14}
-        error={errors.nationalId?.message}
+        error={getFieldError("nationalId")}
         {...register("nationalId")}
       />
 
@@ -91,7 +94,7 @@ export function RegisterForm() {
         autoComplete="email"
         dir="ltr"
         className="text-start"
-        error={errors.email?.message}
+        error={getFieldError("email")}
         {...register("email")}
       />
 
@@ -99,8 +102,9 @@ export function RegisterForm() {
         id="register-phoneNumber"
         label={t("phoneLabel")}
         countryCodeAriaLabel={t("countryCodeAria")}
+        onDialCodeChange={setDialCode}
         autoComplete="tel-national"
-        error={errors.phoneNumber?.message}
+        error={getFieldError("phoneNumber")}
         {...register("phoneNumber")}
       />
 
@@ -112,7 +116,7 @@ export function RegisterForm() {
         }
         buyerLabel={t("roles.buyer")}
         sellerLabel={t("roles.seller")}
-        error={errors.role?.message}
+        error={getFieldError("role")}
       />
 
       <PasswordField
@@ -125,7 +129,7 @@ export function RegisterForm() {
         showStrength
         strengthLabel={t("passwordStrength")}
         strengthPassword={passwordValue}
-        error={errors.password?.message}
+        error={getFieldError("password")}
         {...register("password")}
       />
 
@@ -136,7 +140,7 @@ export function RegisterForm() {
         autoComplete="new-password"
         showLabel={t("showConfirmPassword")}
         hideLabel={t("hideConfirmPassword")}
-        error={errors.confirmPassword?.message}
+        error={getFieldError("confirmPassword")}
         {...register("confirmPassword")}
       />
 
@@ -163,7 +167,7 @@ export function RegisterForm() {
           </span>
         </label>
 
-        <AuthErrorMessage message={errors.acceptTerms?.message} />
+        <AuthErrorMessage message={getFieldError("acceptTerms")} />
       </div>
 
       <Button

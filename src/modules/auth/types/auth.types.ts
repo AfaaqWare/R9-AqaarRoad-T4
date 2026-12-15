@@ -58,7 +58,8 @@ export interface PhoneNumberFieldProps extends ComponentProps<"input"> {
   id: string;
   label: string;
   countryCodeAriaLabel: string;
-  countryCode?: string;
+  defaultCountry?: string;
+  onDialCodeChange?: (dialCode: string) => void;
   error?: string;
 }
 

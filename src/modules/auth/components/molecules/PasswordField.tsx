@@ -33,7 +33,7 @@ export function PasswordField({
           type={isVisible ? "text" : "password"}
           aria-invalid={Boolean(error) || undefined}
           className={cn(
-            "h-11 w-full border-transparent ps-4 pe-11 py-0 md:h-11 md:w-full",
+            "h-11 w-full border-transparent ps-4 pe-11 py-0 md:h-11 md:w-full [&::-ms-clear]:hidden [&::-ms-reveal]:hidden",
             error && "ds-border-error focus:ds-border-error",
             className,
           )}

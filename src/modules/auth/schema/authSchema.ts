@@ -5,9 +5,9 @@ import type {
   UserRole,
 } from "@/modules/auth/types/auth.types";
 
-/** Creates the localized Yup validation schema for the registration form. */
+/** Creates the Yup validation schema returning translation keys (or translated messages when `t` is passed). */
 export function createRegisterSchema(
-  t: RegisterValidationTranslator,
+  t: RegisterValidationTranslator = (key) => key,
 ): yup.ObjectSchema<RegisterFormValues> {
   return yup.object({
     firstName: yup.string().trim().required(t("firstNameRequired")),
