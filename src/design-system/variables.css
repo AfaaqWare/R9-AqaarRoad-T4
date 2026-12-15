@@ -30,6 +30,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--blue-normal-hover);
   --color-blue-dark: var(--blue-dark);
+  --color-blue-darker: var(--blue-darker);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -67,6 +68,7 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-card: var(--shadow-card);
   --shadow-faq-card: var(--shadow-faq-card);
+  --shadow-text: var(--shadow-text);
 }
 
 @layer theme {
@@ -76,6 +78,7 @@
     --blue-light: #eaecef;
     --blue-light-hover: #e0e2e7;
     --blue-light-active: #bfc3cd;
+    --blue-light-badge: #318ced59;
     --blue-normal: #2f3f5d;
     --blue-normal-hover: #2a3954;
     --blue-normal-active: #26324a;
@@ -116,7 +119,7 @@
     --color-bg: #f5f2e8;
     --color-bg-alt: #f9f9fb;
     --color-bg-card: #ffffff;
-    --color-bg-comment:#EBEBEB66;
+    --color-bg-comment: #ebebeb66;
     --color-dashboard-control-active-border: #1bbfc4;
     --color-dashboard-role-selected-bg: #e9f7f8;
     --color-dashboard-role-icon-bg: #f7f9fb;
@@ -125,8 +128,8 @@
     --color-text-panel: #ffffff;
     --color-bg-disabled: #eff0f3;
     --color-bg-table: #f8f9fb;
-    --color-bg-body: #E0E2E7;
-    --color-privacy-card:#F5F0E8;
+    --color-bg-body: #e0e2e7;
+    --color-privacy-card: #f5f0e8;
     --color-badge-gold-bg: #eadfbb;
     --color-surface-light: #e0e2e7;
     --color-surface-light-hover: var(--blue-normal);
@@ -149,8 +152,6 @@
     --color-text-faqcard: #1e1f24;
     --color-text-dash: #000;
     --color-text-dash-secondary: #000;
-
-    --color-text-description: #6f643d;
 
     --color-text-title: #1c2638;
     --color-text-description: #5e5d5d;
@@ -182,7 +183,7 @@
     --border-color: #e5e7eb;
     --border-color-alt: #d1d5db;
     --border-color-card: #f5f5f5;
-    --border-color-privacy-card:#B9A666;
+    --border-color-privacy-card: #b9a666;
     --border-color-muted: var(--color-primary-200);
     --border-color-focus: var(--color-primary-600);
     --border-color-empty-state: var(--color-text-description);
@@ -207,7 +208,7 @@
     --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08);
     --shadow-badge: 0 4px 4px rgba(0, 0, 0, 0.1);
     --shadow-verified-badge: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-
+    --shadow-text: 0 4px 20px rgba(0, 0, 0, 0.65);
     /* Interaction States */
     --state-hover-opacity: 0.9;
     --state-active-opacity: 0.8;
