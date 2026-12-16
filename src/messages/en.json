@@ -36,8 +36,17 @@
       },
       "title": "Start Your Journey With Us",
       "subtitle": "Create your account now and explore a wide variety of properties easily and safely",
+      "firstNameLabel": "First Name",
+      "firstNamePlaceholder": "First Name",
+      "lastNameLabel": "Last Name",
+      "lastNamePlaceholder": "Last Name",
       "usernameLabel": "Username",
       "usernamePlaceholder": "Username",
+      "roleLabel": "Account Type",
+      "roles": {
+        "buyer": "Buyer",
+        "seller": "Seller"
+      },
       "nationalIdLabel": "National ID",
       "nationalIdPlaceholder": "As shown on your ID card",
       "emailLabel": "Email Address",
@@ -58,14 +67,24 @@
       "googleButton": "Sign up with Google",
       "appleButton": "Sign up with Apple",
       "hasAccountPrompt": "Already have an account?",
-      "loginLink": "Log In"
+      "loginLink": "Log In",
+      "successTitle": "Account created successfully",
+      "successDescription": "A verification code has been sent to your email: {email}",
+      "errors": {
+        "generic": "An error occurred while creating your account. Please try again."
+      }
     },
     "validation": {
+      "firstNameRequired": "First name is required",
+      "lastNameRequired": "Last name is required",
       "phoneRequired": "Phone number is required",
       "phoneInvalid": "Please enter a valid Egyptian phone number (10 digits)",
       "passwordRequired": "Password is required",
       "passwordMinLogin": "Password must be at least 6 characters",
       "passwordMinRegister": "Password must be at least 8 characters",
+      "passwordUppercase": "Password must contain at least one uppercase letter",
+      "passwordLowercase": "Password must contain at least one lowercase letter",
+      "passwordSpecial": "Password must contain at least one special character",
       "usernameRequired": "Username is required",
       "usernameMin": "Username must be at least 3 characters",
       "nationalIdRequired": "National ID is required",
@@ -74,6 +93,7 @@
       "emailInvalid": "Please enter a valid email address",
       "confirmPasswordRequired": "Password confirmation is required",
       "passwordsMismatch": "Passwords do not match",
+      "roleRequired": "Please select an account type",
       "acceptTermsRequired": "You must confirm the information above"
     }
   },

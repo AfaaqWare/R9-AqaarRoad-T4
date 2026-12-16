@@ -36,8 +36,17 @@
       },
       "title": "ابدأ رحلتك معنا",
       "subtitle": "أنشئ حسابك الآن و استكشف العديد من العقارات المتنوعة بسهولة و أمان",
+      "firstNameLabel": "الاسم الأول",
+      "firstNamePlaceholder": "الاسم الأول",
+      "lastNameLabel": "الاسم الأخير",
+      "lastNamePlaceholder": "الاسم الأخير",
       "usernameLabel": "اسم المستخدم",
       "usernamePlaceholder": "اسم المستخدم",
+      "roleLabel": "نوع الحساب",
+      "roles": {
+        "buyer": "مشتري",
+        "seller": "بائع"
+      },
       "nationalIdLabel": "الرقم القومي",
       "nationalIdPlaceholder": "كما هو موضح بالبطاقة",
       "emailLabel": "البريد الإلكتروني",
@@ -58,14 +67,24 @@
       "googleButton": "إنشاء حساب أستخدام Google",
       "appleButton": "إنشاء حساب أستخدام Apple",
       "hasAccountPrompt": "لديك حساب بالفعل؟",
-      "loginLink": "تسجيل دخول"
+      "loginLink": "تسجيل دخول",
+      "successTitle": "تم إنشاء حسابك بنجاح",
+      "successDescription": "تم إرسال رمز التحقق إلى بريدك الإلكتروني: {email}",
+      "errors": {
+        "generic": "حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى."
+      }
     },
     "validation": {
+      "firstNameRequired": "الاسم الأول مطلوب",
+      "lastNameRequired": "الاسم الأخير مطلوب",
       "phoneRequired": "رقم الهاتف مطلوب",
       "phoneInvalid": "يرجى إدخال رقم هاتف مصري صحيح (10 أرقام)",
       "passwordRequired": "كلمة المرور مطلوبة",
       "passwordMinLogin": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
       "passwordMinRegister": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+      "passwordUppercase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
+      "passwordLowercase": "يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل",
+      "passwordSpecial": "يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل",
       "usernameRequired": "اسم المستخدم مطلوب",
       "usernameMin": "اسم المستخدم يجب أن يكون 3 أحرف على الأقل",
       "nationalIdRequired": "الرقم القومي مطلوب",
@@ -74,6 +93,7 @@
       "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
       "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
       "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+      "roleRequired": "يرجى اختيار نوع الحساب",
       "acceptTermsRequired": "يجب الموافقة على البيانات الموجودة أعلاه"
     }
   },
