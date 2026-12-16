@@ -1,21 +1,25 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import InputForm from "@/shared/components/atoms/inputForm";
-import {Button} from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { Text } from "@/shared/components/atoms/Text";
 import { useForgetPassword } from "@/modules/auth/hooks/useForgetPassword";
-import type {ForgotPasswordEmailFormProps,ForgotPasswordFormValues} from "@/modules/auth/types/forgetpassword"
-
+import type {
+  ForgotPasswordEmailFormProps,
+  ForgotPasswordFormValues,
+} from "@/modules/auth/types/forgetpassword";
 
 export default function ForgotPasswordEmailForm({
   redirectTo = "/auth/forget-password/step-two",
 }: ForgotPasswordEmailFormProps) {
   const t = useTranslations("auth.forgotPassword");
+  const locale = useLocale();
   const router = useRouter();
   const { mutate, isPending } = useForgetPassword();
 
@@ -24,24 +28,33 @@ export default function ForgotPasswordEmailForm({
     text: string;
   } | null>(null);
 
-  const schema = yup.object({
-    email: yup
-      .string()
-      .trim()
-      .required(t("validation.emailRequired"))
-      .email(t("validation.emailInvalid")),
-  });
+  const schema = useMemo(
+    () =>
+      yup.object({
+        email: yup
+          .string()
+          .trim()
+          .required(t("validation.emailRequired"))
+          .email(t("validation.emailInvalid")),
+      }),
+    [t]
+  );
 
   const {
     register,
     handleSubmit,
     reset,
+    trigger,
     formState: { errors, isValid },
   } = useForm<ForgotPasswordFormValues>({
     resolver: yupResolver(schema),
     mode: "onChange",
     defaultValues: { email: "" },
   });
+
+  useEffect(() => {
+    void trigger();
+  }, [locale, trigger]);
 
   const onSubmit = (data: ForgotPasswordFormValues) => {
     setFeedback(null);
@@ -53,7 +66,7 @@ export default function ForgotPasswordEmailForm({
             type: "success",
             text: res?.message || t("feedback.defaultSuccess"),
           });
-          reset()
+          reset();
           router.push(redirectTo);
         },
         onError: () => {
@@ -84,7 +97,7 @@ export default function ForgotPasswordEmailForm({
 
       <Button
         type="submit"
-        className="md:w-[520px] md:h-[58px] w-[340px] h-[50] text-white rounded-[16px] mt-5 bg-secondary-hover"
+        className="md:w-[520px] md:h-[58px] w-[340px] h-[50px] text-white rounded-[16px] mt-5 bg-secondary-hover"
         disabled={!isValid || isPending}
       >
         {t("actions.sendCode")}

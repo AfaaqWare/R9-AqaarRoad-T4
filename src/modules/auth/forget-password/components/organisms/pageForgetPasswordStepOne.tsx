@@ -10,7 +10,7 @@ export default function PageForgetPasswordStepOne() {
   const t = useTranslations("auth.forgotPassword");
 
   return (
-    <section>
+    <section className="w-full max-w-[760px] rounded-[var(--radius-3xl)] shadow-[var(--shadow-md)] bg-white/80 mx-auto mb-10 p-4 ">
       <LockIcon />
       <StepProgress />
       <div className="flex flex-col items-center gap-5 mt-10">

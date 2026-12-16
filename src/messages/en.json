@@ -522,7 +522,7 @@
         "emailInvalid": "Please enter a valid email address"
       }
     }
-}
+  },
   "privacyPage": {
     "hero": {
       "badge": "Legal Document",
