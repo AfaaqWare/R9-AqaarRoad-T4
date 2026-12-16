@@ -190,6 +190,25 @@
             "description": "Comprehensive legal inspection of official documents and papers to ensure the safety and completion of the purchase process"
           }
         }
+      },
+      "testimonials": {
+        "title": "What Our Users Say",
+        "description": "Real reviews from people who used the platform to find a property.",
+        "writeReview": "Write a Review",
+        "cards": {
+          "ahmed": {
+            "name": "Ahmed Mohamed",
+            "content": "I liked the recommendations section. I saved a shortlist and followed up until I could view the property."
+          },
+          "abdullah": {
+            "name": "Abdullah Ahmed",
+            "content": "I liked the recommendations section. I saved a shortlist and followed up until I could view the property."
+          },
+          "azza": {
+            "name": "Azza Al-Washahi",
+            "content": "I liked the recommendations section. I saved a shortlist and followed up until I could view the property."
+          }
+        }
       }
     },
     "about": {
@@ -242,6 +261,47 @@
         "description": "Join thousands of property seekers and advertisers on Aqar Road today",
         "contact": "Contact Us",
         "add-property": "List Your Property for Free"
+      }
+    },
+    "navbar": {
+      "brandName": "Aqar Road",
+      "links": {
+        "home": "Home",
+        "properties": "Properties",
+        "projects": "Projects",
+        "contact": "Contact Us",
+        "about": "About Us",
+        "booking": "Book an Appointment"
+      },
+      "login": "Log In",
+      "addProperty": "+ List a Property"
+    },
+    "footer": {
+      "brandName": "Aqar Road",
+      "description": "Egypt and the Middle East's most trusted real estate platform, offering integrated residential and investment solutions powered by modern technology.",
+      "quickLinksTitle": "Quick Links",
+      "links": {
+        "about": "About Us",
+        "privacy": "Privacy Policy",
+        "terms": "Terms & Conditions",
+        "contact": "Contact Us"
+      },
+      "projectsTitle": "Projects",
+      "projects": {
+        "administrativeCapital": "New Administrative Capital Projects",
+        "newAlamein": "New Alamein Projects",
+        "villasForSale": "Villas for Sale",
+        "apartmentsForSale": "Apartments for Sale"
+      },
+      "newsletterTitle": "Newsletter",
+      "newsletterDescription": "Subscribe for exclusive updates on the latest projects and real estate offers.",
+      "emailPlaceholder": "Your email address",
+      "subscribe": "Subscribe",
+      "copyright": "© 2026 Aqar Road. All rights reserved.",
+      "social": {
+        "share": "Share Aqar Road",
+        "website": "Aqar Road website",
+        "help": "Help"
       }
     },
     "terms": {
