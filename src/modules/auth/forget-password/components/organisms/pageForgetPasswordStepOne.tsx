@@ -15,7 +15,7 @@ export default function PageForgetPasswordStepOne() {
       <StepProgress />
       <div className="flex flex-col items-center gap-5 mt-10">
         <Title as="h1" className="md:text-[32px] text-lg">{t("title")}</Title>
-        <Text tone="title">{t("description")}</Text>
+        <Text tone="title" className="max-w-140">{t("description")}</Text>
         <ForgotPasswordEmailForm />
         <BackToLogin />
       </div>
