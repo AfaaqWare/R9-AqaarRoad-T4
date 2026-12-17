@@ -1,16 +1,16 @@
 export interface NavItem {
   id: number;
-  title: string;
+  key: "home" | "properties" | "projects" | "contact" | "about" | "booking";
   link: string;
 }
 
 const NavData: NavItem[] = [
-  { id: 1, title: "الرئيسية", link: "/" },
-  { id: 2, title: "عقارات", link: "/properties" },
-  { id: 3, title: "مشاريع", link: "/projects" },
-  { id: 4, title: "تواصل معنا", link: "/contact" },
-  { id: 5, title: "تعرف علينا", link: "/about" },
-  { id: 6, title: "حجز موعد", link: "/booking" },
+  { id: 1, key: "home", link: "/" },
+  { id: 2, key: "properties", link: "/properties" },
+  { id: 3, key: "projects", link: "/projects" },
+  { id: 4, key: "contact", link: "/contact" },
+  { id: 5, key: "about", link: "/about" },
+  { id: 6, key: "booking", link: "/booking" },
 ];
 
 export default NavData;
