@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -10,6 +9,7 @@ import InputForm from "@/shared/components/atoms/inputForm";
 import { Button } from "@/shared/components/ui/button";
 import { Text } from "@/shared/components/atoms/Text";
 import { useForgetPassword } from "@/modules/auth/hooks/useForgetPassword";
+import {parseApiError} from "@/shared/api/parseApiError";
 import type {
   ForgotPasswordEmailFormProps,
   ForgotPasswordFormValues,
@@ -45,6 +45,7 @@ export default function ForgotPasswordEmailForm({
     handleSubmit,
     reset,
     trigger,
+    setError,
     formState: { errors, isValid },
   } = useForm<ForgotPasswordFormValues>({
     resolver: yupResolver(schema),
@@ -57,27 +58,43 @@ export default function ForgotPasswordEmailForm({
   }, [locale, trigger]);
 
   const onSubmit = (data: ForgotPasswordFormValues) => {
-    setFeedback(null);
-    mutate(
-      { email: data.email },
-      {
-        onSuccess: (res) => {
-          setFeedback({
-            type: "success",
-            text: res?.message || t("feedback.defaultSuccess"),
-          });
-          reset();
-          router.push(redirectTo);
-        },
-        onError: () => {
+  setFeedback(null);
+
+  mutate(
+    { email: data.email },
+    {
+      onSuccess: (res) => {
+      
+        document.cookie = `resetEmail=${encodeURIComponent(data.email)}; path=/; max-age=900; SameSite=Lax`;
+
+        setFeedback({
+          type: "success",
+          text: res?.message || t("feedback.defaultSuccess"),
+        });
+        reset();
+        router.push(redirectTo);
+      },
+      onError: (error) => {
+        const { fieldErrors, formMessage } = parseApiError(
+          error,
+          t("feedback.defaultError"),
+          { email: "email" }
+        );
+
+        if (fieldErrors.email) {
+          setError("email", { type: "server", message: fieldErrors.email });
+        }
+
+        if (formMessage) {
           setFeedback({
             type: "error",
-            text: t("feedback.defaultError"),
+            text: formMessage,
           });
-        },
-      }
-    );
-  };
+        }
+      },
+    }
+  );
+};
 
   return (
     <form
