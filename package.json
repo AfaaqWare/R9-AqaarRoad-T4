@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@emailjs/browser": "^5.0.3",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@lottiefiles/react-lottie-player": "^3.6.0",
