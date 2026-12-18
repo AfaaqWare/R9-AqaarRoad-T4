@@ -1,5 +1,9 @@
 import * as yup from "yup";
 import type {
+  LoginFormValues,
+  LoginValidationTranslator,
+} from "@/modules/auth/login/types/login.types";
+import type {
   RegisterFormValues,
   RegisterValidationTranslator,
   UserRole,
@@ -43,5 +47,22 @@ export function createRegisterSchema(
       .boolean()
       .oneOf([true], t("acceptTermsRequired"))
       .required(t("acceptTermsRequired")),
+  });
+}
+
+/** Creates the Yup login validation schema returning translation keys (or translated messages when `t` is passed). */
+export function createLoginSchema(
+  t: LoginValidationTranslator = (key) => key,
+): yup.ObjectSchema<LoginFormValues> {
+  return yup.object({
+    email: yup
+      .string()
+      .trim()
+      .required(t("emailRequired"))
+      .email(t("emailInvalid")),
+    password: yup
+      .string()
+      .required(t("passwordRequired"))
+      .min(6, t("passwordMinLogin")),
   });
 }
