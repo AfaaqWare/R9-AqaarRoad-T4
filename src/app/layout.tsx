@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { defaultSeo } from "@/core/seo/seo.config";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import { Toaster } from "@/shared/components/ui/sonner";
+import SessionProvider from "@/providers/SessionProvider";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -22,9 +23,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("site.meta")
+  const t = await getTranslations("site.meta");
 
   return {
     title: {
@@ -32,9 +32,8 @@ export async function generateMetadata(): Promise<Metadata> {
       default: defaultSeo.siteName,
     },
     description: t("description"),
-  }
+  };
 }
-
 
 // The locale is read from a cookie so a single URL can be served in Arabic or
 // English. Allow the root layout to block prerendering to resolve it.
@@ -51,16 +50,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={direction}
       className={`${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className=" min-h-full">
+      <body className="min-h-full">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ReactQueryProvider>
-            <Navbar />
-            <DirectionProvider direction={direction}>
-              {children}
-            </DirectionProvider>
-            <Footer />
-            <Toaster />
-          </ReactQueryProvider>
+          <SessionProvider>
+            <ReactQueryProvider>
+              <Navbar />
+              <DirectionProvider direction={direction}>{children}</DirectionProvider>
+              <Footer />
+              <Toaster />
+            </ReactQueryProvider>
+          </SessionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

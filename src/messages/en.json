@@ -16,6 +16,7 @@
         "title": "Log In",
         "description": "Log in to access your account and continue your search for your ideal home."
       },
+      "xButton": "Continue with X",
       "title": "Welcome Back",
       "subtitle": "Log in to access your account and continue your journey to find your ideal home",
       "phoneLabel": "Phone Number",
@@ -26,6 +27,7 @@
       "forgotPassword": "Forgot your password?",
       "submit": "Log In",
       "submitting": "Logging in...",
+      "googleButton": "Continue with Google",
       "noAccountPrompt": "Don't have an account?",
       "createAccountLink": "Create a new account"
     },
