@@ -20,7 +20,6 @@
   --leading-40: 40px;
   --leading-12: 12px;
 
-
   /* Responsive typography utilities */
   --text-title-xl: var(--title-xl);
   --text-title-lg: var(--title-lg);
@@ -44,7 +43,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--gold-normal-hover);
   --color-primary-dark: var(--gold-dark);
-  --color-primary-dark-hover: #6F643D;
+  --color-primary-dark-hover: #6f643d;
   --color-secondary: var(--blue-normal);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--blue-normal-hover);
@@ -171,7 +170,6 @@
     --color-text-faqcard: #1e1f24;
     --color-text-dash: #000;
     --color-text-dash-secondary: #000;
-
     --color-text-title: #1c2638;
     --color-text-description: #5e5d5d;
     --color-text-gold: #6f643d;

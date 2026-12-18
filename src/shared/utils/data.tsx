@@ -13,6 +13,20 @@ export const ABOUT_HERO_STATS = [
   { key: "yearsExperience", value: "5" },
 ] as const;
 
+// NavData
+
+import { NavItem } from "../types/types";
+
+const NavData: NavItem[] = [
+  { id: 1, title: "home", link: "/" },
+  { id: 2, title: "properties", link: "/properties" },
+  { id: 3, title: "projects", link: "/projects" },
+  { id: 4, title: "contact", link: "/contact" },
+  { id: 5, title: "about", link: "/about" },
+  { id: 6, title: "booking", link: "/booking" },
+];
+
+export default NavData;
 export const CURRENT_USER_PROFILE: UserProfileSummary = {
   name: "محمد عبدالله العمري",
   initial: "م",
