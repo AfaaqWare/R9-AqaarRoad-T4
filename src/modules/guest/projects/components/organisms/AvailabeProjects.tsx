@@ -54,7 +54,7 @@ export default function AvailabeProjects() {
               </Text>
             </div>
           </CardHeader>
-          <CardFooter className="pb-2 bottom-0 left-0 right-0 fixed absolute">
+          <CardFooter className="absolute bottom-0 left-0 right-0 pb-2">
             <Button className=" w-full font-bold  text-md leading-6 py-lg text-blue-light-hover hover:bg-blue-dark-hover bg-secondary">
               عرض التفاصيل
             </Button>

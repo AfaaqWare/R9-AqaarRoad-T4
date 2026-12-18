@@ -4,6 +4,7 @@ import { Text } from "@/shared/components/atoms/Text";
 import TestimonialCard from "@/modules/guest/home/components/molecules/TestimonialCard";
 import { cards } from "@/modules/guest/utils/testimonial-cards-data";
 import { useTranslations } from "next-intl";
+import Paragraph from "@/modules/guest/components/atoms/Paragraph";
 
 export default function TestimonialSection() {
   const t = useTranslations("guest.home.testimonials");
