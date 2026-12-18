@@ -1,5 +1,7 @@
 // Home page types
+import { ElementType } from "react";
 export type CategoryId = "buy" | "rent" | "commercial" | "projects";
+import { StaticImageData } from "next/image";
 
 export interface SearchFilters {
   category: CategoryId;
@@ -50,3 +52,51 @@ export interface CategoryTab {
   readonly id: CategoryId;
   readonly label: string;
 }
+
+export type UserJourneyKey = "choosingProperty" | "inspection" | "contracts";
+export interface UserJourneyType {
+  id: number;
+  key: UserJourneyKey;
+  icon: ElementType;
+}
+// Terms and Conditions page types
+export type TermKey =
+  | "acceptance"
+  | "serviceNature"
+  | "userAccount"
+  | "intellectualProperty"
+  | "acceptableUse"
+  | "disclaimer"
+  | "governingLaw"
+  | "updates";
+
+export interface TermItem {
+  key: TermKey;
+  number: string;
+}
+
+export interface TermCardProps {
+  number: string;
+  title: string;
+  description: string;
+  className?: string;
+}
+
+export interface TermsIntroNoticeProps {
+  text: string;
+  className?: string;
+}
+
+export interface TermsLegalCtaProps {
+  title: string;
+  subtitle: string;
+  buttonLabel: string;
+  className?: string;
+}
+
+// Our team section
+export type TeamMemberCardProps = {
+    name: string;
+    image: StaticImageData;
+    jop: string;
+};

@@ -2,7 +2,11 @@ import footerLogo from "@/assets/images/Footer-Logo.png";
 import { Button } from "@/shared/components/ui/button";
 import { Globe, MessageCircleQuestionMark, Share2 } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+
 function Footer() {
+  const t = useTranslations("guest.footer");
+
   return (
     <footer className="border-t border-gray-200 lg:h-[369] bg-[#1C2638]">
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
@@ -13,38 +17,35 @@ function Footer() {
               <Image
                 src={footerLogo}
                 alt=""
-                width={40}
-                height={32}
-                className="mt-2"
+                className="mt-2 h-auto w-10"
               />
               <p className="mt-4 text-pretty text-white text-[24px]">
-                عقار رود
+                {t("brandName")}
               </p>
             </div>
-            <p className="ds-footerText-gold w-67">
-              المنصة العقارية الأكثر ثقة في مصر والشرق الاوسط ، نوفر لك حلولاً
-              سكنية واستثمارية متكاملة بلمسة تقنية حديثة.
+            <p className="text-[#E9E3D0] w-67">
+              {t("description")}
             </p>
           </div>
           {/* Second Col */}
           <div className="max-w-md">
             <div className="flex gap-2 items-center mb-8">
               <p className="mt-4 text-pretty text-white text-[22px] font-semibold">
-                روابط سريعة
+                {t("quickLinksTitle")}
               </p>
             </div>
             <ul className="flex flex-col gap-1 ds-footerText-gold ">
               <li>
-                <a href="">تعرف علينا</a>
+                <a href="">{t("links.about")}</a>
               </li>
               <li>
-                <a href="">سياسة الخصوصية</a>
+                <a href="/privacy">{t("links.privacy")}</a>
               </li>
               <li>
-                <a href="">الشروط والأحكام</a>
+                <a href="/terms-and-conditions">{t("links.terms")}</a>
               </li>
               <li>
-                <a href="">اتصل بنا</a>
+                <a href="">{t("links.contact")}</a>
               </li>
             </ul>
           </div>
@@ -52,21 +53,21 @@ function Footer() {
           <div className="max-w-md">
             <div className="flex gap-2 items-center mb-6">
               <p className="mt-4 text-pretty text-white text-[22px] font-semibold">
-                المشاريع
+                {t("projectsTitle")}
               </p>
             </div>
             <ul className="flex flex-col gap-1 ds-footerText-gold ">
               <li>
-                <a href="">مشاريع العاصمة الإدارية الجديدة</a>
+                <a href="">{t("projects.administrativeCapital")}</a>
               </li>
               <li>
-                <a href="">مشاريع العالمين الجديدة</a>
+                <a href="">{t("projects.newAlamein")}</a>
               </li>
               <li>
-                <a href="">فلل للبيع </a>
+                <a href="">{t("projects.villasForSale")}</a>
               </li>
               <li>
-                <a href=""> شقق للبيع</a>
+                <a href="">{t("projects.apartmentsForSale")}</a>
               </li>
             </ul>
           </div>
@@ -74,22 +75,22 @@ function Footer() {
           <div className="max-w-md">
             <div className="flex gap-2 items-center mb-7">
               <p className="mt-4 text-pretty text-white text-[22px] font-semibold">
-                النشرة البريدية
+                {t("newsletterTitle")}
               </p>
             </div>
             <div className="flex flex-col">
-              <p className="ds-footerText-gold text-[14px] mb-2">
-                اشترك لتصلك أحدث المشاريع والعروض العقارية حصرياً.
+              <p className="text-[#E9E3D0] text-[14px] mb-2">
+                {t("newsletterDescription")}
               </p>
             </div>
             <div className="flex items-center">
               <input
-                type="text"
-                placeholder="بريدك الإلكتروني"
+                type="email"
+                placeholder={t("emailPlaceholder")}
                 className="border border-[#43474E] text-white p-1 rounded-sm outline-none focus:outline-none"
               />
               <Button className="text-white rounded-sm p-4 bg-[#6F643D]">
-                اشترك
+                {t("subscribe")}
               </Button>
             </div>
           </div>
@@ -97,22 +98,22 @@ function Footer() {
         {/* Copyright Notice */}
         <div className="mt-12 flex flex-col gap-6 border-t border-[#B9A666] pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-[#E0E2E7]">
-            © 2026 جميع الحقوق محفوظة عقار رود .
+            {t("copyright")}
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
             <ul className="flex gap-4 text-[#E0E2E7]">
               <li>
-                <a href="">
+                <a href="" aria-label={t("social.share")}>
                   <Share2 />
                 </a>
               </li>
               <li>
-                <a href="">
+                <a href="" aria-label={t("social.website")}>
                   <Globe />
                 </a>
               </li>
               <li>
-                <a href="">
+                <a href="" aria-label={t("social.help")}>
                   <MessageCircleQuestionMark />
                 </a>
               </li>

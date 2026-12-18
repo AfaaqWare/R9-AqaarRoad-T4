@@ -1,17 +1,20 @@
 import NavData from "@/shared/utils/data";
+import { useTranslations } from "next-intl";
 
 function NavContent() {
+  const t = useTranslations("guest.navbar");
+
   return (
     <nav className="flex-1">
-      <ul className="hidden lg:flex gap-2 md:gap-4 xl:gap-10 font-semibold">
-        {NavData.map((item) => (
+      <ul className="hidden gap-2 font-semibold md:gap-4 lg:flex xl:gap-10">
+        {NavData.map(item => (
           <li key={item.id}>
             <a
               href={item.link}
               autoFocus={item.id === 1}
-              className="ds-text-gold hover:text-[#a08d50] focus:text-[#a08d50] focus:underline outline-none transition-all text-[16px]"
+              className="ds-text-gold text-[16px] transition-all outline-none hover:text-[#a08d50] focus:text-[#a08d50] focus:underline"
             >
-              {item.title}
+              {t(`links.${item.title}`)}
             </a>
           </li>
         ))}

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { ProfileHeader } from "@/modules/profile/components/molecules/ProfileHeader";
-import { ProfileNavTabs } from "@/modules/profile/components/molecules/ProfileNavTabs";
+import { ProfileHeader } from "@/shared/components/molecules/ProfileHeader";
+import { ProfileNavTabs } from "@/shared/components/molecules/ProfileNavTabs";
 import {
   CURRENT_USER_PROFILE,
   INITIAL_UNREAD_COUNTS,
-} from "@/modules/profile/utils/data";
+} from "@/shared/utils/data";
 
 export default function ProfileCommunicationsLayout({
   children,

@@ -1,5 +1,4 @@
 
-
 import avatar1 from '@/assets/images/avatar1.png.jpg'
 import avatar2 from '@/assets/images/avatar2.png.jpg'
 import avatar3 from '@/assets/images/avatar3.png.jpg'
@@ -7,6 +6,11 @@ import mapPreview from "@/assets/images/تفعيل الموقع.jpg"
 import mapPins from "@/assets/images/Frame 2147223660.jpg"
 import heroImage from "@/assets/images/hero-image.jpg";
 import heroAbout from "@/assets/images/hero-about.jpg"
+
+// Privacy images
+import privacyHeroImage from "@/assets/images/privacy-hero-image.jpg"
+import privacyImage from "@/assets/images/privacy-image.jpg"
+
 // Marquee Items
 import marqueeItem1 from "@/assets/images/image 2.png"
 import marqueeItem2 from "@/assets/images/image 4.png"
@@ -27,4 +31,6 @@ export {
   avatar2,
   avatar3,
   marqueItems,
+  privacyHeroImage,
+  privacyImage,
 }
