@@ -34,7 +34,7 @@ function Footer() {
                 {t("quickLinksTitle")}
               </p>
             </div>
-            <ul className="flex flex-col gap-1 text-[#E9E3D0] ">
+            <ul className="flex flex-col gap-1 ds-footerText-gold ">
               <li>
                 <a href="">{t("links.about")}</a>
               </li>
@@ -56,7 +56,7 @@ function Footer() {
                 {t("projectsTitle")}
               </p>
             </div>
-            <ul className="flex flex-col gap-1 text-[#E9E3D0] ">
+            <ul className="flex flex-col gap-1 ds-footerText-gold ">
               <li>
                 <a href="">{t("projects.administrativeCapital")}</a>
               </li>
