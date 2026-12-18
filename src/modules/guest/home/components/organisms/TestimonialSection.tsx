@@ -1,9 +1,10 @@
 import Btn from "@/modules/guest/components/atoms/Btn";
 import Heading from "@/modules/guest/components/atoms/Heading";
-import Paragraph from "@/modules/guest/components/atoms/Paragraph";
+import { Text } from "@/shared/components/atoms/Text";
 import TestimonialCard from "@/modules/guest/home/components/molecules/TestimonialCard";
 import { cards } from "@/modules/guest/utils/testimonial-cards-data";
 import { useTranslations } from "next-intl";
+import Paragraph from "@/modules/guest/components/atoms/Paragraph";
 
 export default function TestimonialSection() {
   const t = useTranslations("guest.home.testimonials");
@@ -19,7 +20,7 @@ export default function TestimonialSection() {
       <Btn className="text-center cursor-pointer text-[#1C2638] font-bold text-[18px] leading-[24px]">
         {t("writeReview")}
       </Btn>
-      <div className="flex flex-col md:flex-row m-[16px] items-center justify-center gap-[36px]">
+      <div className="flex flex-wrap m-[16px] items-center justify-center gap-[36px]">
         {cards.map((card) => (
           <TestimonialCard
             key={card.id}

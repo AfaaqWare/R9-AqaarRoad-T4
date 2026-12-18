@@ -38,3 +38,30 @@ export const INITIAL_UNREAD_COUNTS = {
   messages: 4,
   notifications: 3,
 } as const;
+
+const projectOption1 = [
+  { label: "كل المدن", value: null },
+  { label: "Apple", value: "apple" },
+  { label: "Banana", value: "banana" },
+  { label: "Blueberry", value: "blueberry" },
+];
+const projectOption2 = [
+  { label: "الكل", value: null },
+  { label: "Apple", value: "apple" },
+  { label: "Banana", value: "banana" },
+  { label: "Blueberry", value: "blueberry" },
+];
+const projectOption3 = [
+  { label: "كل المطورين", value: null },
+  { label: "Apple", value: "apple" },
+  { label: "Banana", value: "banana" },
+  { label: "Blueberry", value: "blueberry" },
+];
+const projectOption4 = [
+  { label: "أي سعر", value: null },
+  { label: "Apple", value: "apple" },
+  { label: "Banana", value: "banana" },
+  { label: "Blueberry", value: "blueberry" },
+];
+
+export { projectOption1, projectOption2, projectOption3, projectOption4 };

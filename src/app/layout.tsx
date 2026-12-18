@@ -51,12 +51,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={direction}
       className={`${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className=" min-h-full">
+      <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ReactQueryProvider>
             <Navbar />
             <DirectionProvider direction={direction}>
-              {children}
+              <main className="flex-1">{children}</main>
             </DirectionProvider>
             <Footer />
             <Toaster />

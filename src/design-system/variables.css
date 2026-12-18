@@ -14,6 +14,22 @@
   --font-sans: var(--font-cairo), sans-serif;
   --font-heading: var(--font-cairo), sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --text-title-40: 40px;
+  --leading-title-48: 48px;
+  --text-28: 28px;
+  --leading-40: 40px;
+  --leading-12: 12px;
+
+  /* Responsive typography utilities */
+  --text-title-xl: var(--title-xl);
+  --text-title-lg: var(--title-lg);
+  --text-title-md: var(--title-md);
+  --text-title-sm: var(--title-sm);
+  --text-md: var(--text-md);
+  --text-title-xs: var(--title-xs);
+  --text-body-lg: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
+  --text-body-xl: var(--text-body-xl);
+  --text-dashboard-label: 0.8125rem;
 
   /* Color names Tailwind can use */
   --color-background: var(--background);
@@ -26,6 +42,8 @@
   --color-comment: var(--color-bg-comment);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--gold-normal-hover);
+  --color-primary-dark: var(--gold-dark);
+  --color-primary-dark-hover: #6f643d;
   --color-secondary: var(--blue-normal);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--blue-normal-hover);
@@ -262,6 +280,7 @@
     --space-2xl: 28px;
     --space-3xl: 32px;
     --space-4xl: 36px;
+    --space-5xl: 72px;
     --space-section: clamp(2.5rem, 1.75rem + 3vw, 4.25rem); /* 40 → 68px */
 
     /* Motion */
