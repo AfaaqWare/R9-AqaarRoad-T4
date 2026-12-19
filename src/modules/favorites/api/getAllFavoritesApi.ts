@@ -1,8 +1,8 @@
 import apiClient from "@/services/ApiClient"
-import { FavoritePropertiesResponse } from "../types/types"
+import { FavoritesResponse } from "../types/types"
 
 async function  getAllFavoritesApi() {
- const response=await apiClient.get<FavoritePropertiesResponse>("/api/Favorites")
+ const response=await apiClient.get<FavoritesResponse>("/api/Favorites")
  return response
 }
 

@@ -1,9 +1,9 @@
 import { useApiQuery } from "@/shared/hooks/useApiQuery"
-import { FavoritePropertiesResponse} from "../types/types"
+import { FavoritesResponse} from "../types/types"
 import getAllFavoritesApi from "../api/getAllFavoritesApi"
 
 const useGetAllFavorites = () => {
- return useApiQuery<FavoritePropertiesResponse>({
+ return useApiQuery<FavoritesResponse>({
     queryKey:["favorites"],
     queryFn:() =>getAllFavoritesApi(),
  })

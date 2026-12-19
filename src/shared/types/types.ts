@@ -16,24 +16,34 @@ export type UserProfileSummary = {
 };
 
 // Property
-export type PropertyType = "apartment" | "villa" | "office";
+
+export interface PropertyBase {
+  title: string;
+  purpose: string;
+  status: string;
+  propertyType: string;
+  price: number;
+  currency: string;
+  areaSize: number;
+  bedroomsCount: number;
+  bathroomsCount: number;
+  primaryImage: string | null;
+  city: string;
+  state: string;
+  publishedAtUtc: string;
+}
+
+export interface PaginatedResponse<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
 
 export type PricePeriod = "sale" | "monthly" | "yearly";
 
-export type Property = {
-  id: string;
-  title: string;
-  type: PropertyType;
-  imageUrl: string;
-  location: { area: string; city: string };
-  price: number;
-  pricePeriod: PricePeriod;
-  bedrooms: number;
-  bathrooms: number;
-  areaSqm: number;
-  isVerified: boolean;
-  isFavorite: boolean;
-};
+
 export interface AddFavoriteResponse {
   propertyId: string;
   favoritedAtUtc: string;
@@ -55,3 +65,4 @@ export type EmptyStateProps = {
   action?: ReactNode;
   className?: string;
 };
+
