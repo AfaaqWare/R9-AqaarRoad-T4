@@ -36,8 +36,8 @@ function PropertyCard({
   const t = useTranslations("properties.propertyCard");
   const locale = useLocale();
 
-  const {
-    propertyId,
+   const {
+    id,
     title,
     price,
     currency,
@@ -46,14 +46,15 @@ function PropertyCard({
     bathroomsCount,
     primaryImage,
     state,
+    isFavorited = false,
   } = property;
 
-  const formattedPrice = new Intl.NumberFormat(locale, {
+   const formattedPrice = new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
   }).format(price);
-
+  
   return (
     <Card
       variant="property"
@@ -71,17 +72,23 @@ function PropertyCard({
   />
 )}
         <div className="absolute inset-x-2 top-2.5 flex items-start justify-between">
-          {onFavoriteToggle && (
-            <Button
-              variant="icon-soft"
-              size="icon-xl"
-              aria-label={t("favorite", { title })}
-              onClick={() => onFavoriteToggle(propertyId)}
-              className="relative z-10"
-            >
-              <HeartIcon aria-hidden="true" fill="currentColor" />
-            </Button>
-          )}
+        
+
+        {onFavoriteToggle && (
+  <Button
+    variant="icon-soft"
+    size="icon-xl"
+    aria-label={t("favorite", { title })}
+    aria-pressed={isFavorited}
+    onClick={() => onFavoriteToggle(id)}
+    className="relative z-10"
+  >
+    <HeartIcon
+      aria-hidden="true"
+      fill={isFavorited ? "currentColor" : "none"}
+    />
+  </Button>
+)}
         </div>
 
         <Badge

@@ -66,3 +66,16 @@ export type EmptyStateProps = {
   className?: string;
 };
 
+
+export interface PropertyCardData {
+  id: string;
+  title: string;
+  price: number;
+  currency: string;
+  areaSize: number;
+  bedroomsCount: number;
+  bathroomsCount: number;
+  primaryImage: string | null;
+  state: string;
+  isFavorited?: boolean;
+}

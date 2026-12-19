@@ -1,6 +1,6 @@
 
 import { ComponentProps } from "react";
-import type { PropertyBase } from "@/shared/types/types";
+import type { PropertyBase, PropertyCardData } from "@/shared/types/types";
 import type { PaginatedResponse } from "@/shared/types/types";
 
 // Favorites page
@@ -53,15 +53,15 @@ export type FavoritesGridProps = {
   onRemove: (propertyId: string) => void;
 };
 
+
+
 export type PropertyCardProps = Omit<
   ComponentProps<"div">,
   "children" | "property"
 > & {
-  property: FavoriteProperty;
+  property: PropertyCardData;
   href: string;
   onFavoriteToggle?: (propertyId: string) => void;
   imageSizes?: string;
 };
-
-
 
