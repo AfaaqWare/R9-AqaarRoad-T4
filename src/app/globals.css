@@ -223,6 +223,12 @@
 @utility ds-text-role {
   color: var(--color-role);
 }
+@utility ds-text-gold {
+  color: var(--gold-normal);
+}
+@utility ds-footerText-gold {
+  color: var(--gold-light-active);
+}
 @utility ds-text-gold-solid {
   color: var(--gold-solid);
 }

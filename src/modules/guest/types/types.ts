@@ -32,6 +32,16 @@ export interface AboutStatCardProps {
   className?: string;
 }
 
+// Contact Page Types
+import type { ReactNode } from "react";
+
+export type ContactInfoType = {
+  id: string;
+  title: string;
+  subTitle: string;
+  info: string;
+  icon: ReactNode;
+};
 export type SearchPropType = {
   onSearchSubmit?: (filters: SearchFilters) => void;
   filters: FilterType;
