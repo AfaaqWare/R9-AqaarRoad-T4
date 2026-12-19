@@ -11,9 +11,6 @@ import { Title } from "@/shared/components/atoms/Title";
 import { Text } from "@/shared/components/atoms/Text";
 
 import {
-  AreaIcon,
-  BathIcon,
-  BedIcon,
   HeartIcon,
   MapPinIcon,
 } from "@/assets/icons/icons";
@@ -21,6 +18,8 @@ import {
 import { formatNumber } from "@/shared/utils/format";
 import type { PropertyCardProps } from "@/modules/favorites/types/types";
 import { PropertySpec } from "./PropertySpec";
+import { List } from "../atoms/List";
+import { PROPERTY_SPECS } from "@/shared/utils/data";
 
 const DEFAULT_IMAGE_SIZES =
   "(min-width: 1024px) 394px, (min-width: 640px) 50vw, 100vw";
@@ -49,12 +48,20 @@ function PropertyCard({
     isFavorited = false,
   } = property;
 
+
+  const specValues = {
+  bathrooms: bathroomsCount,
+  bedrooms: bedroomsCount,
+  area: formatNumber(areaSize, locale),
+};  
+
+
    const formattedPrice = new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
   }).format(price);
-  
+
   return (
     <Card
       variant="property"
@@ -119,23 +126,20 @@ function PropertyCard({
           {state}
         </Text>
 
-        <ul
-          aria-label={t("specsLabel")}
-          className="flex flex-wrap items-center gap-3"
-        >
-          <PropertySpec
-            icon={BathIcon}
-            label={t("bathrooms", { count: bathroomsCount })}
-          />
-          <PropertySpec
-            icon={BedIcon}
-            label={t("bedrooms", { count: bedroomsCount })}
-          />
-          <PropertySpec
-            icon={AreaIcon}
-            label={t("area", { value: formatNumber(areaSize, locale) })}
-          />
-        </ul>
+        <List
+  aria-label={t("specsLabel")}
+  className="flex flex-wrap items-center gap-3"
+>
+  {PROPERTY_SPECS.map(({ id, icon, valueKey }) => (
+    <PropertySpec
+      key={id}
+      icon={icon}
+      label={t(id, {
+        [valueKey]: specValues[id],
+      })}
+    />
+  ))}
+</List>
       </CardContent>
     </Card>
   );

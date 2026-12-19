@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ComponentType, SVGProps } from "react";
+import type { ComponentProps } from "react";
 
 export interface NavItem {
   id: number;
@@ -79,3 +80,7 @@ export interface PropertyCardData {
   state: string;
   isFavorited?: boolean;
 }
+
+
+
+export type ListProps = ComponentProps<"ul">;
