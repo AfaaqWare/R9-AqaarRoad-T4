@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl"
-import { FilterChips } from "@/modules/user/favorites/components/molecules/FilterChips"
+import { FilterChips } from "@/modules/favorites/components/molecules/FilterChips"
 import { Text } from "@/shared/components/atoms/Text"
-import { FAVORITES_FILTERS } from "@/modules/user/favorites/utils/data"
-import type { FavoritesToolbarProps } from "@/modules/user/types/types"
+import { FAVORITES_FILTERS } from "@/modules/favorites/utils/data"
+import type { FavoritesToolbarProps } from "@/modules/favorites/types/types"
 
 function FavoritesToolbar({ filter, onFilterChange, count }: FavoritesToolbarProps) {
   const t = useTranslations("favorites")

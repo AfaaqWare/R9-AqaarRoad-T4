@@ -1,5 +1,5 @@
 import { useApiQuery } from "@/shared/hooks/useApiQuery"
-import { FavoritePropertiesResponse} from "../../types/types"
+import { FavoritePropertiesResponse} from "../types/types"
 import getAllFavoritesApi from "../api/getAllFavoritesApi"
 
 const useGetAllFavorites = () => {

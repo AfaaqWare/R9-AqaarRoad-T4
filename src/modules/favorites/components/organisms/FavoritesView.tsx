@@ -13,7 +13,7 @@ import { FavoritesToolbar } from "../molecules/FavoritesToolbar";
 import { FavoritesGrid } from "./FavoritesGrid";
 import { useFavorites } from "../../hooks/useFavoritesData";
 
-import type { FavoritesFilter } from "@/modules/user/types/types";
+import type { FavoritesFilter } from "@/modules/favorites/types/types";
 
 
 

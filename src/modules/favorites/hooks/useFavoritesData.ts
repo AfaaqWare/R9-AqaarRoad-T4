@@ -5,9 +5,9 @@ import type {
   UseFavoritesResult,
   FavoritesFilter,
   FavoriteProperty,
-} from "@/modules/user/types/types";
+} from "@/modules/favorites/types/types";
 import useGetAllFavorites from "./useGetAllFavorites";
-import useRemoveFavorite from "../../hooks/useRemoveFavorite";
+import useRemoveFavorite from "@/shared/hooks/useRemoveFavorite";
 
 const EMPTY_FAVORITES: FavoriteProperty[] = [];
 
