@@ -42,10 +42,12 @@ export const ContactData: string[] = [
 
 // Contact Page
 import { ContactInfoType } from "../types/types";
-import { BiSolidPhoneCall } from "react-icons/bi";
-import { PiMapPinAreaFill } from "react-icons/pi";
-import { FaWhatsapp } from "react-icons/fa";
-import { CiMail } from "react-icons/ci";
+import {
+  MailIcon,
+  MapPinIcon,
+  MessageCircleIcon,
+  PhoneCallIcon,
+} from "@/assets/icons/icons";
 
 export const ContactInfo: ContactInfoType[] = [
   {
@@ -53,28 +55,28 @@ export const ContactInfo: ContactInfoType[] = [
     title: "اتصل بنا",
     subTitle: "19XXX",
     info: "السبت - الخميس : 9 ص: 6 م",
-    icon: <BiSolidPhoneCall />,
+    icon: <PhoneCallIcon />,
   },
   {
     id: "2",
     title: "العنوان",
     subTitle: "القاهرة الجديدة، مصر",
     info: "التجمع الخامس، القاهرة",
-    icon: <PiMapPinAreaFill />,
+    icon: <MapPinIcon />,
   },
   {
     id: "3",
     title: "واتساب",
     subTitle: "01xxxxxxxxx",
     info: "متاح 24/7",
-    icon: <FaWhatsapp />,
+    icon: <MessageCircleIcon />,
   },
   {
     id: "4",
     title: "البريد الإلكتروني",
     subTitle: "info@aqarroad.com",
     info: "نرد خلال 24 ساعة",
-    icon: <CiMail />,
+    icon: <MailIcon />,
   },
 ];
 // Terms and Conditions page data
