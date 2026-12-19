@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useLogin } from "@/modules/auth/login/hooks/useLogin";
-import type { LoginFormValues } from "@/modules/auth/login/types/login.types";
+import type { LoginFormValues } from "@/modules/auth/types/login.types";
 import { persistAuthSession } from "@/modules/auth/login/utils/authSession";
 import { createLoginSchema } from "@/modules/auth/schema/authSchema";
 import { parseApiError } from "@/shared/api/parseApiError";
@@ -20,11 +20,18 @@ const LOGIN_FIELD_MAP: Record<string, keyof LoginFormValues> = {
   password: "password",
 };
 
+type ApiErrorState =
+  | { type: "key"; key: "errors.generic" | "errors.invalidCredentials" }
+  | { type: "raw"; message: string }
+  | null;
+
+const GENERIC_FALLBACK_SENTINEL = "__AUTH_GENERIC_ERROR__";
+
 /** Manages login form state, Yup validation, submission, and API error mapping. */
 export function useLoginForm() {
   const tAuth = useTranslations("auth");
   const router = useRouter();
-  const [apiError, setApiError] = useState<string | null>(null);
+  const [apiErrorState, setApiErrorState] = useState<ApiErrorState>(null);
 
   const form = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),
@@ -52,7 +59,7 @@ export function useLoginForm() {
   const loginMutation = useLogin();
 
   const onSubmit = form.handleSubmit((values) => {
-    setApiError(null);
+    setApiErrorState(null);
 
     loginMutation.mutate(
       {
@@ -61,7 +68,7 @@ export function useLoginForm() {
       },
       {
         onSuccess: (data) => {
-          setApiError(null);
+          setApiErrorState(null);
           persistAuthSession(data);
           toast.success(tAuth("success.login"));
           router.push("/");
@@ -69,13 +76,13 @@ export function useLoginForm() {
         },
         onError: (error) => {
           if (isAxiosError(error) && error.response?.status === 401) {
-            setApiError(tAuth("errors.invalidCredentials"));
+            setApiErrorState({ type: "key", key: "errors.invalidCredentials" });
             return;
           }
 
           const { fieldErrors, formMessage } = parseApiError<
             keyof LoginFormValues
-          >(error, tAuth("errors.generic"), LOGIN_FIELD_MAP);
+          >(error, GENERIC_FALLBACK_SENTINEL, LOGIN_FIELD_MAP);
 
           for (const [field, message] of Object.entries(fieldErrors)) {
             if (message) {
@@ -86,11 +93,24 @@ export function useLoginForm() {
             }
           }
 
-          setApiError(formMessage);
+          setApiErrorState(
+            formMessage === null
+              ? null
+              : formMessage === GENERIC_FALLBACK_SENTINEL
+                ? { type: "key", key: "errors.generic" }
+                : { type: "raw", message: formMessage },
+          );
         },
       },
     );
   });
+
+  const apiError =
+    apiErrorState === null
+      ? null
+      : apiErrorState.type === "key"
+        ? tAuth(apiErrorState.key)
+        : apiErrorState.message;
 
   return {
     form,

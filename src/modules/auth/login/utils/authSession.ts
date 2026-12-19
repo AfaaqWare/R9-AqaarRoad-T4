@@ -1,18 +1,54 @@
-import type { LoginResponseDto } from "@/modules/auth/login/types/login.types";
+import { ENV } from "@/config/env";
+import type { LoginResponseDto } from "@/modules/auth/types/login.types";
 import { TokenService } from "@/services/tokenService";
 
-/** Persists the authenticated access token cookie after login. */
-export function persistAuthSession(data: LoginResponseDto): void {
-  const expiresDays =
-    typeof data.refreshTokenExpiresInDays === "number" &&
-    Number.isFinite(data.refreshTokenExpiresInDays)
-      ? data.refreshTokenExpiresInDays
-      : undefined;
+const MINUTES_PER_DAY = 1440;
+const MS_PER_DAY = 86_400_000;
 
-  TokenService.setToken(data.token, expiresDays);
+function setRefreshTokenCookie(token: string, expiresDays = 1): void {
+  if (typeof document === "undefined") return;
+  const expires = new Date(Date.now() + expiresDays * MS_PER_DAY).toUTCString();
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  document.cookie = `${encodeURIComponent(ENV.REFRESH_TOKEN_KEY)}=${encodeURIComponent(token)}; Expires=${expires}; Path=/; SameSite=Strict${secure}`;
 }
 
-/** Clears the authenticated session token cookie. */
+function removeRefreshTokenCookie(): void {
+  if (typeof document === "undefined") return;
+  document.cookie = `${encodeURIComponent(ENV.REFRESH_TOKEN_KEY)}=; Max-Age=0; Path=/; SameSite=Strict`;
+}
+
+/** Persists the authenticated access and refresh token cookies after login. */
+export function persistAuthSession(data: LoginResponseDto): void {
+  const accessExpiresDays =
+    typeof data.expiresInMinutes === "number" &&
+    Number.isFinite(data.expiresInMinutes) &&
+    data.expiresInMinutes > 0
+      ? data.expiresInMinutes / MINUTES_PER_DAY
+      : undefined;
+
+  TokenService.setToken(data.token, accessExpiresDays);
+
+  if (data.refreshToken) {
+    const parsedRefreshDays =
+      typeof data.refreshTokenExpiresInDays === "number"
+        ? data.refreshTokenExpiresInDays
+        : typeof data.refreshTokenExpiresInDays === "string"
+          ? Number(data.refreshTokenExpiresInDays)
+          : undefined;
+
+    const refreshExpiresDays =
+      typeof parsedRefreshDays === "number" &&
+      Number.isFinite(parsedRefreshDays) &&
+      parsedRefreshDays > 0
+        ? parsedRefreshDays
+        : undefined;
+
+    setRefreshTokenCookie(data.refreshToken, refreshExpiresDays);
+  }
+}
+
+/** Clears both access and refresh token cookies. */
 export function clearAuthSession(): void {
   TokenService.removeToken();
+  removeRefreshTokenCookie();
 }

@@ -7,6 +7,7 @@ export interface LoginRequestDto {
 /** Success payload returned by POST /api/Auth/login (`LoginResponseDto`). */
 export interface LoginResponseDto {
   token: string;
+  expiresInMinutes?: number;
   refreshToken?: string;
   refreshTokenExpiresInDays?: number | string;
 }

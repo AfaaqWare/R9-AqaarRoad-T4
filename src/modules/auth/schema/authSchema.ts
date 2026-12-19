@@ -2,7 +2,7 @@ import * as yup from "yup";
 import type {
   LoginFormValues,
   LoginValidationTranslator,
-} from "@/modules/auth/login/types/login.types";
+} from "@/modules/auth/types/login.types";
 import type {
   RegisterFormValues,
   RegisterValidationTranslator,
