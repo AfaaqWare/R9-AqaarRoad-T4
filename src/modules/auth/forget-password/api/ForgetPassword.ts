@@ -1,4 +1,4 @@
-import {ForgetPasswordRequest, ForgetPasswordResponse} from "../types/forgetpassword";
+import {ForgetPasswordRequest, ForgetPasswordResponse} from "@/modules/auth/types/forgetpassword";
 import apiClient from "@/services/ApiClient";
 export function forgetPasswordApi(payload: ForgetPasswordRequest) {
   return apiClient.post<ForgetPasswordResponse>(

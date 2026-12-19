@@ -8,15 +8,16 @@ import * as yup from "yup";
 import InputForm from "@/shared/components/atoms/inputForm";
 import { Button } from "@/shared/components/ui/button";
 import { Text } from "@/shared/components/atoms/Text";
-import { useForgetPassword } from "@/modules/auth/hooks/useForgetPassword";
+import { useForgetPassword } from "@/modules/auth/forget-password/hooks/useForgetPassword";
 import {parseApiError} from "@/shared/api/parseApiError";
 import type {
   ForgotPasswordEmailFormProps,
   ForgotPasswordFormValues,
 } from "@/modules/auth/types/forgetpassword";
+import { createForgotPasswordEmailSchema } from "@/modules/auth/schema/authSchema";
 
 export default function ForgotPasswordEmailForm({
-  redirectTo = "/auth/forget-password/step-two",
+  redirectTo = "/verify",
 }: ForgotPasswordEmailFormProps) {
   const t = useTranslations("auth.forgotPassword");
   const locale = useLocale();
@@ -28,17 +29,7 @@ export default function ForgotPasswordEmailForm({
     text: string;
   } | null>(null);
 
-  const schema = useMemo(
-    () =>
-      yup.object({
-        email: yup
-          .string()
-          .trim()
-          .required(t("validation.emailRequired"))
-          .email(t("validation.emailInvalid")),
-      }),
-    [t]
-  );
+const schema = useMemo(() => createForgotPasswordEmailSchema(t), [t]);
 
   const {
     register,
