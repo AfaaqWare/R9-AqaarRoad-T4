@@ -19,7 +19,7 @@ import {
 } from "@/assets/icons/icons";
 
 import { formatNumber } from "@/shared/utils/format";
-import type { PropertyCardProps } from "@/modules/user/types/types";
+import type { PropertyCardProps } from "@/modules/favorites/types/types";
 import { PropertySpec } from "./PropertySpec";
 
 const DEFAULT_IMAGE_SIZES =

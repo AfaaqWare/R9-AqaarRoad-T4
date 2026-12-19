@@ -34,6 +34,10 @@ export type Property = {
   isVerified: boolean;
   isFavorite: boolean;
 };
+export interface AddFavoriteResponse {
+  propertyId: string;
+  favoritedAtUtc: string;
+}
 
 export type PropertySpecProps = {
   icon: ComponentType<SVGProps<SVGSVGElement>>;
