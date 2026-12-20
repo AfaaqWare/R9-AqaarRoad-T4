@@ -326,7 +326,13 @@
         "booking": "احجز موعدًا"
       },
       "login": "تسجيل الدخول",
-      "addProperty": "+ أضف عقارك"
+      "addProperty": "+ أضف عقارك",
+      "accountMenu": "قائمة الحساب",
+      "profile": "الملف الشخصي",
+      "favorites": "المفضلة",
+      "notifications": "الإشعارات",
+      "logout": "تسجيل الخروج",
+      "logoutSuccess": "تم تسجيل الخروج بنجاح."
     },
     "footer": {
       "brandName": "عقار رود",
