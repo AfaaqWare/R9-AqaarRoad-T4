@@ -1,10 +1,9 @@
 # Properties Module
 
-Property management features for signed-in users, including the add-property flow and its shared UI, types, and helpers.
+Property management features for signed-in users, with shared UI, layouts, types, and helpers.
 
 ## Structure
 
-- `add/` — components and logic specific to creating a property.
 - `components/` — property-management UI shared across property flows.
 - `layout/` — layout components used by property-management pages.
 - `types/` — TypeScript types for property-management data.
