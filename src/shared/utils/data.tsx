@@ -1,5 +1,10 @@
 import { NavigationIcon, TrendingUpIcon } from "@/assets/icons/icons";
 import { UserProfileSummary } from "../types/types";
+import {
+  AreaIcon,
+  BathIcon,
+  BedIcon,
+} from "@/assets/icons/icons";
 
 export const FEATURES = [
   { key: "location", icon: NavigationIcon },
@@ -65,3 +70,23 @@ const projectOption4 = [
 ];
 
 export { projectOption1, projectOption2, projectOption3, projectOption4 };
+
+
+// properties
+export const PROPERTY_SPECS = [
+  {
+    id: "bathrooms",
+    icon: BathIcon,
+    valueKey: "count",
+  },
+  {
+    id: "bedrooms",
+    icon: BedIcon,
+    valueKey: "count",
+  },
+  {
+    id: "area",
+    icon: AreaIcon,
+    valueKey: "value",
+  },
+] as const;

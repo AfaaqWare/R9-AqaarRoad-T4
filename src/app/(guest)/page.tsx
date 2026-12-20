@@ -8,8 +8,8 @@ import TestimonialSection from "@/modules/guest/home/components/organisms/Testim
 
 export default function Home() {
   return (
-    <main>
-      <div className="min-h-[93vh]">
+    <main className="flex flex-col gap-16 sm:gap-20">
+      <div className="flex flex-col">
         <HeroSection />
         <HomeStats />
       </div>

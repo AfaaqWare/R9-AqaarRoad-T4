@@ -27,7 +27,40 @@
       "submit": "Log In",
       "submitting": "Logging in...",
       "noAccountPrompt": "Don't have an account?",
-      "createAccountLink": "Create a new account"
+      "createAccountLink": "Create a new account",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "example@domain.com"
+    },
+    "forgotPassword": {
+      "steps": {
+        "step1": "Step 1 of 3",
+        "step2": "Step 2 of 3",
+        "step3": "Step 3 of 3"
+      },
+      "title": "Forgot Password?",
+      "description": "Enter the email address and phone number linked to your account, and we will send you a secure verification code.",
+      "fields": {
+        "email": {
+          "label": "Email Address",
+          "placeholder": "user@example.com"
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "01***********"
+        }
+      },
+      "actions": {
+        "sendCode": "Send Verification Code",
+        "backToLogin": "Back to Login"
+      },
+      "feedback": {
+        "defaultError": "Something went wrong while sending",
+        "defaultSuccess": "Password reset request sent successfully"
+      },
+      "validation": {
+        "emailRequired": "Email is required",
+        "emailInvalid": "Please enter a valid email address"
+      }
     },
     "register": {
       "meta": {
@@ -95,6 +128,13 @@
       "passwordsMismatch": "Passwords do not match",
       "roleRequired": "Please select an account type",
       "acceptTermsRequired": "You must confirm the information above"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "invalidCredentials": "Invalid email or password."
+    },
+    "success": {
+      "login": "Logged in successfully."
     }
   },
   "site": {
@@ -294,7 +334,13 @@
         "booking": "Book an Appointment"
       },
       "login": "Log In",
-      "addProperty": "+ List a Property"
+      "addProperty": "+ List a Property",
+      "accountMenu": "Account menu",
+      "profile": "Profile",
+      "favorites": "Favorites",
+      "notifications": "Notifications",
+      "logout": "Log out",
+      "logoutSuccess": "You have been logged out successfully."
     },
     "footer": {
       "brandName": "Aqar Road",
@@ -470,6 +516,7 @@
       }
     }
   },
+
   "privacyPage": {
     "hero": {
       "badge": "Legal Document",
