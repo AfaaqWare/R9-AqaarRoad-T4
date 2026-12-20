@@ -294,7 +294,13 @@
         "booking": "Book an Appointment"
       },
       "login": "Log In",
-      "addProperty": "+ List a Property"
+      "addProperty": "+ List a Property",
+      "accountMenu": "Account menu",
+      "profile": "Profile",
+      "favorites": "Favorites",
+      "notifications": "Notifications",
+      "logout": "Log out",
+      "logoutSuccess": "You have been logged out successfully."
     },
     "footer": {
       "brandName": "Aqar Road",

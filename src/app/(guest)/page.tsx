@@ -9,10 +9,8 @@ import TestimonialSection from "@/modules/guest/home/components/organisms/Testim
 export default function Home() {
   return (
     <main>
-      <div className="min-h-[93vh]">
-        <HeroSection />
-        <HomeStats />
-      </div>
+      <HeroSection />
+      <HomeStats />
       <UserJourney />
       <MapSearchSection />
       <SpecialDevelopersSec />
