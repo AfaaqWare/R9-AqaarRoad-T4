@@ -4,7 +4,7 @@ import Login from "../atoms/Login";
 import NavContent from "../atoms/NavContent";
 import LocaleSwitcher from "@/shared/components/molecules/LocaleSwitcher";
 
-function Navbar() {
+function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
   return (
     <header className="sticky top-0 z-50 w-full bg-white px-2">
       <div className="mx-auto flex h-16 items-center  px-4 sm:px-6 lg:px-20">
@@ -12,7 +12,7 @@ function Navbar() {
         <NavContent />
         <div className="flex items-center gap-2">
           <LocaleSwitcher />
-          <Login />
+          <Login isAuthenticated={isAuthenticated} />
         </div>
       </div>
     </header>
