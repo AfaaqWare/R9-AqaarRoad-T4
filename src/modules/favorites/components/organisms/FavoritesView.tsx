@@ -14,7 +14,7 @@ import { FavoritesToolbar } from "../molecules/FavoritesToolbar";
 import { FavoritesGrid } from "./FavoritesGrid";
 import { useFavorites } from "../../hooks/useFavoritesData";
 
-import type { FavoritesFilter } from "@/modules/user/favorites/types/types";
+import type { FavoritesFilter } from "@/modules/favorites/types/types";
 
 const PAGE_SIZE = 20;
 
