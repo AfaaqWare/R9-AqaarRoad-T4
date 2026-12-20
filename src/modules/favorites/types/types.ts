@@ -1,6 +1,5 @@
 
-import { ComponentProps } from "react";
-import type { PropertyBase, PropertyCardData } from "@/shared/types/types";
+import type { PropertyBase} from "@/shared/types/types";
 import type { PaginatedResponse } from "@/shared/types/types";
 
 // Favorites page
