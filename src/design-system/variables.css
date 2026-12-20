@@ -106,6 +106,9 @@
     /* White */
     --white-alt: #e0e2e7;
 
+    /* green */
+    --green-neon: #00d492;
+    --green-soft: #05df724a;
     /* Brand Colors */
     --color-primary: var(--gold-normal);
     --color-primary-hover: var(--gold-normal-hover);
@@ -155,6 +158,7 @@
     --color-text-title: #1c2638;
     --color-text-description: #5e5d5d;
     --color-text-gold: #6f643d;
+    --color-text-property-active: #f5f2e8;
 
     --color-error: #ef4444;
     --color-text-light: var(--blue-light-hover);

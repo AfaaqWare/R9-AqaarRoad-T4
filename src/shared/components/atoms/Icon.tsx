@@ -41,6 +41,7 @@ function Icon({
   variant,
   size,
   className,
+  tone,
   ...props
 }: IconProps) {
   const a11yProps = label
@@ -49,7 +50,7 @@ function Icon({
 
   return (
     <span
-      className={cn(iconVariants({ variant, size }), className)}
+      className={cn(iconVariants({ variant, size, tone }), className)}
       {...a11yProps}
       {...props}
     >
