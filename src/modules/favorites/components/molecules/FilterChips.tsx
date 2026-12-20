@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 import { Button } from "@/shared/components/ui/button"
-import type { FilterChipsProps } from "@/modules/user/types/types"
+import type { FilterChipsProps } from "@/modules/favorites/types/types"
 
 function FilterChips<T extends string>({
   options,

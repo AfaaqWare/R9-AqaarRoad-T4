@@ -1,20 +1,26 @@
 
+ import { useMemo } from "react";
 
-import { useMemo } from "react";
 import type {
   UseFavoritesResult,
   FavoritesFilter,
   FavoriteProperty,
-} from "@/modules/user/types/types";
+} from "@/modules/favorites/types/types";
+
 import useGetAllFavorites from "./useGetAllFavorites";
-import useRemoveFavorite from "../../hooks/useRemoveFavorite";
+import useRemoveFavorite from "@/shared/hooks/useRemoveFavorite";
 
 const EMPTY_FAVORITES: FavoriteProperty[] = [];
 
 export function useFavorites(
-  filter: FavoritesFilter
+  filter: FavoritesFilter,
+  page: number,
+  pageSize: number
 ): UseFavoritesResult {
-  const { data, isLoading, isError } = useGetAllFavorites();
+  const { data, isLoading, isError } = useGetAllFavorites(
+    page,
+    pageSize
+  );
 
   const { mutate: remove, isPending: isRemoving } =
     useRemoveFavorite();
@@ -37,5 +43,7 @@ export function useFavorites(
     isError,
     remove,
     isRemoving,
+    currentPage: data?.page ?? page,
+    totalPages: data?.totalPages ?? 0,
   };
 }

@@ -1,6 +1,6 @@
 
 import apiClient from "@/services/ApiClient";
-import { AddFavoriteResponse } from "../types/types";
+import { AddFavoriteResponse } from "@/shared/types/types";
 
 export async function addFavoriteApi(
   propertyId: string

@@ -1,7 +1,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useApiMutation } from "@/shared/hooks/useApiMutation";
-import { addFavoriteApi } from "../api/addFavoriteApi";
+import { addFavoriteApi } from "@/shared/api/addFavoriteApi";
 
 const useAddFavorite = () => {
   const queryClient = useQueryClient();

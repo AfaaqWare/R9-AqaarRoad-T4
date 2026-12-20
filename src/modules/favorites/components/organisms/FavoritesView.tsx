@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -7,20 +6,23 @@ import { useTranslations } from "next-intl";
 
 import { EmptyState, ErrorState, LoadingState } from "@/core/ui-states";
 import { Button } from "@/shared/components/ui/button";
+import { Pagination } from "@/shared/components/molecules/Pagination";
+
 import { HeartIcon, SearchAlertIcon } from "@/assets/icons/icons";
 
 import { FavoritesToolbar } from "../molecules/FavoritesToolbar";
 import { FavoritesGrid } from "./FavoritesGrid";
 import { useFavorites } from "../../hooks/useFavoritesData";
 
-import type { FavoritesFilter } from "@/modules/user/types/types";
+import type { FavoritesFilter } from "@/modules/favorites/types/types";
 
-
+const PAGE_SIZE = 20;
 
 function FavoritesView() {
   const t = useTranslations("favorites");
 
   const [filter, setFilter] = useState<FavoritesFilter>("all");
+  const [page, setPage] = useState(1);
 
   const {
     favorites,
@@ -28,7 +30,9 @@ function FavoritesView() {
     isLoading,
     isError,
     remove,
-  } = useFavorites(filter);
+    currentPage,
+    totalPages,
+  } = useFavorites(filter, page, PAGE_SIZE);
 
   if (isLoading) {
     return <LoadingState />;
@@ -58,15 +62,26 @@ function FavoritesView() {
     <>
       <FavoritesToolbar
         filter={filter}
-        onFilterChange={setFilter}
+        onFilterChange={(nextFilter) => {
+          setFilter(nextFilter);
+          setPage(1);
+        }}
         count={filteredFavorites.length}
       />
 
       {filteredFavorites.length > 0 ? (
-        <FavoritesGrid
-          favorites={filteredFavorites}
-          onRemove={remove}
-        />
+        <>
+          <FavoritesGrid
+            favorites={filteredFavorites}
+            onRemove={remove}
+          />
+
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setPage}
+          />
+        </>
       ) : (
         <EmptyState
           variant="bordered"
