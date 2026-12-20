@@ -57,13 +57,3 @@ export type FavoritesGridProps = {
 
 
 
-export type PropertyCardProps = Omit<
-  ComponentProps<"div">,
-  "children" | "property"
-> & {
-  property: PropertyCardData;
-  href: string;
-  onFavoriteToggle?: (propertyId: string) => void;
-  imageSizes?: string;
-};
-
