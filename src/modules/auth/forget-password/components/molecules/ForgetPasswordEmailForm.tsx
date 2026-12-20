@@ -1,10 +1,9 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState ,useRef} from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 import InputForm from "@/shared/components/atoms/inputForm";
 import { Button } from "@/shared/components/ui/button";
 import { Text } from "@/shared/components/atoms/Text";
@@ -44,9 +43,16 @@ const schema = useMemo(() => createForgotPasswordEmailSchema(t), [t]);
     defaultValues: { email: "" },
   });
 
-  useEffect(() => {
-    void trigger();
-  }, [locale, trigger]);
+const prevLocaleRef = useRef(locale);
+
+useEffect(() => {
+  if (prevLocaleRef.current !== locale) {
+    prevLocaleRef.current = locale;
+    if (errors.email) {
+      void trigger("email");
+    }
+  }
+}, [locale, errors.email, trigger]);
 
   const onSubmit = (data: ForgotPasswordFormValues) => {
   setFeedback(null);
