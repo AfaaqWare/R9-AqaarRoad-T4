@@ -27,7 +27,9 @@
       "submit": "Log In",
       "submitting": "Logging in...",
       "noAccountPrompt": "Don't have an account?",
-      "createAccountLink": "Create a new account"
+      "createAccountLink": "Create a new account",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "example@domain.com"
     },
     "register": {
       "meta": {
@@ -95,6 +97,13 @@
       "passwordsMismatch": "Passwords do not match",
       "roleRequired": "Please select an account type",
       "acceptTermsRequired": "You must confirm the information above"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "invalidCredentials": "Invalid email or password."
+    },
+    "success": {
+      "login": "Logged in successfully."
     }
   },
   "site": {

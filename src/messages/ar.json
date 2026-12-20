@@ -27,7 +27,9 @@
       "submit": "تسجيل الدخول",
       "submitting": "جاري تسجيل الدخول...",
       "noAccountPrompt": "هل لديك حساب؟",
-      "createAccountLink": "إنشاء حساب جديد"
+      "createAccountLink": "إنشاء حساب جديد",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "example@domain.com"
     },
     "register": {
       "meta": {
@@ -95,6 +97,13 @@
       "passwordsMismatch": "كلمتا المرور غير متطابقتين",
       "roleRequired": "يرجى اختيار نوع الحساب",
       "acceptTermsRequired": "يجب الموافقة على البيانات الموجودة أعلاه"
+    },
+    "errors": {
+      "generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+    },
+    "success": {
+      "login": "تم تسجيل الدخول بنجاح."
     }
   },
   "site": {
