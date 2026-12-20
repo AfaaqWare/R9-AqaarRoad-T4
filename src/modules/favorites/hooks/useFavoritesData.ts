@@ -5,7 +5,7 @@ import type {
   UseFavoritesResult,
   FavoritesFilter,
   FavoriteProperty,
-} from "@/modules/favorites/types/types";
+} from "@/modules/user/favorites/types/types";
 
 import useGetAllFavorites from "./useGetAllFavorites";
 import useRemoveFavorite from "@/shared/hooks/useRemoveFavorite";

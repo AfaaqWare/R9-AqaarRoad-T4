@@ -1,4 +1,4 @@
-import type { FavoritesFilter } from "@/modules/favorites/types/types"
+import type { FavoritesFilter } from "@/modules/user/favorites/types/types"
 
 export const FAVORITES_FILTERS = [
   "all",

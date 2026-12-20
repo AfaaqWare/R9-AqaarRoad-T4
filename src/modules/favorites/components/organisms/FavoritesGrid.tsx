@@ -1,6 +1,6 @@
 
 import { PropertyCard } from "@/shared/components/molecules/PropertyCard";
-import type { FavoritesGridProps } from "@/modules/favorites/types/types";
+import type { FavoritesGridProps } from "@/modules/user/favorites/types/types";
 import { Grid } from "@/shared/components/atoms/Grid";
 
 function FavoritesGrid({ favorites, onRemove }: FavoritesGridProps) {

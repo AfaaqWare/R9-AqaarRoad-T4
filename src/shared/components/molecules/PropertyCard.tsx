@@ -19,7 +19,7 @@ import {
 import { formatNumber } from "@/shared/utils/format";
 import { PROPERTY_SPECS } from "@/shared/utils/data";
 import { PropertySpec } from "./PropertySpec";
-import { PropertyCardProps } from "@/modules/favorites/types/types";
+import { PropertyCardProps } from "@/modules/user/favorites/types/types";
 
 const DEFAULT_IMAGE_SIZES =
   "(min-width: 1024px) 394px, (min-width: 640px) 50vw, 100vw";
