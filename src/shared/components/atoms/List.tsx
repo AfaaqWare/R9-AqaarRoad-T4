@@ -1,10 +1,21 @@
-import { ListProps } from "@/shared/types/types";
+import type { ListProps } from "@/shared/types/types";
+import { cn } from "@/lib/utils";
+import { Fragment } from "react/jsx-runtime";
 
-
-function List({ children, className, ...props }: ListProps) {
+function List<T>({
+  items,
+  renderItem,
+  getKey,
+  className,
+  ...props
+}: ListProps<T>) {
   return (
-    <ul className={className} {...props}>
-      {children}
+    <ul className={cn("list-none", className)} {...props}>
+      {items.map((item) => (
+        <Fragment key={getKey(item)}>
+          {renderItem(item)}
+        </Fragment>
+      ))}
     </ul>
   );
 }

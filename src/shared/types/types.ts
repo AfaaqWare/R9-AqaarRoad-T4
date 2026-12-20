@@ -83,4 +83,13 @@ export interface PropertyCardData {
 
 
 
-export type ListProps = ComponentProps<"ul">;
+
+
+export type ListProps<T> = Omit<
+  ComponentProps<"ul">,
+  "children"
+> & {
+  items: readonly T[];
+  renderItem: (item: T) => ReactNode;
+  getKey: (item: T) => string | number;
+};

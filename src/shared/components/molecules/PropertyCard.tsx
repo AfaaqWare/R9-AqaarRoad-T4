@@ -9,6 +9,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Icon } from "@/shared/components/atoms/Icon";
 import { Title } from "@/shared/components/atoms/Title";
 import { Text } from "@/shared/components/atoms/Text";
+import { List } from "@/shared/components/atoms/List";
 
 import {
   HeartIcon,
@@ -16,10 +17,9 @@ import {
 } from "@/assets/icons/icons";
 
 import { formatNumber } from "@/shared/utils/format";
-import type { PropertyCardProps } from "@/modules/favorites/types/types";
-import { PropertySpec } from "./PropertySpec";
-import { List } from "../atoms/List";
 import { PROPERTY_SPECS } from "@/shared/utils/data";
+import { PropertySpec } from "./PropertySpec";
+import { PropertyCardProps } from "@/modules/favorites/types/types";
 
 const DEFAULT_IMAGE_SIZES =
   "(min-width: 1024px) 394px, (min-width: 640px) 50vw, 100vw";
@@ -35,7 +35,7 @@ function PropertyCard({
   const t = useTranslations("properties.propertyCard");
   const locale = useLocale();
 
-   const {
+  const {
     id,
     title,
     price,
@@ -48,15 +48,13 @@ function PropertyCard({
     isFavorited = false,
   } = property;
 
-
   const specValues = {
-  bathrooms: bathroomsCount,
-  bedrooms: bedroomsCount,
-  area: formatNumber(areaSize, locale),
-};  
+    bathrooms: bathroomsCount,
+    bedrooms: bedroomsCount,
+    area: formatNumber(areaSize, locale),
+  };
 
-
-   const formattedPrice = new Intl.NumberFormat(locale, {
+  const formattedPrice = new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
@@ -69,33 +67,32 @@ function PropertyCard({
       {...props}
     >
       <div className="relative h-64 shrink-0">
-      {primaryImage && (
-  <NextImage
-    src={primaryImage}
-    alt=""
-    fill
-    sizes={imageSizes}
-    className="object-cover"
-  />
-)}
-        <div className="absolute inset-x-2 top-2.5 flex items-start justify-between">
-        
+        {primaryImage && (
+          <NextImage
+            src={primaryImage}
+            alt=""
+            fill
+            sizes={imageSizes}
+            className="object-cover"
+          />
+        )}
 
-        {onFavoriteToggle && (
-  <Button
-    variant="icon-soft"
-    size="icon-xl"
-    aria-label={t("favorite", { title })}
-    aria-pressed={isFavorited}
-    onClick={() => onFavoriteToggle(id)}
-    className="relative z-10"
-  >
-    <HeartIcon
-      aria-hidden="true"
-      fill={isFavorited ? "currentColor" : "none"}
-    />
-  </Button>
-)}
+        <div className="absolute inset-x-2 top-2.5 flex items-start justify-between">
+          {onFavoriteToggle && (
+            <Button
+              variant="icon-soft"
+              size="icon-xl"
+              aria-label={t("favorite", { title })}
+              aria-pressed={isFavorited}
+              onClick={() => onFavoriteToggle(id)}
+              className="relative z-10"
+            >
+              <HeartIcon
+                aria-hidden="true"
+                fill={isFavorited ? "currentColor" : "none"}
+              />
+            </Button>
+          )}
         </div>
 
         <Badge
@@ -125,21 +122,20 @@ function PropertyCard({
           <Icon icon={MapPinIcon} size="md" />
           {state}
         </Text>
-
-        <List
-  aria-label={t("specsLabel")}
-  className="flex flex-wrap items-center gap-3"
->
-  {PROPERTY_SPECS.map(({ id, icon, valueKey }) => (
+<List
+  items={PROPERTY_SPECS}
+  getKey={(spec) => spec.id}
+  renderItem={({ id, icon, valueKey }) => (
     <PropertySpec
-      key={id}
       icon={icon}
       label={t(id, {
         [valueKey]: specValues[id],
       })}
     />
-  ))}
-</List>
+  )}
+  aria-label={t("specsLabel")}
+  className="flex flex-wrap items-center gap-3"
+/>
       </CardContent>
     </Card>
   );
