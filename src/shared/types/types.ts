@@ -1,53 +1,108 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from "react";
+import type { ComponentType, SVGProps } from "react";
+import type { ComponentProps } from "react";
 
-export type TextElement = "p" | "span" | "div"
+export interface NavItem {
+  id: number;
+  title: string;
+  link: string;
+}
+export type TextElement = "p" | "span" | "div";
 
 export type UserProfileSummary = {
-  name: string
-  initial: string
-  verifiedLabel: string
-  avatarUrl: string
-}
+  name: string;
+  initial: string;
+  verifiedLabel: string;
+  avatarUrl: string;
+};
 
 // Property
-export type PropertyType = "apartment" | "villa" | "office"
 
-import type { ComponentType, SVGProps } from "react"
-
-
-export type PricePeriod = "sale" | "monthly" | "yearly"
-
-export type Property = {
-  id: string
-  title: string
-  type: PropertyType
-  imageUrl: string
-  location: { area: string; city: string }
-  price: number
-  pricePeriod: PricePeriod
-  bedrooms: number
-  bathrooms: number
-  areaSqm: number
-  isVerified: boolean
-  isFavorite: boolean
+export interface PropertyBase {
+  title: string;
+  purpose: string;
+  status: string;
+  propertyType: string;
+  price: number;
+  currency: string;
+  areaSize: number;
+  bedroomsCount: number;
+  bathroomsCount: number;
+  primaryImage: string | null;
+  city: string;
+  state: string;
+  publishedAtUtc: string;
 }
 
+export interface PaginatedResponse<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
 
+export type PricePeriod = "sale" | "monthly" | "yearly";
+
+
+export interface AddFavoriteResponse {
+  propertyId: string;
+  favoritedAtUtc: string;
+}
 
 export type PropertySpecProps = {
-  icon: ComponentType<SVGProps<SVGSVGElement>>
-  label: string
-}
-
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  label: string;
+};
 
 // EmptyState
-export type EmptyStateVariant = "default" | "bordered"
+export type EmptyStateVariant = "default" | "bordered";
 
 export type EmptyStateProps = {
-  variant?: EmptyStateVariant
-  icon?: ComponentType<SVGProps<SVGSVGElement>>
-  title?: string
-  message?: string
-  action?: ReactNode
-  className?: string
+  variant?: EmptyStateVariant;
+  icon?: ComponentType<SVGProps<SVGSVGElement>>;
+  title?: string;
+  message?: string;
+  action?: ReactNode;
+  className?: string;
+};
+
+
+export type PropertyCardProps = Omit<
+  ComponentProps<"div">,
+  "children" | "property"
+> & {
+  property: PropertyCardData;
+  href: string;
+  onFavoriteToggle?: (propertyId: string) => void;
+  imageSizes?: string;
+};
+
+
+export interface PropertyCardData {
+  id: string;
+  title: string;
+  price: number;
+  currency: string;
+  areaSize: number;
+  bedroomsCount: number;
+  bathroomsCount: number;
+  primaryImage: string | null;
+  state: string;
+  isFavorited?: boolean;
 }
+
+export type ListProps<T> = Omit<
+  ComponentProps<"ul">,
+  "children"
+> & {
+  items: readonly T[];
+  renderItem: (item: T) => ReactNode;
+  getKey: (item: T) => string | number;
+};
+
+export type PaginationProps = {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+};

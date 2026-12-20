@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 interface ProfileNavTabsProps {
   unreadMessagesCount: number;
@@ -14,32 +15,30 @@ export function ProfileNavTabs({
   unreadNotificationsCount,
 }: ProfileNavTabsProps) {
   const pathname = usePathname();
+  const t = useTranslations("profile");
   const isNotificationsActive = pathname.includes("/notifications");
   const isMessagesActive = !isNotificationsActive;
 
   return (
-    <nav
-      aria-label="تنقل الرسائل والإشعارات"
-      className="flex justify-center mb-8 sm:mb-10"
-    >
-      <div className="inline-flex items-center ds-bg-primary-300 border ds-border-muted rounded-2xl p-1.5 gap-2 ds-shadow-sm">
+    <nav aria-label="تنقل الرسائل والإشعارات" className="mb-8 flex justify-center sm:mb-10">
+      <div className="ds-bg-primary-300 ds-border-muted ds-shadow-sm inline-flex items-center gap-2 rounded-2xl border p-1.5">
         <Link
           href="/messages"
           aria-current={isMessagesActive ? "page" : undefined}
           className={cn(
-            "flex items-center justify-center gap-3 min-w-40 sm:min-w-48 h-12 px-5 rounded-xl text-sm sm:text-base font-bold ds-transition-fast",
+            "ds-transition-fast flex h-12 min-w-40 items-center justify-center gap-3 rounded-xl px-5 text-sm font-bold sm:min-w-48 sm:text-base",
             isMessagesActive
               ? "ds-bg-secondary text-secondary-foreground ds-shadow-sm"
-              : "ds-text-primary-brand hover:bg-accent",
+              : "ds-text-primary-brand hover:bg-accent"
           )}
         >
-          <span>الرسائل</span>
+          <span>{t("tabs.messages")}</span>
           <span
             className={cn(
-              "inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full text-xs font-extrabold",
+              "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-extrabold",
               isMessagesActive
                 ? "bg-foreground text-secondary-foreground"
-                : "ds-bg-primary text-secondary-foreground",
+                : "ds-bg-primary text-secondary-foreground"
             )}
           >
             {unreadMessagesCount}
@@ -50,19 +49,19 @@ export function ProfileNavTabs({
           href="/notifications"
           aria-current={isNotificationsActive ? "page" : undefined}
           className={cn(
-            "flex items-center justify-center gap-3 min-w-40 sm:min-w-48 h-12 px-5 rounded-xl text-sm sm:text-base font-bold ds-transition-fast",
+            "ds-transition-fast flex h-12 min-w-40 items-center justify-center gap-3 rounded-xl px-5 text-sm font-bold sm:min-w-48 sm:text-base",
             isNotificationsActive
               ? "ds-bg-secondary text-secondary-foreground ds-shadow-sm"
-              : "ds-text-primary-brand hover:bg-accent",
+              : "ds-text-primary-brand hover:bg-accent"
           )}
         >
-          <span>الإشعارات</span>
+          <span>{t("tabs.notifications")}</span>
           <span
             className={cn(
-              "inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full text-xs font-extrabold",
+              "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-extrabold",
               isNotificationsActive
                 ? "bg-foreground text-secondary-foreground"
-                : "ds-bg-primary text-secondary-foreground",
+                : "ds-bg-primary text-secondary-foreground"
             )}
           >
             {unreadNotificationsCount}
