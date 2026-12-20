@@ -6,19 +6,19 @@ Built with the Next.js App Router, Tailwind CSS v4, and shadcn/ui (Base UI), wit
 
 ## Tech stack
 
-| Area | Choice |
-| --- | --- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack, Cache Components, Partial Prefetching) |
-| UI runtime | React 19 |
-| Language | TypeScript 5 (strict) |
-| Styling | [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/turbopack` |
-| Components | [shadcn/ui](https://ui.shadcn.com) — `base-nova` style on [Base UI](https://base-ui.com) |
-| Icons | [Lucide](https://lucide.dev) |
-| Variants | `class-variance-authority` |
-| Class merging | [`cn`](https://www.npmjs.com/package/cn) |
-| Animation | `tw-animate-css` |
-| Illustrations | [`@lottiefiles/react-lottie-player`](https://github.com/LottieFiles/lottie-react) |
-| Internationalization | [`next-intl`](https://next-intl.dev) (Arabic default, English) |
+| Area                 | Choice                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| Framework            | [Next.js 16](https://nextjs.org) (App Router, Turbopack, Cache Components, Partial Prefetching) |
+| UI runtime           | React 19                                                                                        |
+| Language             | TypeScript 5 (strict)                                                                           |
+| Styling              | [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/turbopack`                         |
+| Components           | [shadcn/ui](https://ui.shadcn.com) — `base-nova` style on [Base UI](https://base-ui.com)        |
+| Icons                | [Lucide](https://lucide.dev)                                                                    |
+| Variants             | `class-variance-authority`                                                                      |
+| Class merging        | [`cn`](https://www.npmjs.com/package/cn)                                                        |
+| Animation            | `tw-animate-css`                                                                                |
+| Illustrations        | [`@lottiefiles/react-lottie-player`](https://github.com/LottieFiles/lottie-react)               |
+| Internationalization | [`next-intl`](https://next-intl.dev) (Arabic default, English)                                  |
 
 ## Requirements
 
@@ -32,24 +32,25 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. The page hot-reloads as you edit `src/app/page.tsx`.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The home page is `src/app/(guest)/page.tsx`.
 
 ### Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server with Turbopack |
-| `npm run build` | Create an optimized production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint (`eslint-config-next`, core-web-vitals + TypeScript) |
+| Command         | Description                                                     |
+| --------------- | --------------------------------------------------------------- |
+| `npm run dev`   | Start the development server with Turbopack                     |
+| `npm run build` | Create an optimized production build                            |
+| `npm run start` | Serve the production build                                      |
+| `npm run lint`  | Run ESLint (`eslint-config-next`, core-web-vitals + TypeScript) |
 
 ## Project structure
 
 ```
 src/
 ├── app/                        # App Router: routes, layout, global styles
-│   ├── (auth)/                 # Auth routes (signin, signup)
-│   ├── (guest)/                # Public routes (home, listings)
+│   ├── (auth)/                 # Sign-in and registration routes
+│   ├── (guest)/                # Public routes (home, about, contact, legal pages)
+│   ├── (user)/                 # Authenticated routes (favorites, profile)
 │   ├── layout.tsx              # Root layout (fonts, locale, RTL, providers)
 │   ├── globals.css             # Tailwind entry + base styles + ds-* utilities
 │   └── favicon.ico
@@ -70,7 +71,8 @@ src/
 │   │   ├── ui/                 # shadcn/ui primitives (button, direction, ...)
 │   │   ├── atoms/              # Smallest reusable building blocks
 │   │   ├── molecules/          # Compositions of atoms
-│   │   └── organisms/          # Larger, page-level compositions
+│   │   └── organisms/          # Larger compositions, including Navbar and Footer
+│   ├── layout/                 # Shared route layouts, including PublicSiteLayout
 │   ├── guards/                 # Route/access guards
 │   ├── hooks/                  # Shared React hooks
 │   ├── types/                  # Shared TypeScript types
@@ -110,7 +112,7 @@ Components are written to `src/shared/components/ui/`. For example, `button` and
 
 ### Theme tokens
 
-Color, radius, sidebar, chart, and project design tokens live in `src/styles/variables.css`. They are exposed to Tailwind through `@theme inline`, and `src/app/globals.css` only contains the Tailwind imports, base styles, and `ds-*` utilities. The main font family is **Cairo** (loaded with `next/font` and all variable weights).
+Color, radius, sidebar, chart, and project design tokens live in `src/design-system/variables.css`. They are exposed to Tailwind through `@theme inline`; `src/app/globals.css` imports the token file and defines base styles and `ds-*` utilities. The main font family is **Cairo** (loaded with `next/font`).
 
 ### Light only
 
@@ -118,17 +120,17 @@ The app is **light-only**. There are no dark-mode tokens or toggle, and `color-s
 
 ### RTL
 
-The app is set up for right-to-left layouts:
+The app sets layout direction from the active locale:
 
-- `<html lang="ar" dir="rtl">` in `src/app/layout.tsx`
-- Base UI's `DirectionProvider` wraps the app with `direction="rtl"`
+- `<html lang>` and `dir` are set in `src/app/layout.tsx` (`ar` uses RTL; `en` uses LTR)
+- Base UI's `DirectionProvider` receives the same active direction
 - Generated shadcn components include RTL-aware classes
 
-To add a second locale later, move `lang`/`dir` to a per-locale layout and switch the provider's `direction` accordingly.
+Add supported locales to `src/i18n/request.ts` and provide matching catalogs in `src/messages/`.
 
 ## Modules
 
-Each folder under `src/modules/` is a self-contained piece of the app, such as `dashboard`, `responses`, or `auth`. A module can own its API calls, components, hooks, types, and utilities, keeping that piece isolated from the rest of the app.
+Each folder under `src/modules/` is a self-contained feature area, such as `auth`, `guest`, or `user`. A module can own its API calls, components, hooks, types, and utilities, keeping that piece isolated from the rest of the app.
 
 ## Notes
 
