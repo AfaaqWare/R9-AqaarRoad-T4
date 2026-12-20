@@ -50,6 +50,7 @@ export function createRegisterSchema(
   });
 }
 
+
 /** Creates the Yup login validation schema returning translation keys (or translated messages when `t` is passed). */
 export function createLoginSchema(
   t: LoginValidationTranslator = (key) => key,
@@ -64,5 +65,20 @@ export function createLoginSchema(
       .string()
       .required(t("passwordRequired"))
       .min(6, t("passwordMinLogin")),
+  });
+}
+
+
+// دالة منفصلة للتحقق من الايميل فقط
+
+export function createForgotPasswordEmailSchema(
+  t: (key: string) => string = (key) => key,
+) {
+  return yup.object({
+    email: yup
+      .string()
+      .trim()
+      .required(t("validation.emailRequired"))
+      .email(t("validation.emailInvalid")),
   });
 }

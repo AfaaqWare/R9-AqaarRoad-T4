@@ -9,6 +9,7 @@ export {
   BedDouble as BedIcon,
   VectorSquare as AreaIcon,
   SearchAlert as SearchAlertIcon,
+  LockKeyhole as LockKeyholeIcon,
   Search as SearchIcon,
   Calendar as CalendarIcon,
   FileText as FileTextIcon,
