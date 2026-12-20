@@ -39,15 +39,17 @@ export type FavoritesToolbarProps = {
   count: number
 }
 
-export interface UseFavoritesResult {
+
+export type UseFavoritesResult = {
   favorites: FavoriteProperty[];
   filteredFavorites: FavoriteProperty[];
   isLoading: boolean;
   isError: boolean;
   remove: (propertyId: string) => void;
   isRemoving: boolean;
-}
-
+  currentPage: number;
+  totalPages: number;
+}; 
 export type FavoritesGridProps = {
   favorites: FavoriteProperty[];
   onRemove: (propertyId: string) => void;
