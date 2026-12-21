@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { ComponentType, SVGProps } from "react";
 import type { ComponentProps } from "react";
+import { sectionHeaderVariants } from "../components/molecules/SectionHeader";
+import { VariantProps } from "class-variance-authority";
 
 export interface NavItem {
   id: number;
@@ -106,3 +108,12 @@ export type PaginationProps = {
   totalPages: number;
   onPageChange: (page: number) => void;
 };
+
+export type SectionHeaderProps = Omit<ComponentProps<"div">, "title"> &
+  VariantProps<typeof sectionHeaderVariants> & {
+    title: string
+    titleId?: string
+    titleAs?: "h1" | "h2"|"h3"
+    badge?: string
+    description?: string
+  }

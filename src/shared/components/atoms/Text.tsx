@@ -19,13 +19,18 @@ const textVariants = cva("", {
       default: "text-(--color-text-description)",
       light: "text-(--color-text-light)",
       gold: "text-(--gold-normal)",
+      lightGold:"text-(--color-text-gold)",
       title: "text-(--color-text-title)",
     },
     weight: {
       medium: "font-medium",
       semibold: "font-semibold",
       bold: "font-bold",
+      regular: "font-normal",
     },
+    leading: {
+  title: "leading-(--leading-title)",
+},
   },
   defaultVariants: {
     size: "lg",
@@ -34,7 +39,7 @@ const textVariants = cva("", {
   },
 });
 
-function Text({ as: Tag = "p", size, tone, weight, className, ...props }: TextProps) {
-  return <Tag className={cn(textVariants({ size, tone, weight }), className)} {...props} />;
+function Text({ as: Tag = "p", size, tone, weight, leading,className, ...props }: TextProps) {
+  return <Tag className={cn(textVariants({ size, tone, weight ,leading}), className)} {...props} />;
 }
 export { Text, textVariants };
