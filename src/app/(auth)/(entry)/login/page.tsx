@@ -1,3 +1,5 @@
-export default function page() {
-  return <div>login form</div>;
+import { LoginForm } from "@/modules/auth/login/components/organisms/LoginForm";
+
+export default function LoginPage() {
+  return <LoginForm />;
 }
