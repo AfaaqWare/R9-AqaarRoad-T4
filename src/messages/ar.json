@@ -546,6 +546,12 @@
   "addProperty": {
     "meta": {
       "title": "أضف عقارك"
+    },
+    "stepThree": {
+      "photos": {
+        "title": "صور العقار",
+        "description": "أضف من {min} إلى {max} صورة عالية الجودة. الصور الجيدة تزيد فرص البيع بنسبة 80٪"
+      }
     }
   },
   "profile": {

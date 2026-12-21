@@ -462,6 +462,12 @@
   "addProperty": {
     "meta": {
       "title": "Add Your Property"
+    },
+    "stepThree": {
+      "photos": {
+        "title": "Property Photos",
+        "description": "Add {min} to {max} high-quality photos. Good photos increase your chances of selling by 80%"
+      }
     }
   },
   "properties": {
