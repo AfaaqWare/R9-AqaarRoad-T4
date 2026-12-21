@@ -44,32 +44,42 @@ export const INITIAL_UNREAD_COUNTS = {
   notifications: 3,
 } as const;
 
+
 const projectOption1 = [
-  { label: "كل المدن", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-];
-const projectOption2 = [
-  { label: "الكل", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-];
-const projectOption3 = [
-  { label: "كل المطورين", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-];
-const projectOption4 = [
-  { label: "أي سعر", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
+  { label: "allCities", value: "all" },
+  { label: "apple", value: "apple" },
+  { label: "banana", value: "banana" },
+  { label: "blueberry", value: "blueberry" },
 ];
 
-export { projectOption1, projectOption2, projectOption3, projectOption4 };
+const projectOption2 = [
+  { label: "all", value: "all" },
+  { label: "apple", value: "apple" },
+  { label: "banana", value: "banana" },
+  { label: "blueberry", value: "blueberry" },
+];
+
+const projectOption3 = [
+  { label: "allDevelopers", value: "all" },
+  { label: "apple", value: "apple" },
+  { label: "banana", value: "banana" },
+  { label: "blueberry", value: "blueberry" },
+];
+
+const projectOption4 = [
+  { label: "anyPrice", value: "all" },
+  { label: "apple", value: "apple" },
+  { label: "banana", value: "banana" },
+  { label: "blueberry", value: "blueberry" },
+];
+
+export {
+  projectOption1,
+  projectOption2,
+  projectOption3,
+  projectOption4,
+};
+
 
 
 // properties

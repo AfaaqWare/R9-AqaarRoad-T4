@@ -565,5 +565,28 @@
     "insertEmojiAriaLabel": "Insert emoji",
     "attachImageAriaLabel": "Attach image",
     "sendMessageAriaLabel": "Send message"
+  },
+  "projects": {
+    "options": {
+      "cityArea": "City / Area",
+      "projectStatus": "Project Status",
+      "developer": "Real Estate Developer",
+      "priceRange": "Price Range",
+      "searchButton": "Search",
+      "selectOptions": {
+        "allCities": "All Cities",
+        "all": "All",
+        "allDevelopers": "All Developers",
+        "anyPrice": "Any Price",
+        "apple": "Apple",
+        "banana": "Banana",
+        "blueberry": "Blueberry"
+      }
+    },
+    "hero": {
+      "heading": "Real Estate Projects",
+
+      "text": "Discover the latest and most important major investment projects in Egypt. We bring together a selection of top real estate developers in one place to help you find your next destination"
+    }
   }
 }

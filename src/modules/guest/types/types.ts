@@ -114,3 +114,31 @@ export type Project = {
   areaUnit: string;
   image: StaticImageData;
 };
+
+export interface PropertySummary {
+  id: string;
+  title: string;
+  purpose: string;
+  status: string;
+  propertyType: string;
+  price: number | string;
+  currency: string;
+  areaSize: number | string;
+  areaUnit: string;
+  rentPeriod: string | null;
+  bedroomsCount: number | string | null;
+  bathroomsCount: number | string | null;
+  primaryImage: string | null;
+  city: string;
+  state: string;
+  publishedAtUtc: string | null;
+  isFavorited: boolean | null;
+}
+
+export interface PropertiesResponse {
+  items: PropertySummary[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}

@@ -566,5 +566,28 @@
     "insertEmojiAriaLabel": "إدراج رمز تعبيري",
     "attachImageAriaLabel": "إرفاق صورة",
     "sendMessageAriaLabel": "إرسال الرسالة"
+  },
+  "projects": {
+    "options": {
+      "cityArea": "المدينة / المنطقة",
+      "projectStatus": "حالة المشروع",
+      "developer": "المطور العقاري",
+      "priceRange": "نطاق السعر",
+      "searchButton": "بحث",
+      "selectOptions": {
+        "allCities": "كل المدن",
+        "all": "الكل",
+        "allDevelopers": "كل المطورين",
+        "anyPrice": "أي سعر",
+        "apple": "تفاح",
+        "banana": "موز",
+        "blueberry": "توت أزرق"
+      }
+    },
+    "hero": {
+      "heading": "المشاريع العقارية",
+
+      "text": "اكشتف احدث واهم المشاريع الاستثمارية الكبرى في مصر . نحن نجمع لك نخبة المطورين العقاريين في مكان واحد لتجد وجهتك القادمة"
+    }
   }
 }
