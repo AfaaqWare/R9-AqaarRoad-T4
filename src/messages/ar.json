@@ -543,6 +543,11 @@
       "specsLabel": "مواصفات العقار"
     }
   },
+  "addProperty": {
+    "meta": {
+      "title": "أضف عقارك"
+    }
+  },
   "profile": {
     "verifiedAccount": "حساب موثق",
     "tabs": {

@@ -459,6 +459,11 @@
       "cta": "Browse properties"
     }
   },
+  "addProperty": {
+    "meta": {
+      "title": "Add Your Property"
+    }
+  },
   "properties": {
     "propertyCard": {
       "verified": "Verified",
