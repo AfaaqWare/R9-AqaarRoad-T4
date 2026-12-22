@@ -44,7 +44,6 @@ export interface PaginatedResponse<T> {
 
 export type PricePeriod = "sale" | "monthly" | "yearly";
 
-
 export interface AddFavoriteResponse {
   propertyId: string;
   favoritedAtUtc: string;
@@ -67,17 +66,12 @@ export type EmptyStateProps = {
   className?: string;
 };
 
-
-export type PropertyCardProps = Omit<
-  ComponentProps<"div">,
-  "children" | "property"
-> & {
+export type PropertyCardProps = Omit<ComponentProps<"div">, "children" | "property"> & {
   property: PropertyCardData;
   href: string;
   onFavoriteToggle?: (propertyId: string) => void;
   imageSizes?: string;
 };
-
 
 export interface PropertyCardData {
   id: string;
@@ -89,13 +83,11 @@ export interface PropertyCardData {
   bathroomsCount: number;
   primaryImage: string | null;
   state: string;
+  purpose: string;
   isFavorited?: boolean;
 }
 
-export type ListProps<T> = Omit<
-  ComponentProps<"ul">,
-  "children"
-> & {
+export type ListProps<T> = Omit<ComponentProps<"ul">, "children"> & {
   items: readonly T[];
   renderItem: (item: T) => ReactNode;
   getKey: (item: T) => string | number;
