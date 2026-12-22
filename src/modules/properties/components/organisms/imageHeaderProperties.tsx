@@ -16,8 +16,6 @@ function ImageHeaderProperties() {
         className="scale-x-[-1] object-cover"
       />
 
-      {/* <div className="absolute inset-0 bg-black/45" /> */}
-
       <div className="relative z-10 flex h-full flex-col items-start justify-center px-6 text-center text-white md:px-16 ">
         <div className="flex h-[30px] w-[150px] items-center justify-center rounded-full ds-bg-stats-gold-normal border-1 ds-border-blue-normal mr-20">
           <Title as="h2" className="flex text-[12px] ">
@@ -31,7 +29,7 @@ function ImageHeaderProperties() {
             {t("title")}
           </Title>
         </div>
-        <div className="mt-2 flex w-[450px] h-[60px] mr-[-50px]">
+        <div className="mt-2 flex md:w-[450px] md:h-[60px]  md:ms-[-50px]">
         <Text className="!ds-text-property-active text-[18px] ">
           {t("description")}
         </Text>

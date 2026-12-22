@@ -31,4 +31,5 @@ export {
   Play,
   Pause,
   CheckCheck,
+  type LucideIcon,
 } from "lucide-react";

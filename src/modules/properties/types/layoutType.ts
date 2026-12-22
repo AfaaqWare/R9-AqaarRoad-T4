@@ -1,8 +1,5 @@
-import { LucideIcon } from "lucide-react";
-
-
-
-
+import { LucideIcon } from "@/assets/icons/icons";
+import { type ReactNode } from "react"
 // properties steps Types
 export  type AddPropertiesStepKey = "stepOne" | "stepTwo" | "stepThree" | "stepFour";
 export interface AddPropertiesStep {
@@ -17,4 +14,9 @@ export interface FooterPropertylayout {
     titleKey:FooterPropertylayoutKeyTitle;
     descriptionKey:FooterPropertylayoutKeyDescription;
     icon:LucideIcon;
+}
+
+export interface AddPropertiesLayoutProps {
+  currentStep?: number;
+  children?: ReactNode;
 }
