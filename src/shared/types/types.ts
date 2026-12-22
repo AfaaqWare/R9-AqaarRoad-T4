@@ -83,7 +83,7 @@ export interface PropertyCardData {
   bathroomsCount: number;
   primaryImage: string | null;
   state: string;
-  purpose: string;
+  purpose?: string;
   isFavorited?: boolean;
 }
 
