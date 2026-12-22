@@ -29,4 +29,7 @@ export {
   Play,
   Pause,
   CheckCheck,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
