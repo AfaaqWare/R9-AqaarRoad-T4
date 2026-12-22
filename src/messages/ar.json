@@ -533,10 +533,73 @@
     }
   },
   "properties": {
+    "meta": {
+      "title": "عقارات للإيجار | عقار رود",
+      "description": "تصفح أحدث الشقق والعقارات المتاحة للإيجار في مصر مع خيارات بحث وتصفية متقدمة."
+    },
+    "filters": {
+      "formAriaLabel": "تصفية العقارات",
+      "cityLabel": "المدينة / المنطقة",
+      "allCities": "كل المدن",
+      "statusLabel": "حالة المشروع",
+      "allStatuses": "الكل",
+      "developerLabel": "المطور العقاري",
+      "allDevelopers": "كل المطورين",
+      "priceRangeLabel": "نطاق السعر",
+      "anyPrice": "أي سعر",
+      "searchButton": "بحث",
+      "cities": {
+        "newCairo": "التجمع الخامس",
+        "newCapital": "العاصمة الإدارية",
+        "sheikhZayed": "الشيخ زايد",
+        "shorouk": "الشروق"
+      },
+      "statuses": {
+        "readyToMove": "جاهز للسكن",
+        "underConstruction": "تحت الإنشاء",
+        "newLaunch": "إطلاق جديد"
+      },
+      "developers": {
+        "emaarMisr": "إعمار مصر",
+        "sodic": "سوديك",
+        "talaatMoustafa": "طلعت مصطفى",
+        "mountainView": "ماونتن فيو"
+      },
+      "priceRanges": {
+        "under450k": "أقل من 450,000 ج.م",
+        "between450kAnd700k": "450,000 - 700,000 ج.م",
+        "over700k": "أكثر من 700,000 ج.م"
+      }
+    },
+    "resultsHeader": {
+      "title": "{count} عقار للإيجار في مصر",
+      "subtitle": "نتائج بحث مخصصة {location}",
+      "defaultLocation": "التجمع، حي الملقا",
+      "sortBy": "ترتيب حسب :",
+      "sortOptions": {
+        "newest": "الأحدث",
+        "priceAsc": "السعر: من الأقل للأعلى",
+        "priceDesc": "السعر: من الأعلى للأقل",
+        "areaDesc": "المساحة: الأكبر أولاً"
+      }
+    },
+
+    "emptyState": "لا توجد عقارات تطابق معايير البحث الحالية.",
+    "pagination": {
+      "ariaLabel": "التنقل بين صفحات العقارات",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية"
+    },
     "propertyCard": {
-      "verified": "موثوق",
+      "purpose": {
+        "rent": "للإيجار",
+        "sale": "للبيع"
+      },
       "favorite": "حفظ {title} في المفضلة",
+      "addToFavorites": "إضافة {title} إلى المفضلة",
+      "removeFromFavorites": "إزالة {title} من المفضلة",
       "price": "{period, select, yearly {{amount} ج.م / سنوي} monthly {{amount} ج.م / شهري} other {{amount} ج.م}}",
+      "pricePerYear": "{price} ج.م / سنوي",
       "bedrooms": "{count, plural, one  {غرفة} two {غرفتان} few {# غرف} other {# غرفة}}",
       "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
       "area": "{value}م²",

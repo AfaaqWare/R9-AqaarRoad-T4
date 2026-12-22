@@ -460,10 +460,73 @@
     }
   },
   "properties": {
+    "meta": {
+      "title": "Properties for Rent | Aqar Road",
+      "description": "Browse the latest apartments and properties for rent in Egypt with advanced search and filtering options."
+    },
+    "filters": {
+      "formAriaLabel": "Filter properties",
+      "cityLabel": "City / Area",
+      "allCities": "All Cities",
+      "statusLabel": "Project Status",
+      "allStatuses": "All",
+      "developerLabel": "Real Estate Developer",
+      "allDevelopers": "All Developers",
+      "priceRangeLabel": "Price Range",
+      "anyPrice": "Any Price",
+      "searchButton": "Search",
+      "cities": {
+        "newCairo": "Fifth Settlement",
+        "newCapital": "New Administrative Capital",
+        "sheikhZayed": "Sheikh Zayed",
+        "shorouk": "El Shorouk"
+      },
+      "statuses": {
+        "readyToMove": "Ready to Move",
+        "underConstruction": "Under Construction",
+        "newLaunch": "New Launch"
+      },
+      "developers": {
+        "emaarMisr": "Emaar Misr",
+        "sodic": "SODIC",
+        "talaatMoustafa": "Talaat Moustafa",
+        "mountainView": "Mountain View"
+      },
+      "priceRanges": {
+        "under450k": "Under 450,000 EGP",
+        "between450kAnd700k": "450,000 - 700,000 EGP",
+        "over700k": "Over 700,000 EGP"
+      }
+    },
+    "resultsHeader": {
+      "title": "{count} Properties for Rent in Egypt",
+      "subtitle": "Custom search results for {location}",
+      "defaultLocation": "New Cairo, Al Malqa District",
+      "sortBy": "Sort by:",
+      "sortOptions": {
+        "newest": "Newest",
+        "priceAsc": "Price: Low to High",
+        "priceDesc": "Price: High to Low",
+        "areaDesc": "Area: Largest First"
+      }
+    },
+    "emptyState": "No properties match your current search criteria.",
+    "pagination": {
+      "ariaLabel": "Properties pagination",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
     "propertyCard": {
-      "verified": "Verified",
+      "purpose": {
+        "rent": "Rent",
+        "sale": "Sale"
+      },
       "favorite": "Save {title} to favorites",
+
       "price": "{period, select, yearly {EGP {amount} / year} monthly {EGP {amount} / month} other {EGP {amount}}}",
+      "pricePerYear": "EGP {price} / year",
+      "addToFavorites": "Add {title} to favorites",
+      "removeFromFavorites": "Remove {title} from favorites",
       "bedrooms": "{count, plural, one {# room} other {# rooms}}",
       "bathrooms": "{count, plural, one {# bath} other {# baths}}",
       "area": "{value} m²",
