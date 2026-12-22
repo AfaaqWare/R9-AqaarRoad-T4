@@ -1,4 +1,15 @@
 {
+  "featuredProperties": {
+    "title": "Featured Properties This Week",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyTitle": "No featured properties available",
+    "emptyMessage": "Check back soon for the latest featured listings.",
+    "errorTitle": "Failed to load featured properties",
+    "errorFallback": "Something went wrong while loading properties. Please try again.",
+    "retry": "Retry",
+    "loginRequiredForFavorite": "Please log in to save properties to your favorites."
+  },
   "auth": {
     "brandName": "Aqar Road",
     "brandLogoAlt": "Aqar Road Logo",
