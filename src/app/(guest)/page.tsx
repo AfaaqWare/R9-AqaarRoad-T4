@@ -4,6 +4,7 @@ import HomeStats from "@/modules/guest/home/components/molecules/HomeStats";
 import UserJourney from "@/modules/guest/home/components/organisms/userjourney";
 import { MapSearchSection } from "@/modules/guest/home/components/organisms/MapSearchSection";
 import { SpecialDevelopersSec } from "@/modules/guest/components/organisms/SpecialDevelopersSec";
+import { FeaturedPropertiesSection } from "@/modules/guest/public-properties/browse/components/organisms/FeaturedPropertiesSection";
 import TestimonialSection from "@/modules/guest/home/components/organisms/TestimonialSection";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
         <HeroSection />
         <HomeStats />
       </div>
+      <FeaturedPropertiesSection />
       <UserJourney />
       <MapSearchSection />
       <SpecialDevelopersSec />
