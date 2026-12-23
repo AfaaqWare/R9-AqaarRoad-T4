@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { ComponentType, SVGProps } from "react";
 import type { ComponentProps } from "react";
+import { sectionHeaderVariants } from "../components/molecules/SectionHeader";
+import { VariantProps } from "class-variance-authority";
 
 export interface NavItem {
   id: number;
@@ -92,17 +94,23 @@ export interface PropertyCardData {
   isFavorited?: boolean;
 }
 
-export type ListProps<T> = Omit<
-  ComponentProps<"ul">,
-  "children"
-> & {
+
+export type ListProps<T> = ComponentProps<"ul"> & {
   items: readonly T[];
-  renderItem: (item: T) => ReactNode;
+  renderItem: (item: T, index: number) => ReactNode;
   getKey: (item: T) => string | number;
 };
-
 export type PaginationProps = {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
 };
+
+export type SectionHeaderProps = Omit<ComponentProps<"div">, "title"> &
+  VariantProps<typeof sectionHeaderVariants> & {
+    title: string
+    titleId?: string
+    titleAs?: "h1" | "h2"|"h3"
+    badge?: string
+    description?: string
+  }

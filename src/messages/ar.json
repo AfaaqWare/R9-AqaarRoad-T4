@@ -543,6 +543,54 @@
       "specsLabel": "مواصفات العقار"
     }
   },
+  "addProperty": {
+    "meta": {
+      "title": "أضف عقارك"
+    },
+    "navigation": {
+      "label": "التنقل بين الخطوات",
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "stepThree": {
+      "photos": {
+        "title": "صور العقار",
+        "description": "أضف من {min} إلى {max} صورة عالية الجودة. الصور الجيدة تزيد فرص البيع بنسبة 80٪"
+      },
+      "dropzone": {
+        "title": "اسحب الصور هنا أو اضغط للرفع",
+        "hint": "PNG, JPG, WEBP — حد أقصى {maxSize} ميجا للصورة",
+        "button": "اختر من جهازك",
+        "processing": "جاري تجهيز الصور...",
+        "errors": {
+          "tooLarge": "الصور دي أكبر من {maxSize} ميجا: {names}",
+          "invalidType": "نوع الملف غير مدعوم: {names}",
+          "tooMany": "الحد الأقصى {max} صورة، تم تجاهل {count}",
+          "processingFailed": "تعذر تجهيز بعض الصور، حاول مرة أخرى",
+          "storageFailed": "تعذر حفظ الصور على جهازك، حاول مرة أخرى"
+        }
+      },
+      "uploaded": {
+        "title": "الصور المرفوعة ({count}/{max})",
+        "reorderHint": "اسحب لإعادة الترتيب",
+        "primary": "الصورة الرئيسية",
+        "photoLabel": "الصورة رقم {index}، اسحب لتغيير الترتيب",
+        "remove": "حذف الصورة رقم {index}",
+        "addMore": "إضافة صور أخرى"
+      },
+      "video": {
+        "label": "رابط فيديو (اختياري)",
+        "placeholder": "https://youtube.com/...",
+        "errors": {
+          "invalid": "اكتب رابط صحيح يبدأ بـ https://"
+        }
+      },
+      "errors": {
+        "minPhotos": "أضف {min} صور على الأقل عشان تكمل",
+        "invalidVideo": "رابط الفيديو غير صحيح"
+      }
+    }
+  },
   "profile": {
     "verifiedAccount": "حساب موثق",
     "tabs": {

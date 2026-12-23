@@ -29,4 +29,8 @@ export {
   Play,
   Pause,
   CheckCheck,
+  UploadIcon,
+  Plus as PlusIcon,
+  ArrowLeft as ArrowLeftIcon,
+ArrowRight as ArrowRightIcon,
 } from "lucide-react";
