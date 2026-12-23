@@ -94,15 +94,12 @@ export interface PropertyCardData {
   isFavorited?: boolean;
 }
 
-export type ListProps<T> = Omit<
-  ComponentProps<"ul">,
-  "children"
-> & {
+
+export type ListProps<T> = ComponentProps<"ul"> & {
   items: readonly T[];
-  renderItem: (item: T) => ReactNode;
+  renderItem: (item: T, index: number) => ReactNode;
   getKey: (item: T) => string | number;
 };
-
 export type PaginationProps = {
   currentPage: number;
   totalPages: number;
