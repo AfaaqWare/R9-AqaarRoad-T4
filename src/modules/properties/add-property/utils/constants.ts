@@ -1,6 +1,5 @@
 import type imageCompression from "browser-image-compression";
 
-// Step 3 (photos & media) limits. Used for both the UI text and the validation.
 export const MIN_IMAGES = 5;
 export const MAX_IMAGES = 20;
 export const MAX_IMAGE_SIZE_MB = 10;
@@ -19,3 +18,10 @@ export const COMPRESSION_OPTIONS: Parameters<typeof imageCompression>[1] = {
   fileType: "image/webp",
   useWebWorker: true,
 };
+
+export const ADD_PROPERTY_ROUTES = {
+  stepTwo: "/add-property/step-2",
+  stepFour: "/add-property/step-4",
+} as const;
+
+export const VIDEO_URL_INPUT_ID = "property-video-url";

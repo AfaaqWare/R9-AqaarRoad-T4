@@ -54,3 +54,12 @@ export interface UploadedPhotosGridProps extends PhotoDropzoneProps {
   onRemove: (id: string) => void;
   onReorder: (activeId: string, overId: string) => void;
 }
+
+export type VideoUrlError = "invalid";
+
+export interface StepNavigationProps {
+  previousHref?: string;
+  onNext: () => void;
+  nextLabel?: string;
+  isNextDisabled?: boolean;
+}
