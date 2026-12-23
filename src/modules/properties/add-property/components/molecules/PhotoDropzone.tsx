@@ -10,21 +10,14 @@ import { buttonVariants } from "@/shared/components/ui/button";
 import { useImageSelection } from "../../hooks/useImageSelection";
 import type { PhotoDropzoneProps } from "@/modules/properties/types/addProperty.types";
 import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_SIZE_BYTES, MAX_IMAGE_SIZE_MB } from "../../utils/constants";
+import { usePhotoDropzone } from "../../hooks/usePhotoDropzone";
 
 const HINT_ID = "photo-dropzone-hint";
 
 export function PhotoDropzone({ remainingSlots, onImagesReady }: PhotoDropzoneProps) {
   const t = useTranslations("addProperty.stepThree.dropzone");
-  const { handleDrop, isProcessing } = useImageSelection({ remainingSlots, onImagesReady });
-  const disabled = isProcessing || remainingSlots === 0;
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: ACCEPTED_IMAGE_TYPES,
-    maxSize: MAX_IMAGE_SIZE_BYTES,
-    onDrop: handleDrop,
-    disabled,
-  });
-
+  
+const { getRootProps, getInputProps, isDragActive, isProcessing, disabled } = usePhotoDropzone({ remainingSlots, onImagesReady });
   return (
     <div
       {...getRootProps({ role: "button", "aria-describedby": HINT_ID, "aria-disabled": disabled, "aria-busy": isProcessing })}
