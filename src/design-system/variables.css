@@ -140,6 +140,10 @@
     --color-bg-dropzone: var(--gold-light);
     --color-bg-dropzone-active: var(--gold-light-hover);
     --color-bg-icon-soft: rgb(26 39 68 / 0.05);
+    --text-3xs: 0.625rem; /* 10px */
+    --color-bg-photo-placeholder: var(--blue-light-hover);
+    --color-bg-add-tile: var(--gold-light-hover);
+    --color-bg-overlay: rgb(28 38 56 / 0.7);
 
     /* Status Colors */
     --color-success: #16a34a;
@@ -190,6 +194,7 @@
     --border-color-focus: var(--color-primary-600);
     --border-color-empty-state: var(--color-text-description);
     --color-border-dropzone: #d4a93a;
+    --color-border-add-tile: var(--color-text-description);
 
     /* Border Radius */
     --radius-sm: 4px;

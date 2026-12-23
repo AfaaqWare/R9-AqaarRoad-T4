@@ -24,6 +24,7 @@ const buttonVariants = cva(
          "icon-soft":
           "ds-bg-surface-light ds-text-error-notification hover:ds-bg-surface-light-hover",
           navy: "bg-(--blue-dark-hover) text-(--gold-light) hover:bg-(--blue-dark-active) ",
+          overlay: "bg-(--color-bg-overlay) text-white hover:bg-(--blue-dark-hover)",
       },
       size: {
         default:

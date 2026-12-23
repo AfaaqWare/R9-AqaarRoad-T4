@@ -185,6 +185,12 @@
 @utility ds-bg-done {
   background-color: var(--color-done);
 }
+@utility ds-bg-add-tile {
+  background-color: var(--color-bg-add-tile);
+}
+@utility ds-bg-photo-placeholder {
+  background-color: var(--color-bg-photo-placeholder);
+}
 
 /* ================= Text ================= */
 @utility ds-text-primary {
@@ -339,6 +345,9 @@
 }
 @utility ds-border-dropzone {
   border-color: var(--color-border-dropzone);
+}
+@utility ds-border-add-tile {
+  border-color: var(--color-border-add-tile);
 }
 
 /* ================= Shadows ================= */

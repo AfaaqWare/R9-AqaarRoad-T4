@@ -29,5 +29,6 @@ export {
   Play,
   Pause,
   CheckCheck,
-  UploadIcon
+  UploadIcon,
+  Plus as PlusIcon
 } from "lucide-react";
