@@ -7,9 +7,9 @@ export default function UserProtectedLayout({ children }: { children: ReactNode 
   return (
     <Suspense fallback={<AuthLoadingScreen />}>
       <PublicSiteLayout>
-        {/* <AuthGuard mode="protected" loginPath="/login"> */}
+        <AuthGuard mode="protected" loginPath="/login">
           {children}
-        {/* </AuthGuard> */}
+        </AuthGuard>
       </PublicSiteLayout>
     </Suspense>
   );

@@ -1,7 +1,19 @@
 "use client";
 
-import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
-import { SortableContext, rectSortingStrategy, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  rectSortingStrategy,
+  sortableKeyboardCoordinates,
+} from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
 import { Title } from "@/shared/components/atoms/Title";
 import { Text } from "@/shared/components/atoms/Text";
@@ -9,13 +21,19 @@ import { SortablePhotoTile } from "../molecules/SortablePhotoTile";
 import { AddPhotoTile } from "../molecules/AddPhotoTile";
 import { MAX_IMAGES } from "../../utils/constants";
 import type { UploadedPhotosGridProps } from "@/modules/properties/types/addProperty.types";
+import { List } from "@/shared/components/atoms/List";
 
-export function UploadedPhotosGrid({ photos, remainingSlots, onImagesReady, onRemove, onReorder }: UploadedPhotosGridProps) {
+export function UploadedPhotosGrid({
+  photos,
+  remainingSlots,
+  onImagesReady,
+  onRemove,
+  onReorder,
+}: UploadedPhotosGridProps) {
   const t = useTranslations("addProperty.stepThree.uploaded");
   const sensors = useSensors(
-    // distance: a small move starts a drag, so a click on the remove button still works
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
   function handleDragEnd({ active, over }: DragEndEvent) {
@@ -28,24 +46,37 @@ export function UploadedPhotosGrid({ photos, remainingSlots, onImagesReady, onRe
         <Title as="h3" size="2xs">
           {t("title", { count: photos.length, max: MAX_IMAGES })}
         </Title>
-                <Text size="sm" weight="bold" className="text-(--color-text-gold)!">
-
+        <Text size="sm" weight="bold" className="text-(--color-text-gold)!">
           {t("reorderHint")}
         </Text>
       </div>
 
-      <DndContext id="property-photos-dnd" sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-        <SortableContext items={photos.map((p) => p.id)} strategy={rectSortingStrategy}>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {photos.map((photo, index) => (
-              <SortablePhotoTile key={photo.id} photo={photo} index={index} isPrimary={index === 0} onRemove={onRemove} />
-            ))}
+      <DndContext
+        id="property-photos-dnd"
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext items={photos.map(p => p.id)} strategy={rectSortingStrategy}>
+          <List
+            items={photos}
+            getKey={photo => photo.id}
+            renderItem={(photo, index) => (
+              <SortablePhotoTile
+                photo={photo}
+                index={index}
+                isPrimary={index === 0}
+                onRemove={onRemove}
+              />
+            )}
+            className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+          >
             {remainingSlots > 0 && (
               <li>
                 <AddPhotoTile remainingSlots={remainingSlots} onImagesReady={onImagesReady} />
               </li>
             )}
-          </ul>
+          </List>
         </SortableContext>
       </DndContext>
     </div>

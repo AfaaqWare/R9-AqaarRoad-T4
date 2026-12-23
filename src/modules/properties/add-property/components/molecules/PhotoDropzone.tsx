@@ -1,22 +1,20 @@
 "use client";
 
-import { useDropzone } from "react-dropzone";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { UploadIcon } from "@/assets/icons/icons";
 import { Icon } from "@/shared/components/atoms/Icon";
 import { Text } from "@/shared/components/atoms/Text";
 import { buttonVariants } from "@/shared/components/ui/button";
-import { useImageSelection } from "../../hooks/useImageSelection";
 import type { PhotoDropzoneProps } from "@/modules/properties/types/addProperty.types";
-import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_SIZE_BYTES, MAX_IMAGE_SIZE_MB } from "../../utils/constants";
+import {  MAX_IMAGE_SIZE_MB } from "../../utils/constants";
 import { usePhotoDropzone } from "../../hooks/usePhotoDropzone";
 
 const HINT_ID = "photo-dropzone-hint";
 
 export function PhotoDropzone({ remainingSlots, onImagesReady }: PhotoDropzoneProps) {
   const t = useTranslations("addProperty.stepThree.dropzone");
-  
+
 const { getRootProps, getInputProps, isDragActive, isProcessing, disabled } = usePhotoDropzone({ remainingSlots, onImagesReady });
   return (
     <div
