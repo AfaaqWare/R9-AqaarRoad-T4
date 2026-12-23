@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
   import { SectionHeader } from "@/shared/components/molecules/SectionHeader";
 import { MAX_IMAGES, MIN_IMAGES } from "../../utils/constants";
+import { PhotosUploader } from "./PhotosUploader";
 
 const HEADING_ID = "property-photos-heading";
 
@@ -16,6 +17,7 @@ export function PhotosUploadSection() {
   title={t("title")}
   description={t("description", { min: MIN_IMAGES, max: MAX_IMAGES })}
 />
+<PhotosUploader />
     </section>
   );
 }
