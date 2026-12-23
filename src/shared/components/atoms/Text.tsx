@@ -14,6 +14,7 @@ const textVariants = cva("", {
       xl: "text-(length:--text-body-xl) leading-[1.3]",
       lg: "text-(length:--text-body-lg) leading-[1.42]",
       md: "text-(length:--text-base) leading-[1.6]",
+      xs: "text-(length:--text-xs) leading-[1.5]",
     },
     tone: {
       default: "text-(--color-text-description)",

@@ -137,6 +137,9 @@
     --color-bg-property-card: var(--gold-light-hover);
     --color-done: #0b8f1a;
     --color-error-notification: #be2121;
+    --color-bg-dropzone: var(--gold-light);
+    --color-bg-dropzone-active: var(--gold-light-hover);
+    --color-bg-icon-soft: rgb(26 39 68 / 0.05);
 
     /* Status Colors */
     --color-success: #16a34a;
@@ -186,6 +189,7 @@
     --border-color-muted: var(--color-primary-200);
     --border-color-focus: var(--color-primary-600);
     --border-color-empty-state: var(--color-text-description);
+    --color-border-dropzone: #d4a93a;
 
     /* Border Radius */
     --radius-sm: 4px;

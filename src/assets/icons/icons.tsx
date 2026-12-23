@@ -29,4 +29,5 @@ export {
   Play,
   Pause,
   CheckCheck,
+  UploadIcon
 } from "lucide-react";

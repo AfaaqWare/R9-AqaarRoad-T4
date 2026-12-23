@@ -98,6 +98,12 @@
 @utility ds-bg-surface-light-hover {
   background-color: var(--color-surface-light-hover);
 }
+@utility ds-bg-dropzone {
+  background-color: var(--color-bg-dropzone);
+}
+@utility ds-bg-dropzone-active {
+  background-color: var(--color-bg-dropzone-active);
+}
 
 /* ================= Status ================= */
 @utility ds-bg-success {
@@ -330,6 +336,9 @@
 }
 @utility ds-border-gold-dark-hover {
   border-color: var(--gold-dark-hover);
+}
+@utility ds-border-dropzone {
+  border-color: var(--color-border-dropzone);
 }
 
 /* ================= Shadows ================= */
