@@ -547,6 +547,11 @@
     "meta": {
       "title": "أضف عقارك"
     },
+    "navigation": {
+      "label": "التنقل بين الخطوات",
+      "previous": "السابق",
+      "next": "التالي"
+    },
     "stepThree": {
       "photos": {
         "title": "صور العقار",
@@ -572,6 +577,17 @@
         "photoLabel": "الصورة رقم {index}، اسحب لتغيير الترتيب",
         "remove": "حذف الصورة رقم {index}",
         "addMore": "إضافة صور أخرى"
+      },
+      "video": {
+        "label": "رابط فيديو (اختياري)",
+        "placeholder": "https://youtube.com/...",
+        "errors": {
+          "invalid": "اكتب رابط صحيح يبدأ بـ https://"
+        }
+      },
+      "errors": {
+        "minPhotos": "أضف {min} صور على الأقل عشان تكمل",
+        "invalidVideo": "رابط الفيديو غير صحيح"
       }
     }
   },

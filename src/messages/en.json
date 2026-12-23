@@ -463,6 +463,11 @@
     "meta": {
       "title": "Add Your Property"
     },
+    "navigation": {
+      "label": "Step navigation",
+      "previous": "Previous",
+      "next": "Next"
+    },
     "stepThree": {
       "photos": {
         "title": "Property Photos",
@@ -488,6 +493,17 @@
         "photoLabel": "Photo {index}, drag to reorder",
         "remove": "Remove photo {index}",
         "addMore": "Add more photos"
+      },
+      "video": {
+        "label": "Video link (optional)",
+        "placeholder": "https://youtube.com/...",
+        "errors": {
+          "invalid": "Enter a valid link starting with https://"
+        }
+      },
+      "errors": {
+        "minPhotos": "Add at least {min} photos to continue",
+        "invalidVideo": "The video link is not valid"
       }
     }
   },
