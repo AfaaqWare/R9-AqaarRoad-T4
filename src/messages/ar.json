@@ -541,6 +541,43 @@
       "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
       "area": "{value}م²",
       "specsLabel": "مواصفات العقار"
+    },
+    "addProperty": {
+      "step1": {
+        "purposeTitle": "نوع الإعلان؟",
+        "purposeSubtitle": "هل تريد البيع أم الإيجار؟",
+        "purposes": {
+          "Sale": "بيع",
+          "Rent": "إيجار"
+        },
+        "categoryTitle": "نوع العقار",
+        "categorySubtitle": "اختر التصنيف ونوع العقار الذي تريد إضافته",
+        "categories": {
+          "properties": "عقارات",
+          "projects": "مشاريع"
+        },
+        "types": {
+          "apartment": "شقة",
+          "villa": "فيلا",
+          "townhouse": "تاون هاوس",
+          "twinHouse": "توين هاوس",
+          "duplex": "دوبلكس",
+          "penthouse": "بنتهاوس",
+          "chalet": "شاليه",
+          "house": "منزل",
+          "studio": "استوديو",
+          "land": "أرض",
+          "office": "مكتب",
+          "shop": "محل تجاري",
+          "commercial": "تجاري"
+        },
+        "nextButton": "التالي",
+        "validation": {
+          "purposeRequired": "يرجى اختيار نوع الإعلان.",
+          "categoryRequired": "يرجى اختيار تصنيف العقار.",
+          "propertyTypeRequired": "يرجى اختيار نوع العقار."
+        }
+      }
     }
   },
   "profile": {
