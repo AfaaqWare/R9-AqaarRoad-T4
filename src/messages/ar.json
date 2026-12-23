@@ -551,6 +551,18 @@
       "photos": {
         "title": "صور العقار",
         "description": "أضف من {min} إلى {max} صورة عالية الجودة. الصور الجيدة تزيد فرص البيع بنسبة 80٪"
+      },
+      "dropzone": {
+        "title": "اسحب الصور هنا أو اضغط للرفع",
+        "hint": "PNG, JPG, WEBP — حد أقصى {maxSize} ميجا للصورة",
+        "button": "اختر من جهازك",
+        "processing": "جاري تجهيز الصور...",
+        "errors": {
+          "tooLarge": "الصور دي أكبر من {maxSize} ميجا: {names}",
+          "invalidType": "نوع الملف غير مدعوم: {names}",
+          "tooMany": "الحد الأقصى {max} صورة، تم تجاهل {count}",
+          "processingFailed": "تعذر تجهيز بعض الصور، حاول مرة أخرى"
+        }
       }
     }
   },
