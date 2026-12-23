@@ -30,5 +30,7 @@ export {
   Pause,
   CheckCheck,
   UploadIcon,
-  Plus as PlusIcon
+  Plus as PlusIcon,
+  ArrowLeft as ArrowLeftIcon,
+ArrowRight as ArrowRightIcon,
 } from "lucide-react";

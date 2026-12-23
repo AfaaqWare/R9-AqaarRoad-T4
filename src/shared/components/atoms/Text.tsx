@@ -23,6 +23,7 @@ const textVariants = cva("", {
       gold: "text-(--gold-normal)",
       lightGold:"text-(--color-text-gold)",
       title: "text-(--color-text-title)",
+      error: "text-(--color-error)",
     },
     weight: {
       medium: "font-medium",
