@@ -5,7 +5,7 @@ import { Text } from "@/shared/components/atoms/Text";
 import { useTranslations } from "next-intl";
 
 function ImageHeaderProperties() {
-  const t = useTranslations("auth.properties");
+  const t = useTranslations("properties");
 
   return (
     <section className="relative h-48 w-full overflow-hidden md:h-[300px]">

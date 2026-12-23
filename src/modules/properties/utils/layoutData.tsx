@@ -1,4 +1,4 @@
-import { MessageCircleIcon,ImageIcon,ClipBoardCheckIcon,FileTextIcon} from "@/assets/icons/icons"
+import { MessagaesIconSvg,ImageIconSvg,NoteIconSvg,WriteTextIconSvg} from "@/assets/icons/icons"
 
 // properties steps data
 import { FooterPropertylayout } from "../types/layoutType";
@@ -15,27 +15,27 @@ export const FooterPropertylayoutData : FooterPropertylayout[] =[
         id:1, 
         titleKey:"footerTitleOne",
         descriptionKey:"footerDescriptOne",
-        icon:ImageIcon,
+        icon:ImageIconSvg,
     },
 
     {
         id:2, 
         titleKey:"footerTitleTwo",
         descriptionKey:"footerDescriptTwo",
-        icon:ClipBoardCheckIcon,
+        icon:WriteTextIconSvg,
     },
 
     {
         id:3, 
         titleKey:"footerTitleThree",
         descriptionKey:"footerDescriptThree",
-        icon:FileTextIcon,
+        icon:NoteIconSvg,
     },
 
     {
         id:4, 
         titleKey:"footerTitleFour",
         descriptionKey:"footerDescriptFour",
-        icon:MessageCircleIcon,
+        icon:MessagaesIconSvg,
     }
 ]

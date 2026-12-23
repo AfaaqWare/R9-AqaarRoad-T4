@@ -1,4 +1,4 @@
-import { LucideIcon } from "@/assets/icons/icons";
+import { StaticImageData } from "next/image";
 import { type ReactNode } from "react"
 // properties steps Types
 export  type AddPropertiesStepKey = "stepOne" | "stepTwo" | "stepThree" | "stepFour";
@@ -13,7 +13,7 @@ export interface FooterPropertylayout {
     id:number;
     titleKey:FooterPropertylayoutKeyTitle;
     descriptionKey:FooterPropertylayoutKeyDescription;
-    icon:LucideIcon;
+    icon:StaticImageData;
 }
 
 export interface AddPropertiesLayoutProps {

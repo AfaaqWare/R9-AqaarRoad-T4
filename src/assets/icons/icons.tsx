@@ -1,4 +1,8 @@
 // Import and export shared icon components from this module.
+import ImageIconSvg from "@/assets/icons/img-box-light.svg"
+import MessagaesIconSvg from "@/assets/icons/Messages.svg"
+import WriteTextIconSvg from "@/assets/icons/Write-text.svg"
+import NoteIconSvg from "@/assets/icons/arcticons_note-it.svg"
 export {
   Navigation as NavigationIcon,
   TrendingUp as TrendingUpIcon,
@@ -33,3 +37,10 @@ export {
   CheckCheck,
   type LucideIcon,
 } from "lucide-react";
+
+export {
+  ImageIconSvg,
+  MessagaesIconSvg,
+  WriteTextIconSvg,
+  NoteIconSvg,
+}

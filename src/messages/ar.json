@@ -135,35 +135,6 @@
     },
     "success": {
       "login": "تم تسجيل الدخول بنجاح."
-    },
-    "properties": {
-      "steps": {
-        "stepOne": "نوع العقار",
-        "stepTwo": "تفاصيل العقار",
-        "stepThree": "الصور والوسائط",
-        "stepFour": "السعر والتواصل"
-      },
-      "badge": "أضف عقارك مجانًا",
-      "title": "أضف عقارك الآن",
-      "description": "انضم لآلاف المعلنين على منصة عقار رود وواصل لملايين الباحثين عن العقارات في مصر",
-      "highlights": {
-        "safeTrusted": "آمن وموثوق",
-        "instantPublish": "ظهور فوري",
-        "freeForever": "مجاني 100%"
-      },
-      "footerTipsTitle": "نصائح لإعلان ناجح",
-      "titleKey": {
-        "footerTitleOne": "أضف صوراً واضحة وعالية الجودة",
-        "footerTitleTwo": "حدد بيانات دقيقة",
-        "footerTitleThree": "اكتب وصفاً دقيقاً",
-        "footerTitleFour": "استجب للاستفسارات"
-      },
-      "descriptionKey": {
-        "footerDescriptOne": "صور واضحة من زوايا متعددة",
-        "footerDescriptTwo": "سعر مناسب يزيد من فرص البيع",
-        "footerDescriptThree": "وضح تفاصيل تجذب الاهتمام",
-        "footerDescriptFour": "معلومات محددة وسريعة للتواصل"
-      }
     }
   },
   "site": {
@@ -568,6 +539,33 @@
       "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
       "area": "{value}م²",
       "specsLabel": "مواصفات العقار"
+    },
+    "steps": {
+      "stepOne": "نوع العقار",
+      "stepTwo": "تفاصيل العقار",
+      "stepThree": "الصور والوسائط",
+      "stepFour": "السعر والتواصل"
+    },
+    "badge": "أضف عقارك مجانًا",
+    "title": "أضف عقارك الآن",
+    "description": "انضم لآلاف المعلنين على منصة عقار رود وواصل لملايين الباحثين عن العقارات في مصر",
+    "highlights": {
+      "safeTrusted": "آمن وموثوق",
+      "instantPublish": "ظهور فوري",
+      "freeForever": "مجاني 100%"
+    },
+    "footerTipsTitle": "نصائح لإعلان ناجح",
+    "titleKey": {
+      "footerTitleOne": "أضف صوراً واضحة وعالية الجودة",
+      "footerTitleTwo": "حدد بيانات دقيقة",
+      "footerTitleThree": "اكتب وصفاً دقيقاً",
+      "footerTitleFour": "استجب للاستفسارات"
+    },
+    "descriptionKey": {
+      "footerDescriptOne": "صور واضحة من زوايا متعددة",
+      "footerDescriptTwo": "سعر مناسب يزيد من فرص البيع",
+      "footerDescriptThree": "وضح تفاصيل تجذب الاهتمام",
+      "footerDescriptFour": "معلومات محددة وسريعة للتواصل"
     }
   },
   "profile": {
