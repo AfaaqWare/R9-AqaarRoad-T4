@@ -23,7 +23,6 @@ export type ApiResult =
   | { ok: true }
   | { ok: false; status: number; message: string };
 
-
 export type StepperProps = {
   current: number;
   total?: number;
@@ -31,4 +30,8 @@ export type StepperProps = {
 
 export interface OtpFormValues {
   code: string[];
+}
+export interface ConfirmEmailResponse {
+  success: boolean;
+  message: string;
 }

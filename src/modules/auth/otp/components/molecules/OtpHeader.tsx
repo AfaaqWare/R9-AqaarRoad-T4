@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { Stepper } from "@/modules/auth/components/molecules/stepper";
-import { OtpIcon } from "@/modules/auth/components/atoms/otp-icon";
+import { Stepper } from "@/modules/auth/otp/components/molecules/stepper";
+import { OtpIcon } from "@/modules/auth/otp/components/atoms/OtpIcon";
 
 type OtpHeaderProps = {
   step: number;

@@ -6,12 +6,12 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { Button } from "@/shared/components/ui/button";
-import { OtpField } from "@/modules/auth/components/atoms/otp-field";
-import { OtpHeader } from "@/modules/auth/components/molecules/otp-header";
-import { ResendCode } from "@/modules/auth/components/molecules/resend-code";
+import { OtpField } from "@/modules/auth/otp/components/atoms/OtpInput";
+import { OtpHeader } from "@/modules/auth/otp/components/molecules/OtpHeader";
+import { ResendCode } from "@/modules/auth/otp/components/molecules/ResendCode";
 import { useCountdown } from "@/modules/auth/hooks/use-countdown";
 import { confirmEmail, resendConfirmation } from "@/modules/auth/api/otp";
-import type { OtpFormValues } from "@/modules/auth/types/otp.types";
+import type { OtpFormValues } from "@/modules/auth/types/otp-types";
 
 const LENGTH = 5;
 const TOTAL_STEPS = 3;
@@ -46,8 +46,8 @@ export function VerifyOtpForm() {
 
   async function onResend() {
     restart();
-    const result = await resendConfirmation({ email });
-    if (!result.ok) setError("root.server", { message: result.message || t("errors.resend") });
+    const result  = await resendConfirmation({ email });
+    if (!result.ok ) setError("root.server", { message: result.message || t("errors.resend") });
   }
 
   return (
@@ -69,7 +69,7 @@ export function VerifyOtpForm() {
 
       <Button
         type="submit"
-        className="h-13 w-full rounded-2xl  ds-bg-button-auth text-white"
+        className="ds-bg-button-auth h-13 w-full rounded-2xl text-white"
         disabled={isSubmitting || !isValid}
       >
         {isSubmitting ? t("verifying") : t("submit")}

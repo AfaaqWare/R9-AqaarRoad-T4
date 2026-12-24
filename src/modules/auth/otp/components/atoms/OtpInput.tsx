@@ -1,5 +1,5 @@
 import type { UseFormRegister } from "react-hook-form";
-import type { OtpFormValues } from "@/modules/auth/types/otp.types";
+import type { OtpFormValues } from "@/modules/auth/types/otp-types";
 
 type OtpFieldProps = {
   register: UseFormRegister<OtpFormValues>;
@@ -15,12 +15,12 @@ export function OtpField({ register, length = 5 }: OtpFieldProps) {
           {...register(`code.${i}`, {
             required: true,
             pattern: /^\d$/,
-            
-            onChange: (e) => {
+
+            onChange: e => {
               if (e.target.value && i < length - 1) e.target.nextElementSibling?.focus();
             },
           })}
-          onKeyDown={(e) => {
+          onKeyDown={e => {
             if (e.key === "Backspace" && !e.currentTarget.value) {
               (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
             }
@@ -29,7 +29,7 @@ export function OtpField({ register, length = 5 }: OtpFieldProps) {
           maxLength={1}
           autoComplete={i === 0 ? "one-time-code" : "off"}
           autoFocus={i === 0}
-          className="h-14 w-11 rounded-xl border ds-border text-center text-xl outline-none focus:ds-border-secondary sm:w-12"
+          className="ds-border focus:ds-border-secondary h-14 w-11 rounded-xl border text-center text-xl outline-none sm:w-12"
         />
       ))}
     </div>

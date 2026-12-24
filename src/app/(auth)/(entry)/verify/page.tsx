@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { VerifyOtpForm } from "@/modules/auth/components/organisms/verify-otp-form";
+import { VerifyOtpForm } from "@/modules/auth/otp/components/organisms/VerifyOtpForm";
 
 export default function VerifyPage() {
   return (
