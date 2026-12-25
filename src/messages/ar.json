@@ -42,7 +42,6 @@
         "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح"
       }
     },
-
     "login": {
       "meta": {
         "title": "تسجيل الدخول",
@@ -486,7 +485,6 @@
       }
     }
   },
-
   "privacyPage": {
     "hero": {
       "badge": "المستند القانوني",
@@ -543,6 +541,10 @@
       "specsLabel": "مواصفات العقار"
     },
     "addProperty": {
+      "meta": {
+        "title": "أضف عقارك",
+        "description": "أضف عقارك على عقار رود وحدد نوع الإعلان ونوع العقار للبدء."
+      },
       "step1": {
         "purposeTitle": "نوع الإعلان؟",
         "purposeSubtitle": "هل تريد البيع أم الإيجار؟",
@@ -572,6 +574,8 @@
           "commercial": "تجاري"
         },
         "nextButton": "التالي",
+        "loadingTypes": "جاري تحميل أنواع العقارات...",
+        "typesLoadError": "تعذر تحميل أنواع العقارات. يرجى المحاولة مرة أخرى.",
         "validation": {
           "purposeRequired": "يرجى اختيار نوع الإعلان.",
           "categoryRequired": "يرجى اختيار تصنيف العقار.",

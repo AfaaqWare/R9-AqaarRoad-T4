@@ -1,34 +1,50 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import {
   ADD_PROPERTY_DRAFT_KEY,
-  PROPERTY_TYPES,
   findPropertyCategoryById,
+  mapPropertyTypeDto,
 } from "@/modules/properties/add-property/utils/data";
 import { createAddPropertyStep1Schema } from "@/modules/properties/schema/propertySchema";
 import type {
   AddPropertyStep1FormValues,
   AddPropertyStep1Payload,
-  ListingPurpose,
   PropertyCategory,
   UseAddPropertyStep1Options,
 } from "@/modules/properties/types/types";
+import { useActivePropertyTypes } from "@/shared/hooks/useActivePropertyTypes";
+import type { ListingPurpose } from "@/shared/types/types";
 
 const step1Schema = createAddPropertyStep1Schema();
+const STEP_TWO_ROUTE = "/add-property/step-two";
 
-/** Manages Add Property Step 1 state, validation, live i18n errors, and sessionStorage draft sync. */
+/** Manages Add Property Step 1 state, API types, validation, draft sync, and navigation. */
 export function useAddPropertyStep1({ onNext }: UseAddPropertyStep1Options = {}) {
   const t = useTranslations("properties.addProperty.step1");
+  const router = useRouter();
+  const hasRestoredDraftRef = useRef(false);
+
+  const {
+    data: activeTypesData,
+    isLoading: isLoadingTypes,
+    isError: isTypesError,
+  } = useActivePropertyTypes();
+
+  const propertyTypes = useMemo(
+    () => (activeTypesData ?? []).map(mapPropertyTypeDto),
+    [activeTypesData],
+  );
 
   const form = useForm<AddPropertyStep1FormValues>({
     resolver: yupResolver(step1Schema),
     defaultValues: {
       purpose: "",
-      category: "",
+      category: "properties",
       propertyTypeId: "",
     },
     mode: "onTouched",
@@ -43,8 +59,11 @@ export function useAddPropertyStep1({ onNext }: UseAddPropertyStep1Options = {})
     name: "propertyTypeId",
   });
 
-  // Restore saved purpose and propertyTypeId from sessionStorage if the user navigates back.
+  // Restore saved purpose and propertyTypeId once active types finish loading.
   useEffect(() => {
+    if (isLoadingTypes || hasRestoredDraftRef.current) return;
+    hasRestoredDraftRef.current = true;
+
     try {
       const raw = sessionStorage.getItem(ADD_PROPERTY_DRAFT_KEY);
       if (!raw) return;
@@ -55,25 +74,25 @@ export function useAddPropertyStep1({ onNext }: UseAddPropertyStep1Options = {})
       const restoredTypeId =
         typeof draft.propertyTypeId === "string" ? draft.propertyTypeId : "";
       const derivedCategory = restoredTypeId
-        ? findPropertyCategoryById(restoredTypeId)
+        ? findPropertyCategoryById(propertyTypes, restoredTypeId)
         : "";
 
       if (restoredPurpose || derivedCategory) {
         form.reset({
           purpose: restoredPurpose,
-          category: derivedCategory,
+          category: derivedCategory || "properties",
           propertyTypeId: derivedCategory ? restoredTypeId : "",
         });
       }
     } catch {
       // Ignore malformed sessionStorage draft values.
     }
-  }, [form]);
+  }, [form, isLoadingTypes, propertyTypes]);
 
   const filteredPropertyTypes = useMemo(() => {
     if (!selectedCategory) return [];
-    return PROPERTY_TYPES.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+    return propertyTypes.filter((item) => item.category === selectedCategory);
+  }, [propertyTypes, selectedCategory]);
 
   function selectPurpose(purpose: ListingPurpose) {
     form.setValue("purpose", purpose, {
@@ -91,7 +110,7 @@ export function useAddPropertyStep1({ onNext }: UseAddPropertyStep1Options = {})
 
     if (
       currentTypeId &&
-      findPropertyCategoryById(currentTypeId) !== category
+      findPropertyCategoryById(propertyTypes, currentTypeId) !== category
     ) {
       form.setValue("propertyTypeId", "", {
         shouldValidate: false,
@@ -136,6 +155,7 @@ export function useAddPropertyStep1({ onNext }: UseAddPropertyStep1Options = {})
     }
 
     onNext?.(payload);
+    router.push(STEP_TWO_ROUTE);
   });
 
   return {
@@ -144,6 +164,8 @@ export function useAddPropertyStep1({ onNext }: UseAddPropertyStep1Options = {})
     selectedCategory,
     selectedPropertyTypeId,
     filteredPropertyTypes,
+    isLoadingTypes,
+    isTypesError,
     selectPurpose,
     selectCategory,
     selectPropertyType,

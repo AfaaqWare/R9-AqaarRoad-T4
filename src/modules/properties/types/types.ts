@@ -1,6 +1,4 @@
-import type { ComponentType, SVGProps } from "react";
-
-export type ListingPurpose = "Sale" | "Rent";
+import type { ListingPurpose } from "@/shared/types/types";
 
 export type PropertyCategory = "properties" | "projects";
 
@@ -19,9 +17,16 @@ export type PropertyTypeKey =
   | "shop"
   | "commercial";
 
+export interface PropertyTypeDto {
+  id: string;
+  name: string;
+  isResidential: boolean;
+}
+
 export interface PropertyTypeOption {
   id: string;
-  key: PropertyTypeKey;
+  name: string;
+  key: PropertyTypeKey | null;
   category: PropertyCategory;
 }
 
@@ -42,15 +47,13 @@ export type AddPropertyStep1ValidationKey =
   | "categoryRequired"
   | "propertyTypeRequired";
 
-export type AddPropertyStep1ValidationTranslator = (
-  key: AddPropertyStep1ValidationKey,
-) => string;
-
 export interface UseAddPropertyStep1Options {
   onNext?: (payload: AddPropertyStep1Payload) => void;
 }
 
 export interface OptionButtonProps {
+  name: string;
+  value: string;
   label: string;
   selected: boolean;
   onClick: () => void;
@@ -58,8 +61,10 @@ export interface OptionButtonProps {
 }
 
 export interface PropertyTypeCardProps {
+  name: string;
+  value: string;
   label: string;
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  icon: string;
   selected: boolean;
   onClick: () => void;
   className?: string;
@@ -67,4 +72,13 @@ export interface PropertyTypeCardProps {
 
 export interface AddPropertyStep1Props {
   onNext?: (payload: AddPropertyStep1Payload) => void;
+}
+
+export interface PropertyActionButtonProps {
+  label: string;
+  type?: "button" | "submit" | "reset";
+  onClick?: () => void;
+  disabled?: boolean;
+  showArrow?: boolean;
+  className?: string;
 }

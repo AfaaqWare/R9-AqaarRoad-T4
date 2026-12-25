@@ -1,8 +1,10 @@
 import type {
-  ListingPurpose,
   PropertyCategory,
+  PropertyTypeDto,
+  PropertyTypeKey,
   PropertyTypeOption,
 } from "@/modules/properties/types/types";
+import type { ListingPurpose } from "@/shared/types/types";
 
 export const ADD_PROPERTY_DRAFT_KEY = "addPropertyDraft";
 
@@ -13,76 +15,58 @@ export const PROPERTY_CATEGORIES: readonly PropertyCategory[] = [
   "projects",
 ];
 
-export const PROPERTY_TYPES: readonly PropertyTypeOption[] = [
-  // Properties
-  {
-    id: "a1000000-0000-0000-0000-000000000001",
-    key: "apartment",
-    category: "properties",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000002",
-    key: "villa",
-    category: "properties",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000003",
-    key: "townhouse",
-    category: "properties",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000004",
-    key: "twinHouse",
-    category: "properties",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000005",
-    key: "duplex",
-    category: "properties",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000006",
-    key: "penthouse",
-    category: "properties",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000007",
-    key: "chalet",
-    category: "properties",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000012",
-    key: "house",
-    category: "properties",
-  },
-  // Projects
-  {
-    id: "a1000000-0000-0000-0000-000000000008",
-    key: "studio",
-    category: "projects",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000009",
-    key: "land",
-    category: "projects",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000010",
-    key: "office",
-    category: "projects",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000011",
-    key: "shop",
-    category: "projects",
-  },
-  {
-    id: "a1000000-0000-0000-0000-000000000013",
-    key: "commercial",
-    category: "projects",
-  },
-];
+export const DEFAULT_PROPERTY_TYPE_ICON = "🏢";
 
-export function findPropertyCategoryById(id: string): PropertyCategory | "" {
-  return PROPERTY_TYPES.find((item) => item.id === id)?.category ?? "";
+export const PROPERTY_TYPE_ICONS: Readonly<Record<PropertyTypeKey, string>> = {
+  apartment: "🏢",
+  villa: "🏡",
+  townhouse: "🏘️",
+  twinHouse: "🏨",
+  duplex: "🏙️",
+  penthouse: "🌆",
+  chalet: "🏖️",
+  house: "🏠",
+  studio: "🛏️",
+  land: "🗺️",
+  office: "🏛️",
+  shop: "🏪",
+  commercial: "🏬",
+};
+
+const PROPERTY_TYPE_NAME_MAP: Readonly<Record<string, PropertyTypeKey>> = {
+  apartment: "apartment",
+  villa: "villa",
+  townhouse: "townhouse",
+  twinhouse: "twinHouse",
+  duplex: "duplex",
+  penthouse: "penthouse",
+  chalet: "chalet",
+  house: "house",
+  studio: "studio",
+  land: "land",
+  office: "office",
+  shop: "shop",
+  commercial: "commercial",
+};
+
+function normalizePropertyTypeName(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/** Maps a backend PropertyTypeDto to a UI option keyed by normalized name and isResidential. */
+export function mapPropertyTypeDto(dto: PropertyTypeDto): PropertyTypeOption {
+  const normalized = normalizePropertyTypeName(dto.name);
+  return {
+    id: dto.id,
+    name: dto.name,
+    key: PROPERTY_TYPE_NAME_MAP[normalized] ?? null,
+    category: dto.isResidential ? "properties" : "projects",
+  };
+}
+
+export function findPropertyCategoryById(
+  types: readonly PropertyTypeOption[],
+  id: string,
+): PropertyCategory | "" {
+  return types.find((item) => item.id === id)?.category ?? "";
 }

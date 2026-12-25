@@ -470,6 +470,10 @@
       "specsLabel": "Property details"
     },
     "addProperty": {
+      "meta": {
+        "title": "Add Property",
+        "description": "Add your property on Aqar Road and choose the listing purpose and property type to get started."
+      },
       "step1": {
         "purposeTitle": "Listing Purpose?",
         "purposeSubtitle": "Do you want to sell or rent?",
@@ -499,6 +503,8 @@
           "commercial": "Commercial"
         },
         "nextButton": "Next",
+        "loadingTypes": "Loading property types...",
+        "typesLoadError": "Could not load property types. Please try again.",
         "validation": {
           "purposeRequired": "Please select a listing purpose.",
           "categoryRequired": "Please select a property category.",
@@ -553,7 +559,6 @@
       }
     }
   },
-
   "privacyPage": {
     "hero": {
       "badge": "Legal Document",

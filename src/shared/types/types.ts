@@ -18,6 +18,8 @@ export type UserProfileSummary = {
 
 // Property
 
+export type ListingPurpose = "Sale" | "Rent";
+
 export interface PropertyBase {
   title: string;
   purpose: string;

@@ -1,56 +1,19 @@
 "use client";
 
-import type { ComponentType, SVGProps } from "react";
 import { useTranslations } from "next-intl";
-import {
-  ArrowLeftIcon,
-  BriefcaseIcon,
-  Building2Icon,
-  BuildingIcon,
-  CrownIcon,
-  DoorOpenIcon,
-  HomeIcon,
-  HouseIcon,
-  LandmarkIcon,
-  LayersIcon,
-  MapIcon,
-  PalmtreeIcon,
-  StoreIcon,
-  WarehouseIcon,
-} from "@/assets/icons/icons";
 import { OptionButton } from "@/modules/properties/add-property/components/atoms/OptionButton";
 import { PropertyTypeCard } from "@/modules/properties/add-property/components/atoms/PropertyTypeCard";
 import { useAddPropertyStep1 } from "@/modules/properties/add-property/hooks/useAddPropertyStep1";
 import {
+  DEFAULT_PROPERTY_TYPE_ICON,
   LISTING_PURPOSES,
   PROPERTY_CATEGORIES,
+  PROPERTY_TYPE_ICONS,
 } from "@/modules/properties/add-property/utils/data";
-import type {
-  AddPropertyStep1Props,
-  PropertyTypeKey,
-} from "@/modules/properties/types/types";
+import { PropertyActionButton } from "@/modules/properties/components/atoms/PropertyActionButton";
+import type { AddPropertyStep1Props } from "@/modules/properties/types/types";
 import { Text } from "@/shared/components/atoms/Text";
 import { Title } from "@/shared/components/atoms/Title";
-import { Button } from "@/shared/components/ui/button";
-
-const PROPERTY_TYPE_ICONS: Record<
-  PropertyTypeKey,
-  ComponentType<SVGProps<SVGSVGElement>>
-> = {
-  apartment: Building2Icon,
-  villa: HomeIcon,
-  townhouse: HouseIcon,
-  twinHouse: BuildingIcon,
-  duplex: LayersIcon,
-  penthouse: CrownIcon,
-  chalet: PalmtreeIcon,
-  house: WarehouseIcon,
-  studio: DoorOpenIcon,
-  land: MapIcon,
-  office: BriefcaseIcon,
-  shop: StoreIcon,
-  commercial: LandmarkIcon,
-};
 
 // Renders Add Property Step 1 (listing purpose, category toggle, and property type cards).
 export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
@@ -60,6 +23,8 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
     selectedCategory,
     selectedPropertyTypeId,
     filteredPropertyTypes,
+    isLoadingTypes,
+    isTypesError,
     selectPurpose,
     selectCategory,
     selectPropertyType,
@@ -96,6 +61,8 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
           {LISTING_PURPOSES.map((purpose) => (
             <OptionButton
               key={purpose}
+              name="purpose"
+              value={purpose}
               label={t(`purposes.${purpose}`)}
               selected={selectedPurpose === purpose}
               onClick={() => selectPurpose(purpose)}
@@ -129,6 +96,8 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
           {PROPERTY_CATEGORIES.map((category) => (
             <OptionButton
               key={category}
+              name="category"
+              value={category}
               label={t(`categories.${category}`)}
               selected={selectedCategory === category}
               onClick={() => selectCategory(category)}
@@ -142,7 +111,19 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
           </p>
         )}
 
-        {filteredPropertyTypes.length > 0 && (
+        {isLoadingTypes && (
+          <Text className="pt-2 text-sm ds-text-description">
+            {t("loadingTypes")}
+          </Text>
+        )}
+
+        {isTypesError && (
+          <p role="alert" className="pt-2 text-start text-xs font-medium ds-text-error">
+            {t("typesLoadError")}
+          </p>
+        )}
+
+        {!isLoadingTypes && !isTypesError && filteredPropertyTypes.length > 0 && (
           <div
             role="radiogroup"
             aria-label={t(`categories.${selectedCategory || "properties"}`)}
@@ -151,8 +132,10 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
             {filteredPropertyTypes.map((item) => (
               <PropertyTypeCard
                 key={item.id}
-                label={t(`types.${item.key}`)}
-                icon={PROPERTY_TYPE_ICONS[item.key]}
+                name="propertyTypeId"
+                value={item.id}
+                label={item.key ? t(`types.${item.key}`) : item.name}
+                icon={item.key ? PROPERTY_TYPE_ICONS[item.key] : DEFAULT_PROPERTY_TYPE_ICON}
                 selected={selectedPropertyTypeId === item.id}
                 onClick={() => selectPropertyType(item.id)}
               />
@@ -169,17 +152,7 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
 
       {/* Next Button */}
       <div className="flex justify-end pt-2">
-        <Button
-          type="submit"
-          variant="secondary"
-          className="group/next h-[48px] min-w-[142px] gap-0 rounded-(--radius-control) border ds-border-primary ds-bg-blue-dark px-8 py-3 text-base leading-6 font-bold text-white drop-shadow-[0_4px_2px_rgba(0,0,0,0.25)] transition-all duration-300 ease-out hover:border-(--blue-dark) hover:bg-(--gold-dark-hover)"
-        >
-          <span>{t("nextButton")}</span>
-          <ArrowLeftIcon
-            className="ms-2.5 size-5 shrink-0 transition-all duration-300 ease-out group-hover/next:ms-0 group-hover/next:w-0 group-hover/next:-translate-x-2 group-hover/next:opacity-0 ltr:rotate-180 ltr:group-hover/next:translate-x-2"
-            aria-hidden="true"
-          />
-        </Button>
+        <PropertyActionButton type="submit" label={t("nextButton")} />
       </div>
     </form>
   );
