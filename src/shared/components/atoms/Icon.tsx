@@ -43,7 +43,6 @@ function Icon({
   label,
   variant,
   size,
-  tone,
   className,
   tone,
   ...props

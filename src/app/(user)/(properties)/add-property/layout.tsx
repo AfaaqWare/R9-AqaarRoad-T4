@@ -9,7 +9,7 @@ function PropertiesLayout ({ children }: { children: ReactNode }){
             <Suspense>
             <AddPropertiesLayout />   
             </Suspense>
-            {children}
+           <div className="p-4 mt-4">{children}</div> 
             <FooterPropertyLayouts/>
         </div>
     )

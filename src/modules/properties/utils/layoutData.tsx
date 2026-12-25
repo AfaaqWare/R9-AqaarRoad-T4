@@ -3,11 +3,13 @@ import { MessagaesIconSvg,ImageIconSvg,NoteIconSvg,WriteTextIconSvg} from "@/ass
 // properties steps data
 import { FooterPropertylayout } from "../types/layoutType";
 import { AddPropertiesStep } from "../types/layoutType";
+
+
 export const addPropertiesData: AddPropertiesStep[] = [
-    {id:1, key:"stepOne"},
-    {id:2, key:"stepTwo"},
-    {id:3, key:"stepThree"},
-    {id:4, key:"stepFour"},
+    {id:1, key:"stepOne",segment:"step-1"},
+    {id:2, key:"stepTwo",segment:"step-2"},
+    {id:3, key:"stepThree",segment:"step-3"},
+    {id:4, key:"stepFour",segment:"step-4"},
 ]
 // Properties Footer data
 export const FooterPropertylayoutData : FooterPropertylayout[] =[

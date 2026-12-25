@@ -544,7 +544,8 @@
       "stepOne": "نوع العقار",
       "stepTwo": "تفاصيل العقار",
       "stepThree": "الصور والوسائط",
-      "stepFour": "السعر والتواصل"
+      "stepFour": "السعر والتواصل",
+      "completed": "Completed"
     },
     "badge": "أضف عقارك مجانًا",
     "title": "أضف عقارك الآن",

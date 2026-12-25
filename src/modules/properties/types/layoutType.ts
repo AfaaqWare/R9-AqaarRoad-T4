@@ -5,6 +5,7 @@ export  type AddPropertiesStepKey = "stepOne" | "stepTwo" | "stepThree" | "stepF
 export interface AddPropertiesStep {
     id:number;
     key:AddPropertiesStepKey;
+    segment?:string | null
 }
 // Properties Footer Types
 export type FooterPropertylayoutKeyTitle = "footerTitleOne" | "footerTitleTwo" | "footerTitleThree" | "footerTitleFour";
