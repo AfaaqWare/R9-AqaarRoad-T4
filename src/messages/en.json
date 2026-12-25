@@ -459,6 +459,54 @@
       "cta": "Browse properties"
     }
   },
+  "addProperty": {
+    "meta": {
+      "title": "Add Your Property"
+    },
+    "navigation": {
+      "label": "Step navigation",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "stepThree": {
+      "photos": {
+        "title": "Property Photos",
+        "description": "Add {min} to {max} high-quality photos. Good photos increase your chances of selling by 80%"
+      },
+      "dropzone": {
+        "title": "Drag photos here or click to upload",
+        "hint": "PNG, JPG, WEBP — max {maxSize} MB per photo",
+        "button": "Choose from device",
+        "processing": "Preparing photos...",
+        "errors": {
+          "tooLarge": "These photos are larger than {maxSize} MB: {names}",
+          "invalidType": "Unsupported file type: {names}",
+          "tooMany": "Maximum {max} photos, {count} were skipped",
+          "processingFailed": "Some photos couldn't be prepared, please try again",
+          "storageFailed": "Couldn't save the photos on your device, please try again"
+        }
+      },
+      "uploaded": {
+        "title": "Uploaded Photos ({count}/{max})",
+        "reorderHint": "Drag to reorder",
+        "primary": "Main photo",
+        "photoLabel": "Photo {index}, drag to reorder",
+        "remove": "Remove photo {index}",
+        "addMore": "Add more photos"
+      },
+      "video": {
+        "label": "Video link (optional)",
+        "placeholder": "https://youtube.com/...",
+        "errors": {
+          "invalid": "Enter a valid link starting with https://"
+        }
+      },
+      "errors": {
+        "minPhotos": "Add at least {min} photos to continue",
+        "invalidVideo": "The video link is not valid"
+      }
+    }
+  },
   "properties": {
     "propertyCard": {
       "verified": "Verified",

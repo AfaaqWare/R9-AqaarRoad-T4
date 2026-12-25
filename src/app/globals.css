@@ -98,6 +98,12 @@
 @utility ds-bg-surface-light-hover {
   background-color: var(--color-surface-light-hover);
 }
+@utility ds-bg-dropzone {
+  background-color: var(--color-bg-dropzone);
+}
+@utility ds-bg-dropzone-active {
+  background-color: var(--color-bg-dropzone-active);
+}
 
 /* ================= Status ================= */
 @utility ds-bg-success {
@@ -190,6 +196,12 @@
 }
 @utility ds-bg-done {
   background-color: var(--color-done);
+}
+@utility ds-bg-add-tile {
+  background-color: var(--color-bg-add-tile);
+}
+@utility ds-bg-photo-placeholder {
+  background-color: var(--color-bg-photo-placeholder);
 }
 
 /* ================= Text ================= */
@@ -356,6 +368,12 @@
 }
 @utility ds-border-blue-normal {
   border-color: var(--blue-normal);
+}
+@utility ds-border-dropzone {
+  border-color: var(--color-border-dropzone);
+}
+@utility ds-border-add-tile {
+  border-color: var(--color-border-add-tile);
 }
 
 /* ================= Shadows ================= */
