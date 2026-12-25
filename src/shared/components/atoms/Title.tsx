@@ -9,6 +9,7 @@ const titleVariants = cva("font-bold", {
       md: "text-(length:--title-md) leading-(--leading-title)",
       sm: "text-(length:--title-sm) leading-(--leading-title)",
       xs: "text-(length:--title-xs) leading-[1.1]",
+      "2xs": "text-(length:--title-2xs) leading-(--leading-title)",
     },
 
     tone: {

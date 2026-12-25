@@ -29,7 +29,6 @@ export {
   Play,
   Pause,
   CheckCheck,
-  ArrowLeft as ArrowLeftIcon,
   Building2 as Building2Icon,
   Home as HomeIcon,
   House as HouseIcon,
@@ -43,4 +42,8 @@ export {
   Landmark as LandmarkIcon,
   Building as BuildingIcon,
   Warehouse as WarehouseIcon,
+  UploadIcon,
+  Plus as PlusIcon,
+  ArrowLeft as ArrowLeftIcon,
+ArrowRight as ArrowRightIcon,
 } from "lucide-react";
