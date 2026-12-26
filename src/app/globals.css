@@ -126,6 +126,12 @@
 @utility ds-bg-stats-teal {
   background-color: var(--color-stats-teal);
 }
+@utility ds-bg-blue-normal {
+  background-color: var(--blue-normal);
+}
+@utility ds-bg-blue-darker {
+  background-color: var(--blue-darker);
+}
 @utility ds-bg-stats-teal-soft {
   background-color: var(--color-stats-teal-bg);
 }
@@ -167,6 +173,12 @@
 }
 @utility ds-bg-stats-gray-soft {
   background-color: var(--color-stats-gray-bg);
+}
+@utility ds-bg-blue-dark-hover {
+  background-color: var(--blue-dark-hover);
+}
+@utility ds-bg-green-soft {
+  background-color: var(--green-soft);
 }
 
 /* ================= Survey status ================= */
@@ -238,6 +250,9 @@
 @utility ds-text-gold {
   color: var(--gold-normal);
 }
+@utility ds-text-property-active {
+  color: var(--color-text-property-active);
+}
 @utility ds-footerText-gold {
   color: var(--gold-light-active);
 }
@@ -253,6 +268,9 @@
 @utility ds-text-blue-dark {
   color: var(--blue-dark);
 }
+@utility ds-text-blue-normal-hover {
+  color: var(--blue-normal-hover);
+}
 @utility ds-text-header {
   color: var(--color-text-dash);
 }
@@ -265,7 +283,9 @@
 @utility ds-text-error-notification {
   color: var(--color-error-notification);
 }
-
+@utility ds-text-green-neon {
+  color: var(--green-neon);
+}
 @utility ds-text-description {
   color: var(--color-text-description);
 }
@@ -342,6 +362,12 @@
 }
 @utility ds-border-gold-dark-hover {
   border-color: var(--gold-dark-hover);
+}
+@utility ds-border-blue-normal-hover {
+  border-color: var(--blue-normal-hover);
+}
+@utility ds-border-blue-normal {
+  border-color: var(--blue-normal);
 }
 @utility ds-border-dropzone {
   border-color: var(--color-border-dropzone);

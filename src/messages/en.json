@@ -523,6 +523,36 @@
       "bathrooms": "{count, plural, one {# bath} other {# baths}}",
       "area": "{value} m²",
       "specsLabel": "Property details"
+    },
+    "layout": {
+      "steps": {
+        "stepOne": "Property Type",
+        "stepTwo": "Property Details",
+        "stepThree": "Media & Photos",
+        "stepFour": "Pricing & Contact",
+        "completed": "Completed"
+      },
+      "badge": "List Your Property for Free",
+      "title": "Add Your Property Now",
+      "description": "Join thousands of advertisers on Aqar Road and reach millions of property seekers in Egypt",
+      "highlights": {
+        "safeTrusted": "Safe & Trusted",
+        "instantPublish": "Instant Publish",
+        "freeForever": "100% Free"
+      },
+      "footerTipsTitle": "Tips for a Successful Listing",
+      "titleKey": {
+        "footerTitleOne": "Add Clear, High-Quality Photos",
+        "footerTitleTwo": "Set Accurate Details",
+        "footerTitleThree": "Write a Detailed Description",
+        "footerTitleFour": "Respond to Inquiries"
+      },
+      "descriptionKey": {
+        "footerDescriptOne": "Clear photos from multiple angles",
+        "footerDescriptTwo": "Fair pricing increases selling chances",
+        "footerDescriptThree": "Highlight details that attract interest",
+        "footerDescriptFour": "Clear and fast contact information"
+      }
     }
   },
   "privacy": {
@@ -571,7 +601,6 @@
       }
     }
   },
-
   "privacyPage": {
     "hero": {
       "badge": "Legal Document",
