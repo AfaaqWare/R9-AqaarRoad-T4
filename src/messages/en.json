@@ -492,7 +492,14 @@
         "primary": "Main photo",
         "photoLabel": "Photo {index}, drag to reorder",
         "remove": "Remove photo {index}",
-        "addMore": "Add more photos"
+        "addMore": "Add more photos",
+        "dnd": {
+          "instructions": "To move a photo, press Space or Enter to pick it up, use the arrow keys to move it, then press Space or Enter again to drop it, or Escape to cancel.",
+          "pickedUp": "Picked up photo {position}",
+          "movedOver": "Photo {from} is over position {to}",
+          "dropped": "Photo {from} dropped at position {to}",
+          "cancelled": "Drag cancelled, photo {position} returned to its place"
+        }
       },
       "video": {
         "label": "Video link (optional)",
