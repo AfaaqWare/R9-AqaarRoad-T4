@@ -64,3 +64,4 @@ export interface StepNavigationProps {
   nextLabel?: string;
   isNextDisabled?: boolean;
 }
+export type UsePhotosDndOptions = Pick<UploadedPhotosGridProps, "photos" | "onReorder">;
