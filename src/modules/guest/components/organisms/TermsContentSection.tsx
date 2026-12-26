@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import TermCard from "@/modules/guest/components/molecules/TermCard";
 import TermsIntroNotice from "@/modules/guest/components/molecules/TermsIntroNotice";
-import TermsLegalCta from "@/modules/guest/components/molecules/TermsLegalCta";
+import TermsLegalCta from "@/modules/guest/terms/components/molecules/TermsLegalCta";
 import { TERMS_LIST } from "@/modules/guest/utils/data";
 
 // Composes the Terms and Conditions notice, numbered cards, and legal CTA banner.

@@ -8,7 +8,7 @@ import heroImage from "@/assets/images/hero-image.jpg";
 import heroAbout from "@/assets/images/hero-about.jpg"
 
 // Privacy images
-import privacyHeroImage from "@/assets/images/privacy-hero-image.jpg"
+import privacyHeroImage from "@/assets/images/privacy-hero-image.webp"
 import privacyImage from "@/assets/images/privacy-image.jpg"
 
 // Marquee Items

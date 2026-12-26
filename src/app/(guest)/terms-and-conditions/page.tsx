@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPageSeo } from "@/core/seo/getPageSeo";
-import PrivacyHeroSection from "@/modules/guest/components/organisms/privacyHeroSection";
 import TermsContentSection from "@/modules/guest/components/organisms/TermsContentSection";
+import { PageHeroSection } from "@/shared/components/organisms/PageHeroSection";
 
 export function generateMetadata(): Promise<Metadata> {
   return getPageSeo("guest.terms");
@@ -14,11 +14,9 @@ export default async function TermsAndConditionsPage() {
 
   return (
     <div className="ds-bg-primary-300 flex-1">
-      <PrivacyHeroSection
+      <PageHeroSection
         title={t("title")}
         subtitle={t("subtitle")}
-        showBadge={false}
-        showLastUpdated={false}
         className="flex min-h-[420px] items-center"
       />
       <TermsContentSection />

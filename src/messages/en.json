@@ -581,6 +581,10 @@
   },
 
   "privacyPage": {
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Learn how Aqar Road collects, uses, and protects your personal data and your privacy rights."
+    },
     "hero": {
       "badge": "Legal Document",
       "title": "Privacy Policy",

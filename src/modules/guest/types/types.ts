@@ -100,14 +100,3 @@ export type TeamMemberCardProps = {
     image: StaticImageData;
     jop: string;
 };
-
-// Shared legal hero section (Privacy & Terms)
-export interface PrivacyHeroSectionProps {
-  title?: string;
-  subtitle?: string;
-  badge?: string;
-  lastUpdated?: string;
-  showBadge?: boolean;
-  showLastUpdated?: boolean;
-  className?: string;
-}

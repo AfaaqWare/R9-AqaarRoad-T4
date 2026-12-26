@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import type { ComponentProps, ComponentType, ReactNode, SVGProps } from "react";
 import type { VariantProps } from "class-variance-authority";
 import type { sectionHeaderVariants } from "../components/molecules/SectionHeader";
@@ -112,3 +113,12 @@ export type SectionHeaderProps = Omit<ComponentProps<"div">, "title"> &
     badge?: string
     description?: string
   }
+
+export interface PageHeroSectionProps {
+  title: string;
+  subtitle: string;
+  badge?: string;
+  lastUpdated?: string;
+  image?: StaticImageData | string;
+  className?: string;
+}
