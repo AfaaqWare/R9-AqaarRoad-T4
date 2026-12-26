@@ -35,6 +35,7 @@ export interface AddPropertyDraft {
     videoUrl?: string;
   };
   propertyId?: string; 
+  draftId?: string;
 }
 
 export interface PropertyPhoto {
