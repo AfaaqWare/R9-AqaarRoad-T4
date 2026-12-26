@@ -1,6 +1,4 @@
-
 "use client";
-
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -9,13 +7,13 @@ import { List } from "@/shared/components/atoms/List";
 import { Text } from "@/shared/components/atoms/Text";
 
 function PropertiesSteps() {
-  const t = useTranslations("properties.steps");
+  const t = useTranslations("properties.layout.steps");
   const segment = useSelectedLayoutSegment();
   const currentStep =
     addPropertiesData.find((item) => item.segment === segment)?.id ?? 1;
 
   return (
-    <section className="mx-auto mt-10 w-full max-w-3xl px-3 md:px-0">
+    <section className="mx-auto mt-10 w-full max-w-3xl md:px-2 px-5">
       <List
         as="ol"
         items={addPropertiesData}
@@ -55,7 +53,8 @@ function PropertiesSteps() {
                   as="span"
                   tone="title"
                   weight={isActive || isCompleted ? "bold" : undefined}
-                  className={cn("text-sm md:text-[20px]", !isActive && !isCompleted && "!ds-text-description")}
+                  size="xl"
+                  className={cn( !isActive && !isCompleted && "!ds-text-description")}
                 >
                   {t(step.key)}
                   {isCompleted && <span className="sr-only"> ({t("completed")})</span>}

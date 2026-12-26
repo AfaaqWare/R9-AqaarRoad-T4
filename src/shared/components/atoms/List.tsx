@@ -16,7 +16,9 @@ function List<T>({
   return (
     <Tag className={cn("list-none", className)} {...props}>
       {items.map((item,index) => (
-        <Fragment key={getKey(item)}>{renderItem(item,index)}</Fragment>
+        <Fragment key={getKey(item)}>{renderItem(item,index)}
+        {children}
+        </Fragment>
       ))}
     </Tag>
 
