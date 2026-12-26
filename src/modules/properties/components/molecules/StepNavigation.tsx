@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import Link from "next/link";
@@ -12,14 +10,14 @@ export function StepNavigation({ previousHref, onNext, nextLabel, isNextDisabled
   const t = useTranslations("addProperty.navigation");
 
   return (
-    <nav aria-label={t("label")} className="flex items-center justify-between gap-(--space-md)">
+   <nav aria-label={t("label")} className="flex flex-col-reverse gap-(--space-md) sm:flex-row sm:items-center sm:justify-between">
       {previousHref ? (
         <Link href={previousHref} className={buttonVariants({ variant: "step-prev", size: "step" })}>
           <ArrowLeftIcon aria-hidden className="rtl:rotate-180" />
           {t("previous")}
         </Link>
       ) : (
-        <span />
+        <span className="hidden sm:block" />
       )}
        <Button type="button" variant="step-next" size="step" onClick={onNext} disabled={isNextDisabled}>
     {nextLabel ?? t("next")}
