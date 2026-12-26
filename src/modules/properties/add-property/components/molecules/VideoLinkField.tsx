@@ -31,6 +31,7 @@ export function VideoLinkField() {
         onBlur={validate}
         aria-invalid={Boolean(error) || undefined}
         aria-describedby={error ? ERROR_ID : undefined}
+        onFocus={validate}
       />
       {error && (
         <Text id={ERROR_ID} role="alert" size="xs" tone="error">
