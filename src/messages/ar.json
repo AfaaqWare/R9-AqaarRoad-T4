@@ -563,7 +563,7 @@
         "button": "اختر من جهازك",
         "processing": "جاري تجهيز الصور...",
         "errors": {
-          "tooLarge": "الصور دي أكبر من {maxSize} ميجا: {names}",
+          "tooLarge": "هذه الصور أكبر من {maxSize} ميجا: {names}",
           "invalidType": "نوع الملف غير مدعوم: {names}",
           "tooMany": "الحد الأقصى {max} صورة، تم تجاهل {count}",
           "processingFailed": "تعذر تجهيز بعض الصور، حاول مرة أخرى",
@@ -589,11 +589,11 @@
         "label": "رابط فيديو (اختياري)",
         "placeholder": "https://youtube.com/...",
         "errors": {
-          "invalid": "اكتب رابط صحيح يبدأ بـ https://"
+          "invalid": "اكتب رابطًا صحيحًا يبدأ بـ https://"
         }
       },
       "errors": {
-        "minPhotos": "أضف {min} صور على الأقل عشان تكمل",
+        "minPhotos": "أضف {min} صور على الأقل لتتمكن من المتابعة",
         "invalidVideo": "رابط الفيديو غير صحيح"
       }
     }
