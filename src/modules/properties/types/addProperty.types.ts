@@ -35,6 +35,7 @@ export interface AddPropertyDraft {
     videoUrl?: string;
   };
   propertyId?: string; 
+  draftId?: string;
 }
 
 export interface PropertyPhoto {
@@ -63,3 +64,4 @@ export interface StepNavigationProps {
   nextLabel?: string;
   isNextDisabled?: boolean;
 }
+export type UsePhotosDndOptions = Pick<UploadedPhotosGridProps, "photos" | "onReorder">;

@@ -20,7 +20,7 @@ const { getRootProps, getInputProps, isDragActive, isProcessing, disabled } = us
     <div
       {...getRootProps({ role: "button", "aria-describedby": HINT_ID, "aria-disabled": disabled, "aria-busy": isProcessing })}
       className={cn(
-        "ds-bg-dropzone ds-border-dropzone ds-transition-fast flex min-h-71.75 cursor-pointer flex-col items-center justify-center gap-(--space-lg) rounded-lg border-2 border-dashed px-(--space-xl) py-10 text-center",
+        "ds-bg-dropzone ds-border-dropzone! ds-transition-fast flex min-h-71.75 cursor-pointer flex-col items-center justify-center gap-(--space-lg) rounded-lg border-2 border-dashed px-(--space-xl) py-10 text-center",
         isDragActive && "ds-bg-dropzone-active",
         disabled && "cursor-not-allowed opacity-60",
       )}

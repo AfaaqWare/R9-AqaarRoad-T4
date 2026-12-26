@@ -1,8 +1,6 @@
-import type { ReactNode } from "react";
-import type { ComponentType, SVGProps } from "react";
-import type { ComponentProps } from "react";
-import { sectionHeaderVariants } from "../components/molecules/SectionHeader";
-import { VariantProps } from "class-variance-authority";
+import type { ComponentProps, ComponentType, ReactNode, SVGProps } from "react";
+import type { VariantProps } from "class-variance-authority";
+import type { sectionHeaderVariants } from "../components/molecules/SectionHeader";
 
 export interface NavItem {
   id: number;

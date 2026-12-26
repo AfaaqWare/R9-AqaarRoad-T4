@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { arrayMove } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { readDraft, updateDraft } from "../utils/draftStorage";
-import { deleteOrphanPhotos, deletePhotos, loadPhotos, savePhotos } from "../utils/photoStorage";
 import type { PropertyPhoto } from "@/modules/properties/types/addProperty.types";
+import { getOrCreateDraftId, readDraft, updateDraft } from "../utils/draftStorage";
+import { cleanupPhotos, deletePhotos, loadPhotos, savePhotos } from "../utils/photoStorage";
 
 function createPreview(urls: Map<string, string>, id: string, file: Blob): PropertyPhoto {
   const previewUrl = URL.createObjectURL(file);
@@ -30,9 +30,10 @@ export function usePropertyPhotos() {
 
     async function restore() {
       try {
-        const { imageIds } = readDraft().media;
-        await deleteOrphanPhotos(imageIds);
-        const files = await loadPhotos(imageIds);
+       const draftId = getOrCreateDraftId();
+const { imageIds } = readDraft().media;
+await cleanupPhotos(draftId, imageIds);
+const files = await loadPhotos(draftId, imageIds);
         if (cancelled) return;
 
         const restored = imageIds.flatMap((id, i) => {
@@ -57,8 +58,7 @@ export function usePropertyPhotos() {
   async function addPhotos(files: File[]) {
     const entries = files.map((file) => [crypto.randomUUID(), file] as [string, File]);
     try {
-      await savePhotos(entries);
-    } catch {
+await savePhotos(getOrCreateDraftId(), entries);    } catch {
       toast.error(t("storageFailed"));
       return;
     }
@@ -71,7 +71,7 @@ export function usePropertyPhotos() {
     const next = photos.filter((p) => p.id !== id);
     setPhotos(next);
     persistOrder(next);
-    deletePhotos([id]);
+   deletePhotos(getOrCreateDraftId(), [id]).catch(() => {});
 
     const url = urlsRef.current.get(id);
     if (url) URL.revokeObjectURL(url);

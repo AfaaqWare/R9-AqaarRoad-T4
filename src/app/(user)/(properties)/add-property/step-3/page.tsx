@@ -8,7 +8,7 @@ export function generateMetadata() {
 }
 
 export default function AddPropertyStepThreePage() {
-  return <div className="mx-auto flex w-full max-w-163.75 flex-col gap-(--space-3xl)">
+  return <div className="mx-auto flex w-full max-w-163.75 flex-col gap-(--space-3xl) px-4 py-10 md:px-0">
   <PhotosUploadSection />
   <div className="flex flex-col gap-(--space-md)">
     <VideoLinkField />

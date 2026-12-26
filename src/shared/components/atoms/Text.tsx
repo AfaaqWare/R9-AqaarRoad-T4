@@ -21,7 +21,7 @@ const textVariants = cva("", {
       default: "text-(--color-text-description)",
       light: "text-(--color-text-light)",
       gold: "text-(--gold-normal)",
-      lightGold:"text-(--color-text-gold)",
+      goldText: "text-(--color-text-gold)",
       title: "text-(--color-text-title)",
       error: "text-(--color-error)",
     },
