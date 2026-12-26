@@ -12,7 +12,13 @@ import { usePhotosDnd } from "../../hooks/usePhotosDnd";
 import { MAX_IMAGES } from "../../utils/constants";
 import type { UploadedPhotosGridProps } from "@/modules/properties/types/addProperty.types";
 
-export function UploadedPhotosGrid({ photos, remainingSlots, onImagesReady, onRemove, onReorder }: UploadedPhotosGridProps) {
+export function UploadedPhotosGrid({
+  photos,
+  remainingSlots,
+  onImagesReady,
+  onRemove,
+  onReorder,
+}: UploadedPhotosGridProps) {
   const t = useTranslations("addProperty.stepThree.uploaded");
   const { sensors, itemIds, handleDragEnd, accessibility } = usePhotosDnd({ photos, onReorder });
 
@@ -22,7 +28,7 @@ export function UploadedPhotosGrid({ photos, remainingSlots, onImagesReady, onRe
         <Title as="h3" size="2xs">
           {t("title", { count: photos.length, max: MAX_IMAGES })}
         </Title>
-        <Text size="sm" weight="bold" tone="lightGold">
+        <Text size="sm" weight="bold" tone="goldText">
           {t("reorderHint")}
         </Text>
       </div>
@@ -37,9 +43,14 @@ export function UploadedPhotosGrid({ photos, remainingSlots, onImagesReady, onRe
         <SortableContext items={itemIds} strategy={rectSortingStrategy}>
           <List
             items={photos}
-            getKey={(photo) => photo.id}
+            getKey={photo => photo.id}
             renderItem={(photo, index) => (
-              <SortablePhotoTile photo={photo} index={index} isPrimary={index === 0} onRemove={onRemove} />
+              <SortablePhotoTile
+                photo={photo}
+                index={index}
+                isPrimary={index === 0}
+                onRemove={onRemove}
+              />
             )}
             className="grid grid-cols-2 gap-3 sm:grid-cols-4"
           >
