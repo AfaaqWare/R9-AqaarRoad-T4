@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -34,14 +35,20 @@ export function useImageSelection({ remainingSlots, onImagesReady }: UseImageSel
     if (allowed.length === 0) return;
 
     setIsProcessing(true);
+   try {
+  const ready: File[] = [];
+  for (const file of allowed) {
     try {
-      const results = await Promise.allSettled(allowed.map(compressImage));
-      const ready = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
-      if (ready.length < allowed.length) toast.error(t("processingFailed"));
-      onImagesReady(ready);
-    } finally {
-      setIsProcessing(false);
+      ready.push(await compressImage(file));
+    } catch {
+      // counted below
     }
+  }
+  if (ready.length < allowed.length) toast.error(t("processingFailed"));
+  onImagesReady(ready);
+} finally {
+  setIsProcessing(false);
+}
   }
 
   return { handleDrop, isProcessing };
