@@ -371,6 +371,14 @@
       }
     },
     "terms": {
+      "meta": {
+        "title": "Terms & Conditions",
+        "description": "The terms and conditions governing the use of the Aqar Road digital real estate services platform."
+      },
+      "hero": {
+        "title": "Terms & Conditions",
+        "subtitle": "Please read these terms carefully before using the Aqar Road platform. Your use of the platform signifies your full agreement to the following."
+      },
       "sectionLabel": "Terms & Conditions",
       "introNotice": "This agreement is made between you and Aqar Road Digital Real Estate Services. By accessing the website or app, or using any of our services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.",
       "items": {

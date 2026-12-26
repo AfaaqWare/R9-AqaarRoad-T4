@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Text } from "@/shared/components/atoms/Text";
 import { Title } from "@/shared/components/atoms/Title";
@@ -34,13 +35,15 @@ export default function TermsLegalCta({
         </Text>
       </div>
 
-      <Button
-        type="button"
-        variant="ghost"
-        className="ds-bg-form ds-text-secondary-brand ds-transition-fast hover:ds-bg-primary-300 hover:ds-text-secondary-brand mt-8 h-auto rounded-xl px-10 py-3.5 text-[18px] leading-[28px] font-bold sm:px-12 sm:text-[20px]"
-      >
-        {buttonLabel}
-      </Button>
+      <Link href="/contact">
+        <Button
+          type="button"
+          variant="ghost"
+          className="ds-bg-form ds-text-secondary-brand ds-transition-fast hover:ds-bg-primary-300 hover:ds-text-secondary-brand mt-8 h-auto rounded-xl px-10 py-3.5 text-[18px] leading-[28px] font-bold sm:px-12 sm:text-[20px]"
+        >
+          {buttonLabel}
+        </Button>
+      </Link>
     </div>
   );
 }
