@@ -17,7 +17,7 @@ function MapFeatureItem({ icon, title, description }: MapFeatureItemProps) {
         <Title as="h3" size="xs">
           {title}
         </Title>
-        <Text tone="gold">{description}</Text>
+        <Text tone="goldText">{description}</Text>
       </div>
     </li>
   )

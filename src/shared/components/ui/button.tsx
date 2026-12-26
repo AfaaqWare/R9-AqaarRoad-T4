@@ -23,6 +23,10 @@ const buttonVariants = cva(
           "border-[0.5px] ds-bg-surface-light text-secondary hover:ds-bg-surface-light-hover hover:ds-text-light  aria-pressed:border-primary aria-pressed:bg-secondary aria-pressed:ds-text-light aria-pressed:hover:bg-secondary",
          "icon-soft":
           "ds-bg-surface-light ds-text-error-notification hover:ds-bg-surface-light-hover",
+          navy: "bg-(--blue-dark-hover) text-(--gold-light) hover:bg-(--blue-dark-active) ",
+          overlay: "bg-(--color-bg-overlay) text-white hover:bg-(--blue-dark-hover)",
+          "step-next": "border-primary bg-(--blue-dark-hover) text-(--blue-light-hover) hover:bg-(--blue-dark-active)",
+"step-prev": "border-primary! bg-(--color-bg-step-prev) text-(--color-text-description) hover:bg-(--gold-light-hover)",
       },
       size: {
         default:
@@ -39,7 +43,8 @@ const buttonVariants = cva(
         "icon-lg": "size-9",
         chip: "h-11.5 rounded-(--radius-xl) px-4.5 py-1.75 text-(length:--text-body-lg) leading-[1.1] font-bold",
         "icon-xl": "size-11 rounded-(--radius-control) [&_svg:not([class*='size-'])]:size-6",
-        
+        cta: "h-12 gap-2 rounded-(--radius-control) px-6! text-base! font-bold!",
+step: "h-12 w-full gap-2 rounded-(--radius-control) px-6 text-base font-bold sm:w-auto sm:min-w-35.5",        
       },
     },
     defaultVariants: {

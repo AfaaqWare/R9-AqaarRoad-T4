@@ -1,6 +1,7 @@
+
+import { Fragment } from "react";
 import type { ListProps } from "@/shared/types/types";
 import { cn } from "@/lib/utils";
-import { Fragment } from "react";
 
 function List<T>({
   items,
@@ -14,11 +15,12 @@ function List<T>({
 
   return (
     <Tag className={cn("list-none", className)} {...props}>
-      {items.map((item) => (
-        <Fragment key={getKey(item)}>{renderItem(item)}</Fragment>
+      {items.map((item,index) => (
+        <Fragment key={getKey(item)}>{renderItem(item,index)}</Fragment>
       ))}
     </Tag>
-  );
+
+  )
 }
 
 export { List };

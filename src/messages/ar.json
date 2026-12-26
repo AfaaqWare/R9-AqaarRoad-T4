@@ -568,6 +568,61 @@
       "footerDescriptFour": "معلومات محددة وسريعة للتواصل"
     }
   },
+  "addProperty": {
+    "meta": {
+      "title": "أضف عقارك"
+    },
+    "navigation": {
+      "label": "التنقل بين الخطوات",
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "stepThree": {
+      "photos": {
+        "title": "صور العقار",
+        "description": "أضف من {min} إلى {max} صورة عالية الجودة. الصور الجيدة تزيد فرص البيع بنسبة 80٪"
+      },
+      "dropzone": {
+        "title": "اسحب الصور هنا أو اضغط للرفع",
+        "hint": "PNG, JPG, WEBP — حد أقصى {maxSize} ميجا للصورة",
+        "button": "اختر من جهازك",
+        "processing": "جاري تجهيز الصور...",
+        "errors": {
+          "tooLarge": "هذه الصور أكبر من {maxSize} ميجا: {names}",
+          "invalidType": "نوع الملف غير مدعوم: {names}",
+          "tooMany": "الحد الأقصى {max} صورة، تم تجاهل {count}",
+          "processingFailed": "تعذر تجهيز بعض الصور، حاول مرة أخرى",
+          "storageFailed": "تعذر حفظ الصور على جهازك، حاول مرة أخرى"
+        }
+      },
+      "uploaded": {
+        "title": "الصور المرفوعة ({count}/{max})",
+        "reorderHint": "اسحب لإعادة الترتيب",
+        "primary": "الصورة الرئيسية",
+        "photoLabel": "الصورة رقم {index}، اسحب لتغيير الترتيب",
+        "remove": "حذف الصورة رقم {index}",
+        "addMore": "إضافة صور أخرى",
+        "dnd": {
+          "instructions": "لتحريك صورة، اضغط مسافة أو Enter لالتقاطها، ثم استخدم الأسهم لتحريكها، واضغط مسافة أو Enter مرة أخرى لوضعها، أو Escape للإلغاء.",
+          "pickedUp": "تم التقاط الصورة رقم {position}",
+          "movedOver": "الصورة رقم {from} فوق المكان رقم {to}",
+          "dropped": "تم وضع الصورة رقم {from} في المكان رقم {to}",
+          "cancelled": "تم إلغاء السحب، والصورة رقم {position} رجعت لمكانها"
+        }
+      },
+      "video": {
+        "label": "رابط فيديو (اختياري)",
+        "placeholder": "https://youtube.com/...",
+        "errors": {
+          "invalid": "اكتب رابطًا صحيحًا يبدأ بـ https://"
+        }
+      },
+      "errors": {
+        "minPhotos": "أضف {min} صور على الأقل لتتمكن من المتابعة",
+        "invalidVideo": "رابط الفيديو غير صحيح"
+      }
+    }
+  },
   "profile": {
     "verifiedAccount": "حساب موثق",
     "tabs": {
