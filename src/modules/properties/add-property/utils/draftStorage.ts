@@ -37,3 +37,12 @@ export function clearDraft() {
   sessionStorage.removeItem(DRAFT_KEY);
   notify();
 }
+
+export function getOrCreateDraftId(): string {
+  const { draftId } = readDraft();
+  if (draftId) return draftId;
+
+  const newDraftId = `${Date.now()}-${crypto.randomUUID()}`;
+  updateDraft((draft) => ({ ...draft, draftId: newDraftId }));
+  return newDraftId;
+}

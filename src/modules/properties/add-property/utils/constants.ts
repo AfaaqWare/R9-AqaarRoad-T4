@@ -17,6 +17,7 @@ export const COMPRESSION_OPTIONS: Parameters<typeof imageCompression>[1] = {
   initialQuality: 0.8,
   fileType: "image/webp",
   useWebWorker: true,
+  libURL: "/vendor/browser-image-compression.js", 
 };
 
 export const ADD_PROPERTY_ROUTES = {

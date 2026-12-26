@@ -563,7 +563,7 @@
         "button": "اختر من جهازك",
         "processing": "جاري تجهيز الصور...",
         "errors": {
-          "tooLarge": "الصور دي أكبر من {maxSize} ميجا: {names}",
+          "tooLarge": "هذه الصور أكبر من {maxSize} ميجا: {names}",
           "invalidType": "نوع الملف غير مدعوم: {names}",
           "tooMany": "الحد الأقصى {max} صورة، تم تجاهل {count}",
           "processingFailed": "تعذر تجهيز بعض الصور، حاول مرة أخرى",
@@ -576,17 +576,24 @@
         "primary": "الصورة الرئيسية",
         "photoLabel": "الصورة رقم {index}، اسحب لتغيير الترتيب",
         "remove": "حذف الصورة رقم {index}",
-        "addMore": "إضافة صور أخرى"
+        "addMore": "إضافة صور أخرى",
+        "dnd": {
+          "instructions": "لتحريك صورة، اضغط مسافة أو Enter لالتقاطها، ثم استخدم الأسهم لتحريكها، واضغط مسافة أو Enter مرة أخرى لوضعها، أو Escape للإلغاء.",
+          "pickedUp": "تم التقاط الصورة رقم {position}",
+          "movedOver": "الصورة رقم {from} فوق المكان رقم {to}",
+          "dropped": "تم وضع الصورة رقم {from} في المكان رقم {to}",
+          "cancelled": "تم إلغاء السحب، والصورة رقم {position} رجعت لمكانها"
+        }
       },
       "video": {
         "label": "رابط فيديو (اختياري)",
         "placeholder": "https://youtube.com/...",
         "errors": {
-          "invalid": "اكتب رابط صحيح يبدأ بـ https://"
+          "invalid": "اكتب رابطًا صحيحًا يبدأ بـ https://"
         }
       },
       "errors": {
-        "minPhotos": "أضف {min} صور على الأقل عشان تكمل",
+        "minPhotos": "أضف {min} صور على الأقل لتتمكن من المتابعة",
         "invalidVideo": "رابط الفيديو غير صحيح"
       }
     }
