@@ -23,8 +23,6 @@ const buttonVariants = cva(
           "border-[0.5px] ds-bg-surface-light text-secondary hover:ds-bg-surface-light-hover hover:ds-text-light  aria-pressed:border-primary aria-pressed:bg-secondary aria-pressed:ds-text-light aria-pressed:hover:bg-secondary",
          "icon-soft":
           "ds-bg-surface-light ds-text-error-notification hover:ds-bg-surface-light-hover",
-        navygold:
-          "border ds-border-primary ds-bg-blue-dark text-white drop-shadow-[0_4px_2px_rgba(0,0,0,0.25)] transition-all duration-300 ease-out hover:border-(--blue-dark) hover:bg-(--gold-dark-hover)",
           navy: "bg-(--blue-dark-hover) text-(--gold-light) hover:bg-(--blue-dark-active) ",
           overlay: "bg-(--color-bg-overlay) text-white hover:bg-(--blue-dark-hover)",
           "step-next": "border-primary bg-(--blue-dark-hover) text-(--blue-light-hover) hover:bg-(--blue-dark-active)",

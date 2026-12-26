@@ -1,4 +1,4 @@
-import type { PropertyTypeDto } from "@/modules/properties/types/types";
+import type { PropertyTypeDto } from "@/shared/types/properties.type";
 import apiClient from "@/services/ApiClient";
 
 /** Fetches active property types from GET /api/PropertyTypes/active. */

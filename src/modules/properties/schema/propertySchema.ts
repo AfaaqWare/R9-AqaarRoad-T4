@@ -3,7 +3,7 @@ import type {
   AddPropertyStep1FormValues,
   PropertyCategory,
 } from "@/modules/properties/types/types";
-import type { ListingPurpose } from "@/shared/types/types";
+import type { ListingPurpose } from "@/shared/types/properties.type";
 
 /** Creates the Yup validation schema for Add Property Step 1 returning translation keys. */
 export function createAddPropertyStep1Schema(): yup.ObjectSchema<AddPropertyStep1FormValues> {

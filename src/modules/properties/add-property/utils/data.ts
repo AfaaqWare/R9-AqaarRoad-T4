@@ -1,12 +1,9 @@
 import type {
   PropertyCategory,
-  PropertyTypeDto,
   PropertyTypeKey,
   PropertyTypeOption,
 } from "@/modules/properties/types/types";
-import type { ListingPurpose } from "@/shared/types/types";
-
-export const ADD_PROPERTY_DRAFT_KEY = "addPropertyDraft";
+import type { ListingPurpose, PropertyTypeDto } from "@/shared/types/properties.type";
 
 export const LISTING_PURPOSES: readonly ListingPurpose[] = ["Sale", "Rent"];
 

@@ -1,4 +1,4 @@
-import type { ListingPurpose } from "@/shared/types/types";
+import type { ListingPurpose } from "@/shared/types/properties.type";
 
 export type PropertyCategory = "properties" | "projects";
 
@@ -16,12 +16,6 @@ export type PropertyTypeKey =
   | "office"
   | "shop"
   | "commercial";
-
-export interface PropertyTypeDto {
-  id: string;
-  name: string;
-  isResidential: boolean;
-}
 
 export interface PropertyTypeOption {
   id: string;
@@ -72,13 +66,4 @@ export interface PropertyTypeCardProps {
 
 export interface AddPropertyStep1Props {
   onNext?: (payload: AddPropertyStep1Payload) => void;
-}
-
-export interface PropertyActionButtonProps {
-  label: string;
-  type?: "button" | "submit" | "reset";
-  onClick?: () => void;
-  disabled?: boolean;
-  showArrow?: boolean;
-  className?: string;
 }

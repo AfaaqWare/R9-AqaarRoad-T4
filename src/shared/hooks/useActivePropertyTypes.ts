@@ -1,6 +1,6 @@
 "use client";
 
-import type { PropertyTypeDto } from "@/modules/properties/types/types";
+import type { PropertyTypeDto } from "@/shared/types/properties.type";
 import { getActivePropertyTypesApi } from "@/shared/api/getActivePropertyTypesApi";
 import { useApiQuery } from "@/shared/hooks/useApiQuery";
 

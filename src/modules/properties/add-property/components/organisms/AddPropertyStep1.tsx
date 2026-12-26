@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ErrorState, LoadingState } from "@/core/ui-states";
 import { OptionButton } from "@/modules/properties/add-property/components/atoms/OptionButton";
 import { PropertyTypeCard } from "@/modules/properties/add-property/components/atoms/PropertyTypeCard";
 import { useAddPropertyStep1 } from "@/modules/properties/add-property/hooks/useAddPropertyStep1";
@@ -10,7 +11,7 @@ import {
   PROPERTY_CATEGORIES,
   PROPERTY_TYPE_ICONS,
 } from "@/modules/properties/add-property/utils/data";
-import { PropertyActionButton } from "@/modules/properties/components/atoms/PropertyActionButton";
+import { StepNavigation } from "@/modules/properties/components/molecules/StepNavigation";
 import type { AddPropertyStep1Props } from "@/modules/properties/types/types";
 import { Text } from "@/shared/components/atoms/Text";
 import { Title } from "@/shared/components/atoms/Title";
@@ -25,6 +26,7 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
     filteredPropertyTypes,
     isLoadingTypes,
     isTypesError,
+    refetchTypes,
     selectPurpose,
     selectCategory,
     selectPropertyType,
@@ -45,10 +47,10 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
       {/* Listing Purpose */}
       <div className="flex flex-col gap-5 text-start">
         <div className="flex flex-col gap-2">
-          <Title as="h2" className="text-[24px] leading-[30px] font-bold ds-text-blue-dark-hover">
+          <Title as="h2" size="md">
             {t("purposeTitle")}
           </Title>
-          <Text className="text-[18px] leading-[28px] font-semibold ds-text-description sm:text-[20px] sm:leading-[30px]">
+          <Text size="xl" weight="semibold">
             {t("purposeSubtitle")}
           </Text>
         </div>
@@ -56,6 +58,8 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
         <div
           role="radiogroup"
           aria-label={t("purposeTitle")}
+          aria-invalid={purposeError ? true : undefined}
+          aria-describedby={purposeError ? "purpose-error" : undefined}
           className="grid grid-cols-1 gap-3 sm:grid-cols-2"
         >
           {LISTING_PURPOSES.map((purpose) => (
@@ -71,7 +75,7 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
         </div>
 
         {purposeError && (
-          <p role="alert" className="text-start text-xs font-medium ds-text-error">
+          <p id="purpose-error" role="alert" className="text-start text-xs font-medium ds-text-error">
             {purposeError}
           </p>
         )}
@@ -80,10 +84,10 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
       {/* Category & Property Types */}
       <div className="flex flex-col gap-4 pt-2 text-start">
         <div className="flex flex-col gap-1.5">
-          <Title as="h2" className="text-[20px] leading-[28px] font-bold ds-text-blue-dark-hover">
+          <Title as="h2" size="sm">
             {t("categoryTitle")}
           </Title>
-          <Text className="text-[16px] leading-[22px] font-normal ds-text-description">
+          <Text size="md" weight="regular">
             {t("categorySubtitle")}
           </Text>
         </div>
@@ -91,6 +95,8 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
         <div
           role="radiogroup"
           aria-label={t("categoryTitle")}
+          aria-invalid={categoryError ? true : undefined}
+          aria-describedby={categoryError ? "category-error" : undefined}
           className="grid grid-cols-1 gap-3 sm:grid-cols-2"
         >
           {PROPERTY_CATEGORIES.map((category) => (
@@ -106,27 +112,29 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
         </div>
 
         {categoryError && (
-          <p role="alert" className="text-start text-xs font-medium ds-text-error">
+          <p id="category-error" role="alert" className="text-start text-xs font-medium ds-text-error">
             {categoryError}
           </p>
         )}
 
         {isLoadingTypes && (
-          <Text className="pt-2 text-sm ds-text-description">
-            {t("loadingTypes")}
-          </Text>
+          <LoadingState message={t("loadingTypes")} className="min-h-32" />
         )}
 
         {isTypesError && (
-          <p role="alert" className="pt-2 text-start text-xs font-medium ds-text-error">
-            {t("typesLoadError")}
-          </p>
+          <ErrorState
+            message={t("typesLoadError")}
+            onRetry={refetchTypes}
+            className="min-h-40"
+          />
         )}
 
         {!isLoadingTypes && !isTypesError && filteredPropertyTypes.length > 0 && (
           <div
             role="radiogroup"
             aria-label={t(`categories.${selectedCategory || "properties"}`)}
+            aria-invalid={propertyTypeError ? true : undefined}
+            aria-describedby={propertyTypeError ? "property-type-error" : undefined}
             className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3 md:grid-cols-4"
           >
             {filteredPropertyTypes.map((item) => (
@@ -144,16 +152,14 @@ export function AddPropertyStep1({ onNext }: AddPropertyStep1Props) {
         )}
 
         {propertyTypeError && (
-          <p role="alert" className="text-start text-xs font-medium ds-text-error">
+          <p id="property-type-error" role="alert" className="text-start text-xs font-medium ds-text-error">
             {propertyTypeError}
           </p>
         )}
       </div>
 
       {/* Next Button */}
-      <div className="flex justify-end pt-2">
-        <PropertyActionButton type="submit" label={t("nextButton")} />
-      </div>
+      <StepNavigation onNext={onSubmit} />
     </form>
   );
 }
