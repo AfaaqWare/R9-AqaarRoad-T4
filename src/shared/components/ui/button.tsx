@@ -46,8 +46,7 @@ const buttonVariants = cva(
         chip: "h-11.5 rounded-(--radius-xl) px-4.5 py-1.75 text-(length:--text-body-lg) leading-[1.1] font-bold",
         "icon-xl": "size-11 rounded-(--radius-control) [&_svg:not([class*='size-'])]:size-6",
         cta: "h-12 gap-2 rounded-(--radius-control) px-6! text-base! font-bold!",
-        step: "h-12 min-w-35.5 gap-2 rounded-(--radius-control) px-6 text-base font-bold!",
-        
+step: "h-12 w-full gap-2 rounded-(--radius-control) px-6 text-base font-bold sm:w-auto sm:min-w-35.5",        
       },
     },
     defaultVariants: {

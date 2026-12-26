@@ -5,8 +5,9 @@ export function getVideoUrlError(value: string): VideoUrlError | null {
   if (!trimmed) return null;
 
   try {
-    const { protocol } = new URL(trimmed);
-    return protocol === "http:" || protocol === "https:" ? null : "invalid";
+    const { protocol, hostname } = new URL(trimmed);
+    const hasDomain = hostname.includes(".") && !hostname.startsWith(".") && !hostname.endsWith(".");
+    return protocol === "https:" && hasDomain ? null : "invalid";
   } catch {
     return "invalid";
   }
