@@ -53,8 +53,7 @@ function Icon({
 
   return (
     <span
-      className={cn(iconVariants({ variant, size, tone }), className)}
-    
+      className={cn(iconVariants({ variant, size,tone }), className)}
       {...a11yProps}
       {...props}
     >

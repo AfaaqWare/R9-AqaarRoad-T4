@@ -16,11 +16,11 @@ function FooterPropertyLayouts() {
           {t("footerTipsTitle")}
         </Title>
 
-        <footer className="flex flex-col md:flex-row items-center justify-between gap-2 md:gap-2 md:me-15">
+        <footer className="flex flex-col md:flex-row justify-between gap-2 md:gap-2 md:me-15">
           <List
             items={FooterPropertylayoutData}
             getKey={(item) => item.id}
-            className="flex flex-col md:flex-row flex-1 items-stretch md:items-center gap-2 md:gap-2 w-full"
+            className="flex flex-col md:flex-row flex-1 items-stretch  gap-2 md:gap-2 w-full"
             renderItem={(item) => (
               <li className="flex items-start gap-1 rounded-lg md:p-4 p-3 w-full md:w-[1051px] md:flex-1">
                 <Image src={item.icon}  alt="Icons"/>
@@ -40,7 +40,7 @@ function FooterPropertyLayouts() {
           <Image
             src={ImageFooterPropertyLayout}
             alt="ImageFooterPropertyLayout"
-            className="w-[120px] h-[114px] shrink-0"
+            className="w-[120px] h-[114px] shrink-0 mx-auto"
           />
         </footer>
       </div>

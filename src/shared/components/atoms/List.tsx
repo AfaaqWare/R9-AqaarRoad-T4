@@ -1,4 +1,3 @@
-
 import { Fragment } from "react";
 import type { ListProps } from "@/shared/types/types";
 import { cn } from "@/lib/utils";
@@ -8,6 +7,7 @@ function List<T>({
   renderItem,
   getKey,
   className,
+  children,
   as = "ul",
   ...props
 }: ListProps<T> & { as?: "ul" | "ol" }) {
@@ -20,7 +20,7 @@ function List<T>({
       ))}
     </Tag>
 
-  )
+  );
 }
 
 export { List };

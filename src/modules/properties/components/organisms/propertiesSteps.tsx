@@ -1,20 +1,21 @@
-"use client"
-import { addPropertiesData } from "@/modules/properties/utils/layoutData";
-import { Text } from "@/shared/components/atoms/Text";
-import { Title } from "@/shared/components/atoms/Title";
-import { useTranslations } from "next-intl";
-import { AddPropertiesLayoutProps } from "@/modules/properties/types/layoutType";
-import { List } from "@/shared/components/atoms/List";
-import { useSearchParams } from "next/navigation";
-function PropertiesSteps({children}:AddPropertiesLayoutProps){
 
-    const t = useTranslations("properties.steps");
-  const searchParams = useSearchParams();
-  const step = Number(searchParams.get("step"));
-  const currentStep = addPropertiesData.some((item) => item.id === step) ? step : 1;
+"use client";
+
+import { useSelectedLayoutSegment } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
+import { addPropertiesData } from "@/modules/properties/utils/layoutData";
+import { List } from "@/shared/components/atoms/List";
+import { Text } from "@/shared/components/atoms/Text";
+
+function PropertiesSteps() {
+  const t = useTranslations("properties.steps");
+  const segment = useSelectedLayoutSegment();
+  const currentStep =
+    addPropertiesData.find((item) => item.segment === segment)?.id ?? 1;
 
   return (
-    <section className="w-full mx-auto max-w-3xl px-3 md:px-0 mt-10 ">
+    <section className="mx-auto mt-10 w-full max-w-3xl px-3 md:px-0">
       <List
         as="ol"
         items={addPropertiesData}
@@ -28,32 +29,41 @@ function PropertiesSteps({children}:AddPropertiesLayoutProps){
           return (
             <li
               aria-current={isActive ? "step" : undefined}
-              className={isLast ? "flex items-start" : "flex flex-auto items-start"}
+              className={cn("flex items-start", !isLast && "flex-auto")}
             >
               <div className="relative z-10 flex flex-col items-center gap-2">
-                <div
-                  className={
-                    isActive
-                      ? "flex h-8 w-8 items-center justify-center rounded-md ds-border-privacy border ds-bg-blue-normal md:p-6 p-3 "
-                      : isCompleted
-                      ? "flex h-8 w-8 items-center justify-center rounded-md ds-bg-blue-normal border ds-border-privacy md:p-6 p-3 "
-                      : "flex h-8 w-8 items-center justify-center rounded-md border ds-border-secondary md:p-6 p-3 "
-                  }
+                <span
+                  className={cn(
+                    "flex size-8 items-center justify-center rounded-md border md:size-12",
+                    isActive || isCompleted
+                      ? "ds-bg-blue-normal ds-border-privacy"
+                      : "ds-border-secondary",
+                  )}
                 >
-                  <Text className={isActive ? " !ds-text-property-active" : isCompleted ? "!ds-text-green-neon" : ""}>
-                    {isCompleted ? "✓" : step.id}
+                  <Text
+                    as="span"
+                    className={cn(
+                      isActive && "!ds-text-property-active",
+                      isCompleted && "!ds-text-green-neon",
+                    )}
+                  >
+                    {isCompleted ? <span aria-hidden="true">✓</span> : step.id}
                   </Text>
-                </div>
-                <Title
-                  as="h2"
-                  className={isCompleted ? "md:text-[20px] text-sm" : isActive ? "md:text-[20px] text-sm" : "md:text-[20px] text-sm !ds-text-description"}
+                </span>
+
+                <Text
+                  as="span"
+                  tone="title"
+                  weight={isActive || isCompleted ? "bold" : undefined}
+                  className={cn("text-sm md:text-[20px]", !isActive && !isCompleted && "!ds-text-description")}
                 >
                   {t(step.key)}
-                </Title>
+                  {isCompleted && <span className="sr-only"> ({t("completed")})</span>}
+                </Text>
               </div>
 
               {!isLast && (
-                <div
+                <span
                   aria-hidden="true"
                   className="mx-2 mt-5 h-[2px] min-w-[24px] flex-1 ds-bg-blue-normal sm:mx-4 md:mt-7"
                 />
@@ -62,9 +72,8 @@ function PropertiesSteps({children}:AddPropertiesLayoutProps){
           );
         }}
       />
-      <div className="w-full">{children}</div>
     </section>
   );
-
 }
-export default PropertiesSteps
+
+export default PropertiesSteps;
