@@ -523,6 +523,49 @@
       "bathrooms": "{count, plural, one {# bath} other {# baths}}",
       "area": "{value} m²",
       "specsLabel": "Property details"
+    },
+    "addProperty": {
+      "meta": {
+        "title": "Add Property",
+        "description": "Add your property on Aqar Road and choose the listing purpose and property type to get started."
+      },
+      "step1": {
+        "purposeTitle": "Listing Purpose?",
+        "purposeSubtitle": "Do you want to sell or rent?",
+        "purposes": {
+          "Sale": "Sale",
+          "Rent": "Rent"
+        },
+        "categoryTitle": "Property Type",
+        "categorySubtitle": "Choose the category and property type you want to add",
+        "categories": {
+          "properties": "Properties",
+          "projects": "Projects"
+        },
+        "types": {
+          "apartment": "Apartment",
+          "villa": "Villa",
+          "townhouse": "Townhouse",
+          "twinHouse": "Twin House",
+          "duplex": "Duplex",
+          "penthouse": "Penthouse",
+          "chalet": "Chalet",
+          "house": "House",
+          "studio": "Studio",
+          "land": "Land",
+          "office": "Office",
+          "shop": "Shop",
+          "commercial": "Commercial"
+        },
+        "nextButton": "Next",
+        "loadingTypes": "Loading property types...",
+        "typesLoadError": "Could not load property types. Please try again.",
+        "validation": {
+          "purposeRequired": "Please select a listing purpose.",
+          "categoryRequired": "Please select a property category.",
+          "propertyTypeRequired": "Please select a property type."
+        }
+      }
     }
   },
   "privacy": {
@@ -571,7 +614,6 @@
       }
     }
   },
-
   "privacyPage": {
     "hero": {
       "badge": "Legal Document",

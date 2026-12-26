@@ -42,7 +42,6 @@
         "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح"
       }
     },
-
     "login": {
       "meta": {
         "title": "تسجيل الدخول",
@@ -486,7 +485,6 @@
       }
     }
   },
-
   "privacyPage": {
     "hero": {
       "badge": "المستند القانوني",
@@ -541,6 +539,49 @@
       "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
       "area": "{value}م²",
       "specsLabel": "مواصفات العقار"
+    },
+    "addProperty": {
+      "meta": {
+        "title": "أضف عقارك",
+        "description": "أضف عقارك على عقار رود وحدد نوع الإعلان ونوع العقار للبدء."
+      },
+      "step1": {
+        "purposeTitle": "نوع الإعلان؟",
+        "purposeSubtitle": "هل تريد البيع أم الإيجار؟",
+        "purposes": {
+          "Sale": "بيع",
+          "Rent": "إيجار"
+        },
+        "categoryTitle": "نوع العقار",
+        "categorySubtitle": "اختر التصنيف ونوع العقار الذي تريد إضافته",
+        "categories": {
+          "properties": "عقارات",
+          "projects": "مشاريع"
+        },
+        "types": {
+          "apartment": "شقة",
+          "villa": "فيلا",
+          "townhouse": "تاون هاوس",
+          "twinHouse": "توين هاوس",
+          "duplex": "دوبلكس",
+          "penthouse": "بنتهاوس",
+          "chalet": "شاليه",
+          "house": "منزل",
+          "studio": "استوديو",
+          "land": "أرض",
+          "office": "مكتب",
+          "shop": "محل تجاري",
+          "commercial": "تجاري"
+        },
+        "nextButton": "التالي",
+        "loadingTypes": "جاري تحميل أنواع العقارات...",
+        "typesLoadError": "تعذر تحميل أنواع العقارات. يرجى المحاولة مرة أخرى.",
+        "validation": {
+          "purposeRequired": "يرجى اختيار نوع الإعلان.",
+          "categoryRequired": "يرجى اختيار تصنيف العقار.",
+          "propertyTypeRequired": "يرجى اختيار نوع العقار."
+        }
+      }
     }
   },
   "addProperty": {

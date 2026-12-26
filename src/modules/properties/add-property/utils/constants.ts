@@ -21,6 +21,7 @@ export const COMPRESSION_OPTIONS: Parameters<typeof imageCompression>[1] = {
 };
 
 export const ADD_PROPERTY_ROUTES = {
+  stepOne: "/add-property/step-1",
   stepTwo: "/add-property/step-2",
   stepFour: "/add-property/step-4",
 } as const;
