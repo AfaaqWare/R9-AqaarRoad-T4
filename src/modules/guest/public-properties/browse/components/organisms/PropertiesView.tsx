@@ -1,13 +1,15 @@
+// src/modules/guest/public-properties/browse/components/organisms/PropertiesView.tsx
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ErrorState, LoadingState } from "@/core/ui-states";
+import { SearchAlertIcon } from "@/assets/icons/icons";
+import { EmptyState, ErrorState, LoadingState } from "@/core/ui-states";
 import { Grid } from "@/shared/components/atoms/Grid";
-import { Text } from "@/shared/components/atoms/Text";
+import { Pagination } from "@/shared/components/molecules/Pagination";
 import { PropertyCard } from "@/shared/components/molecules/PropertyCard";
 import { useProperties } from "../../hooks/useProperties";
+import { CITY_OPTIONS } from "../../utils/data";
 import { PropertiesFilterBar } from "../molecules/PropertiesFilterBar";
-import { PropertiesPagination } from "../molecules/PropertiesPagination";
 import { PropertiesResultsHeader } from "../molecules/PropertiesResultHeader";
 
 export function PropertiesView() {
@@ -31,10 +33,13 @@ export function PropertiesView() {
     setCurrentPage,
   } = useProperties();
 
-  const activeLocationSummary = appliedFilters.city || t("resultsHeader.defaultLocation");
+  const selectedCity = CITY_OPTIONS.find(option => option.value === appliedFilters.city);
+  const activeLocationSummary = selectedCity
+    ? t(`filters.${selectedCity.labelKey}`)
+    : t("resultsHeader.defaultLocation");
 
   return (
-    <section className="mx-auto flex w-full flex-col gap-8 px-7 py-8 sm:px-6 lg:px-30">
+    <section className="mx-auto flex w-full max-w-(--container-width) flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
       <PropertiesFilterBar
         filters={draftFilters}
         onFilterChange={updateDraftFilter}
@@ -60,6 +65,8 @@ export function PropertiesView() {
             <PropertyCard
               property={{
                 ...property,
+                bedroomsCount: property.bedroomsCount ?? 0,
+                bathroomsCount: property.bathroomsCount ?? 0,
                 isFavorited: Boolean(property.isFavorited),
               }}
               href={`/properties/${property.id}`}
@@ -68,17 +75,13 @@ export function PropertiesView() {
           )}
         />
       ) : (
-        <div className="ds-bg-primary-300 ds-border-muted flex flex-col items-center justify-center rounded-2xl border py-16 text-center">
-          <Text size="md" weight="semibold">
-            {t("emptyState")}
-          </Text>
-        </div>
+        <EmptyState variant="bordered" icon={SearchAlertIcon} title={t("emptyState")} />
       )}
 
       {!isLoading && !isError && (
-        <PropertiesPagination
-          currentPage={currentPage}
+        <Pagination
           totalPages={totalPages}
+          currentPage={currentPage}
           onPageChange={setCurrentPage}
         />
       )}
