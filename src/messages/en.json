@@ -531,6 +531,7 @@
       "anyPrice": "Any Price",
       "searchButton": "Search",
       "cities": {
+        "cairo": "Cairo",
         "newCairo": "Fifth Settlement",
         "newCapital": "New Administrative Capital",
         "sheikhZayed": "Sheikh Zayed",
