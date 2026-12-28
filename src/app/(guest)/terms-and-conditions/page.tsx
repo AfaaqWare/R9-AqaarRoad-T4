@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPageSeo } from "@/core/seo/getPageSeo";
-import TermsContentSection from "@/modules/guest/components/organisms/TermsContentSection";
+import TermsContentSection from "@/modules/guest/terms/components/organisms/TermsContentSection";
 import { PageHeroSection } from "@/shared/components/organisms/PageHeroSection";
 
 export function generateMetadata(): Promise<Metadata> {
