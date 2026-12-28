@@ -87,7 +87,7 @@ export function useRegisterForm({
         setApiError(null);
         onSuccess?.(data);
         router.replace(
-          `/otp-verification?email=${encodeURIComponent(data.email)}`,
+          `/verify?email=${encodeURIComponent(data.email)}`,
         );
       },
       onError: (error) => {
