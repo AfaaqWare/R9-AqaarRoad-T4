@@ -1,9 +1,9 @@
 import apiClient from "@/services/ApiClient";
-import type { NotificationItem } from "../types/types";
+import type { NotificationsResponse } from "../types/types";
 
-export function getNotifications(): Promise<NotificationItem[]> {
-  return apiClient.get<NotificationItem[]>("/api/Notifications", {
-    page: 1,
-    pageSize: 20,
+export function getNotifications(page = 1, pageSize = 20) {
+  return apiClient.get<NotificationsResponse>("/api/Notifications", {
+    page,
+    pageSize,
   });
 }
