@@ -1,5 +1,5 @@
 import apiClient from "@/services/ApiClient";
-import type { LogoutRequestDto } from "@/modules/auth/logout/types/logout.types";
+import type { LogoutRequestDto } from "@/modules/auth/types/logout.types";
 
 const AUTH_ENDPOINTS = {
   logout: "/api/Auth/logout",

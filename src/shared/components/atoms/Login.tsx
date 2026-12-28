@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LogOut, UserRound } from "lucide-react";
 import { toast } from "sonner";
-import { useLogout } from "@/modules/auth/logout/hooks/useLogout";
+import { useLogout } from "@/modules/auth/hooks/useLogout";
 import {
   clearAuthSession,
   getRefreshToken,
