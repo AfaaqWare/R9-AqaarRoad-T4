@@ -353,7 +353,15 @@
 @utility ds-text-body-xl {
   font-size: var(--text-body-xl);
 }
-
+@utility ds-text-count {
+  font-size: var(--text-count);
+}
+@utility ds-text-md {
+  font-size: var(--text-md);
+}
+@utility ds-text-lg {
+  font-size: var(--text-lg);
+}
 /* ================= Borders ================= */
 @utility ds-border {
   border-color: var(--border-color);

@@ -44,7 +44,6 @@ export interface PaginatedResponse<T> {
 
 export type PricePeriod = "sale" | "monthly" | "yearly";
 
-
 export interface AddFavoriteResponse {
   propertyId: string;
   favoritedAtUtc: string;
@@ -67,17 +66,12 @@ export type EmptyStateProps = {
   className?: string;
 };
 
-
-export type PropertyCardProps = Omit<
-  ComponentProps<"div">,
-  "children" | "property"
-> & {
+export type PropertyCardProps = Omit<ComponentProps<"div">, "children" | "property"> & {
   property: PropertyCardData;
   href: string;
   onFavoriteToggle?: (propertyId: string) => void;
   imageSizes?: string;
 };
-
 
 export interface PropertyCardData {
   id: string;
@@ -89,10 +83,10 @@ export interface PropertyCardData {
   bathroomsCount: number;
   primaryImage: string | null;
   state: string;
+  purpose?: string;
   isFavorited?: boolean;
   isVerified?: boolean;
 }
-
 
 export type ListProps<T> = ComponentProps<"ul"> & {
   items: readonly T[];
@@ -107,9 +101,72 @@ export type PaginationProps = {
 
 export type SectionHeaderProps = Omit<ComponentProps<"div">, "title"> &
   VariantProps<typeof sectionHeaderVariants> & {
-    title: string
-    titleId?: string
-    titleAs?: "h1" | "h2"|"h3"
-    badge?: string
-    description?: string
-  }
+    title: string;
+    titleId?: string;
+    titleAs?: "h1" | "h2" | "h3";
+    badge?: string;
+    description?: string;
+  };
+
+export type PropertySortDirection = "asc" | "desc";
+export interface PropertiesQueryParams {
+  Page?: number;
+  PageSize?: number;
+  Search?: string;
+  MinPrice?: number;
+  MaxPrice?: number;
+  MinArea?: number;
+  MaxArea?: number;
+  Country?: string;
+  State?: string;
+  City?: string;
+  PropertyTypeId?: string;
+  Purpose?: string;
+  SortBy?: string;
+  SortDirection?: PropertySortDirection;
+}
+
+export type SelectFieldVariant = "default" | "filter";
+
+export interface SelectFieldProps<T extends string = string> {
+  id: string;
+  label: string;
+  value: T | "";
+  placeholder: string;
+  options: readonly FilterOption<T>[];
+  onChange: (value: T | "") => void;
+  variant?: SelectFieldVariant;
+  className?: string;
+}
+export interface PropertySummary {
+  id: string;
+  title: string;
+  purpose: string;
+  status: string;
+  propertyType: string;
+  price: number;
+  currency: string;
+  areaSize: number;
+  areaUnit: string | null;
+  rentPeriod: string | null;
+  bedroomsCount: number | null;
+  bathroomsCount: number | null;
+  primaryImage: string | null;
+  city: string;
+  state: string;
+  publishedAtUtc: string | null;
+  isFavorited: boolean | null;
+}
+
+export interface PropertiesResponse {
+  items: PropertySummary[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export type FilterOption<T extends string = string> = {
+  value: T;
+  label: string;
+};

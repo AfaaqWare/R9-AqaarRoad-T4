@@ -10,14 +10,15 @@ import { Icon } from "@/shared/components/atoms/Icon";
 import { Title } from "@/shared/components/atoms/Title";
 import { Text } from "@/shared/components/atoms/Text";
 import { List } from "@/shared/components/atoms/List";
+
 import { HeartIcon, MapPinIcon } from "@/assets/icons/icons";
+
 import { formatNumber } from "@/shared/utils/format";
 import { PROPERTY_SPECS } from "@/shared/utils/data";
 import { PropertySpec } from "./PropertySpec";
 import { PropertyCardProps } from "@/shared/types/types";
 
-const DEFAULT_IMAGE_SIZES =
-  "(min-width: 1024px) 394px, (min-width: 640px) 50vw, 100vw";
+const DEFAULT_IMAGE_SIZES = "(min-width: 1024px) 394px, (min-width: 640px) 50vw, 100vw";
 
 function PropertyCard({
   property,
@@ -39,6 +40,7 @@ function PropertyCard({
     bedroomsCount,
     bathroomsCount,
     primaryImage,
+    purpose,
     state,
     isFavorited = false,
     isVerified = false,
@@ -49,7 +51,11 @@ function PropertyCard({
     bedrooms: bedroomsCount,
     area: formatNumber(areaSize, locale),
   };
-
+  const normalizedPurpose = purpose?.toLowerCase();
+  const purposeLabel =
+    normalizedPurpose === "rent" || normalizedPurpose === "sale"
+      ? t(`purpose.${normalizedPurpose}`)
+      : purpose;
   const formattedPrice = new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
@@ -64,16 +70,14 @@ function PropertyCard({
     >
       <div className="relative h-64 shrink-0 overflow-hidden rounded-(--radius-card)">
         {primaryImage && (
-          <NextImage
-            src={primaryImage}
-            alt=""
-            fill
-            sizes={imageSizes}
-            className="object-cover"
-          />
+          <NextImage src={primaryImage} alt="" fill sizes={imageSizes} className="object-cover" />
         )}
 
         <div className="absolute inset-x-2 top-2.5 flex items-start justify-between">
+          <Badge variant="gold" size="md">
+            <span>{purposeLabel}</span>
+          </Badge>
+
           {onFavoriteToggle && (
             <Button
   variant="icon-soft"
@@ -104,11 +108,7 @@ function PropertyCard({
           )}
         </div>
 
-        <Badge
-          variant="price"
-          size="md"
-          className="absolute inset-s-2 bottom-2"
-        >
+        <Badge variant="price" size="md" className="absolute inset-s-2 bottom-2">
           {formattedPrice}
         </Badge>
       </div>
@@ -117,28 +117,25 @@ function PropertyCard({
         <Title as="h2" size="sm" className="line-clamp-1">
           <Link
             href={href}
-            className="outline-none after:absolute after:inset-0 after:rounded-(--radius-card) focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+            className="focus-visible:after:ring-ring/50 outline-none after:absolute after:inset-0 after:rounded-(--radius-card) focus-visible:after:ring-3"
           >
             {title}
           </Link>
         </Title>
 
-        <Text
-          size="md"
-          weight="semibold"
-          className="flex items-center gap-(--space-xs)"
-        >
+        <Text size="md" weight="semibold" className="flex items-center gap-(--space-xs)">
           <Icon icon={MapPinIcon} size="md" />
           {state}
         </Text>
-
         <List
           items={PROPERTY_SPECS}
-          getKey={(spec) => spec.id}
+          getKey={spec => spec.id}
           renderItem={({ id, icon, valueKey }) => (
             <PropertySpec
               icon={icon}
-              label={t(id, { [valueKey]: specValues[id] })}
+              label={t(id, {
+                [valueKey]: specValues[id],
+              })}
             />
           )}
           aria-label={t("specsLabel")}
