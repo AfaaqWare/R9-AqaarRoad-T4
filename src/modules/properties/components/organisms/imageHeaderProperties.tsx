@@ -4,57 +4,54 @@ import { Title } from "@/shared/components/atoms/Title";
 import { Text } from "@/shared/components/atoms/Text";
 import { useTranslations } from "next-intl";
 
+const HIGHLIGHT_KEYS = ["safeTrusted", "instantPublish", "freeForever"] as const;
+
 function ImageHeaderProperties() {
   const t = useTranslations("properties.layout");
 
   return (
-    <section className="relative h-48 w-full overflow-hidden md:h-[300px] md:p-2 p-5">
+    <section className="relative w-full overflow-hidden min-h-56 md:min-h-[300px]">
       <Image
         src={pageAddAqarLayouts}
-        alt="أضف عقارك الآن"
+        alt=""
         fill
+        priority
+        sizes="100vw"
         className="scale-x-[-1] object-cover"
       />
+      <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
 
-      <div className="relative z-10 flex h-full flex-col items-start justify-center px-6 text-center text-white md:px-16 ">
-        <div className="flex h-[30px] w-[150px] items-center justify-center rounded-full ds-bg-stats-gold-normal border ds-border-blue-normal mr-20">
-          <Text  size="sm" className="flex" tone="title" weight="semibold">
+      <div className="relative z-10 mx-auto flex h-full min-h-56 max-w-7xl flex-col items-start justify-center gap-3 px-5 py-8 md:min-h-[300px] md:px-16 md:py-12">
+        <div className="inline-flex items-center gap-2 rounded-full border ds-border-blue-normal ds-bg-stats-gold-normal px-3 py-1">
+          <Text as="span" size="sm" tone="title" weight="semibold">
             {t("badge")}
           </Text>
-          <span className="inline-block h-2 w-2 rounded-full ds-bg-blue-normal mr-2"></span>
+          <span aria-hidden="true" className="size-2 shrink-0 rounded-full ds-bg-blue-normal" />
         </div>
 
-        <div className="mt-2 flex mr-8">
-          <Title as="h1" size="md" className="!ds-text-property-active ">
-            {t("title")}
-          </Title>
-        </div>
-        <div className="mt-2 flex md:w-[450px] md:h-[60px]  md:ms-[-50px]">
-        <Text className="!ds-text-property-active  " size="md">
+        <Title as="h1" size="md" className="!ds-text-property-active">
+          {t("title")}
+        </Title>
+
+        <Text size="md" className="max-w-md !ds-text-property-active">
           {t("description")}
         </Text>
-        </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-5">
-          <div className="flex items-center gap-1.5">
-            <Text className="!ds-text-blue-dark-hover " size="xs">
-              {t("highlights.safeTrusted")}
-            </Text>
-            <span className="!ds-text-green-neon rounded-[50%] ds-bg-green-soft w-[16px] " >✓</span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <Text className="!ds-text-blue-dark-hover"size="xs" > 
-            {t("highlights.instantPublish")}</Text>
-            <span className="!ds-text-green-neon rounded-[50%] ds-bg-green-soft w-[16px]">✓</span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <Text className="!ds-text-blue-dark-hover " size="xs">
-                {t("highlights.freeForever")}</Text>
-            <span className="!ds-text-green-neon rounded-[50%] ds-bg-green-soft w-[16px]">✓</span>
-          </div>
-        </div>
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {HIGHLIGHT_KEYS.map((key) => (
+            <li key={key} className="flex items-center gap-1.5">
+              <Text as="span" size="xs" className="!ds-text-property-active">
+                {t(`highlights.${key}`)}
+              </Text>
+              <span
+                aria-hidden="true"
+                className="flex size-4 shrink-0 items-center justify-center rounded-full ds-bg-green-soft text-[10px] !ds-text-green-neon"
+              >
+                ✓
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
