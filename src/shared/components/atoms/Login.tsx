@@ -17,7 +17,7 @@ import { Button } from "@/shared/components/ui/button";
 const accountLinks = [
   { href: "/profile", key: "profile" },
   { href: "/favorites", key: "favorites" },
-  { href: "/notification", key: "notifications" },
+  { href: "/notifications", key: "notifications" },
 ] as const;
 
 function Login({ isAuthenticated }: { isAuthenticated: boolean }) {

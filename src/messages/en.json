@@ -439,6 +439,14 @@
       }
     }
   },
+  "notifications": {
+    "listLabel": "Notifications list",
+    "loading": "Loading notifications...",
+    "loadError": "Unable to load notifications. Please try again.",
+    "retry": "Try again",
+    "empty": "No notifications.",
+    "unread": "Unread"
+  },
   "favorites": {
     "meta": {
       "title": "Favorites"

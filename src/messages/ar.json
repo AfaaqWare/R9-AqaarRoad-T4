@@ -440,6 +440,45 @@
       }
     }
   },
+  "notifications": {
+    "listLabel": "قائمة الإشعارات",
+    "loading": "جارٍ تحميل الإشعارات...",
+    "loadError": "تعذر تحميل الإشعارات. حاول مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "empty": "لا توجد إشعارات.",
+    "unread": "غير مقروء"
+  },
+  "favorites": {
+    "meta": {
+      "title": "المفضلة"
+    },
+    "title": "المفضلة",
+    "filtersLabel": "تصفية حسب نوع العقار",
+    "filters": {
+      "all": "الكل",
+      "apartment": "شقق",
+      "villa": "فيلل",
+      "office": "مكاتب"
+    },
+    "count": "<number>{count}</number> من نتائج البحث",
+    "noResults": "لا يوجد نتائج",
+    "empty": {
+      "title": "لا توجد عقارات محفوظة",
+      "description": "ابدأ بإضافة العقارات التي تعجبك إلى المفضلة للرجوع إليها بسهولة.",
+      "cta": "تصفح العقارات"
+    }
+  },
+  "properties": {
+    "propertyCard": {
+      "verified": "موثوق",
+      "favorite": "حفظ {title} في المفضلة",
+      "price": "{period, select, yearly {{amount} ج.م / سنوي} monthly {{amount} ج.م / شهري} other {{amount} ج.م}}",
+      "bedrooms": "{count, plural, one  {غرفة} two {غرفتان} few {# غرف} other {# غرفة}}",
+      "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
+      "area": "{value}م²",
+      "specsLabel": "مواصفات العقار"
+    }
+  },
   "privacy": {
     "bottomSection": {
       "items": {
@@ -510,37 +549,6 @@
     "commitment": {
       "title": "التزامنا بخصوصيتك",
       "description": "خصوصيتك ليست مجرد إلزام قانوني بالنسبة لنا — بل مبدأ أساسي في طريقة عملنا لا نبيع بياناتك ولا نشاركها إلا في الحالات المذكورة صراحة في هذه السياسة."
-    }
-  },
-  "favorites": {
-    "meta": {
-      "title": "المفضلة"
-    },
-    "title": "المفضلة",
-    "filtersLabel": "تصفية حسب نوع العقار",
-    "filters": {
-      "all": "الكل",
-      "apartment": "شقق",
-      "villa": "فيلل",
-      "office": "مكاتب"
-    },
-    "count": "<number>{count}</number> من نتائج البحث",
-    "noResults": "لا يوجد نتائج",
-    "empty": {
-      "title": "لا توجد عقارات محفوظة",
-      "description": "ابدأ بإضافة العقارات التي تعجبك إلى المفضلة للرجوع إليها بسهولة.",
-      "cta": "تصفح العقارات"
-    }
-  },
-  "properties": {
-    "propertyCard": {
-      "verified": "موثوق",
-      "favorite": "حفظ {title} في المفضلة",
-      "price": "{period, select, yearly {{amount} ج.م / سنوي} monthly {{amount} ج.م / شهري} other {{amount} ج.م}}",
-      "bedrooms": "{count, plural, one  {غرفة} two {غرفتان} few {# غرف} other {# غرفة}}",
-      "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
-      "area": "{value}م²",
-      "specsLabel": "مواصفات العقار"
     }
   },
   "addProperty": {
