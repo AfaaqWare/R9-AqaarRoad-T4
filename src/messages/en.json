@@ -129,6 +129,23 @@
       "roleRequired": "Please select an account type",
       "acceptTermsRequired": "You must confirm the information above"
     },
+    "otp": {
+      "step": "Step {current} of {total}",
+      "title": "Enter verification code",
+      "description": "We sent a {length}-digit code to your registered contact details.",
+      "noCode": "Didn't get the code?",
+      "resendIn": "Resend in {time}",
+      "resend": "Resend code",
+      "submit": "Verify code",
+      "verifying": "Verifying...",
+      "changeContact": "Change email or phone number",
+      "errors": {
+        "verify": "We couldn't verify the code. Try again.",
+        "resend": "We couldn't send the code. Try again.",
+        "tooMany": "Too many attempts. Please wait a moment and try again.",
+        "missingEmail": "We couldn't find your email. Please go back and sign up again."
+      }
+    },
     "errors": {
       "generic": "Something went wrong. Please try again.",
       "invalidCredentials": "Invalid email or password."
@@ -159,6 +176,7 @@
       "backHome": "Back to home"
     }
   },
+
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -439,6 +457,14 @@
       }
     }
   },
+  "notifications": {
+    "listLabel": "Notifications list",
+    "loading": "Loading notifications...",
+    "loadError": "Unable to load notifications. Please try again.",
+    "retry": "Try again",
+    "empty": "No notifications.",
+    "unread": "Unread"
+  },
   "favorites": {
     "meta": {
       "title": "Favorites"
@@ -523,6 +549,36 @@
       "bathrooms": "{count, plural, one {# bath} other {# baths}}",
       "area": "{value} m²",
       "specsLabel": "Property details"
+    },
+    "layout": {
+      "steps": {
+        "stepOne": "Property Type",
+        "stepTwo": "Property Details",
+        "stepThree": "Media & Photos",
+        "stepFour": "Pricing & Contact",
+        "completed": "Completed"
+      },
+      "badge": "List Your Property for Free",
+      "title": "Add Your Property Now",
+      "description": "Join thousands of advertisers on Aqar Road and reach millions of property seekers in Egypt",
+      "highlights": {
+        "safeTrusted": "Safe & Trusted",
+        "instantPublish": "Instant Publish",
+        "freeForever": "100% Free"
+      },
+      "footerTipsTitle": "Tips for a Successful Listing",
+      "titleKey": {
+        "footerTitleOne": "Add Clear, High-Quality Photos",
+        "footerTitleTwo": "Set Accurate Details",
+        "footerTitleThree": "Write a Detailed Description",
+        "footerTitleFour": "Respond to Inquiries"
+      },
+      "descriptionKey": {
+        "footerDescriptOne": "Clear photos from multiple angles",
+        "footerDescriptTwo": "Fair pricing increases selling chances",
+        "footerDescriptThree": "Highlight details that attract interest",
+        "footerDescriptFour": "Clear and fast contact information"
+      }
     },
     "addProperty": {
       "meta": {

@@ -42,6 +42,7 @@
         "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح"
       }
     },
+ 
     "login": {
       "meta": {
         "title": "تسجيل الدخول",
@@ -129,6 +130,23 @@
       "roleRequired": "يرجى اختيار نوع الحساب",
       "acceptTermsRequired": "يجب الموافقة على البيانات الموجودة أعلاه"
     },
+    "otp": {
+      "step": "الخطوة {current} من {total}",
+      "title": "أدخل رمز التحقق",
+      "description": "أرسلنا رمزًا مكوّنًا من {length} أرقام إلى بيانات التواصل المسجلة لديك.",
+      "noCode": "لم يصلك الرمز؟",
+      "resendIn": "إعادة الإرسال بعد {time}",
+      "resend": "إعادة الإرسال",
+      "submit": "تأكيد رمز التحقق",
+      "verifying": "جارٍ التحقق...",
+      "changeContact": "تغيير البريد أو رقم الهاتف",
+      "errors": {
+        "verify": "تعذر التحقق من الرمز، حاول مرة أخرى.",
+        "resend": "تعذر إرسال الرمز، حاول مرة أخرى.",
+        "tooMany": "محاولات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.",
+        "missingEmail": "لم نتمكن من تحديد البريد الإلكتروني، ارجع وسجّل من جديد."
+      }
+    },
     "errors": {
       "generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
       "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
@@ -159,6 +177,7 @@
       "backHome": "العودة إلى الصفحة الرئيسية"
     }
   },
+ 
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -439,6 +458,118 @@
       }
     }
   },
+  "notifications": {
+    "listLabel": "قائمة الإشعارات",
+    "loading": "جارٍ تحميل الإشعارات...",
+    "loadError": "تعذر تحميل الإشعارات. حاول مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "empty": "لا توجد إشعارات.",
+    "unread": "غير مقروء"
+  },
+  "favorites": {
+    "meta": {
+      "title": "المفضلة"
+    },
+    "title": "المفضلة",
+    "filtersLabel": "تصفية حسب نوع العقار",
+    "filters": {
+      "all": "الكل",
+      "apartment": "شقق",
+      "villa": "فيلل",
+      "office": "مكاتب"
+    },
+    "count": "<number>{count}</number> من نتائج البحث",
+    "noResults": "لا يوجد نتائج",
+    "empty": {
+      "title": "لا توجد عقارات محفوظة",
+      "description": "ابدأ بإضافة العقارات التي تعجبك إلى المفضلة للرجوع إليها بسهولة.",
+      "cta": "تصفح العقارات"
+    }
+  },
+  "properties": {
+    "propertyCard": {
+      "verified": "موثوق",
+      "favorite": "حفظ {title} في المفضلة",
+      "price": "{period, select, yearly {{amount} ج.م / سنوي} monthly {{amount} ج.م / شهري} other {{amount} ج.م}}",
+      "bedrooms": "{count, plural, one  {غرفة} two {غرفتان} few {# غرف} other {# غرفة}}",
+      "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
+      "area": "{value}م²",
+      "specsLabel": "مواصفات العقار"
+    },
+    "layout": {
+      "steps": {
+        "stepOne": "نوع العقار",
+        "stepTwo": "تفاصيل العقار",
+        "stepThree": "الصور والوسائط",
+        "stepFour": "السعر والتواصل",
+        "completed": " مكتملة"
+      },
+      "badge": "أضف عقارك مجانًا",
+      "title": "أضف عقارك الآن",
+      "description": "انضم لآلاف المعلنين على منصة عقار رود وواصل لملايين الباحثين عن العقارات في مصر",
+      "highlights": {
+        "safeTrusted": "آمن وموثوق",
+        "instantPublish": "ظهور فوري",
+        "freeForever": "مجاني 100%"
+      },
+      "footerTipsTitle": "نصائح لإعلان ناجح",
+      "titleKey": {
+        "footerTitleOne": "أضف صوراً واضحة وعالية الجودة",
+        "footerTitleTwo": "حدد بيانات دقيقة",
+        "footerTitleThree": "اكتب وصفاً دقيقاً",
+        "footerTitleFour": "استجب للاستفسارات"
+      },
+      "descriptionKey": {
+        "footerDescriptOne": "صور واضحة من زوايا متعددة",
+        "footerDescriptTwo": "سعر مناسب يزيد من فرص البيع",
+        "footerDescriptThree": "وضح تفاصيل تجذب الاهتمام",
+        "footerDescriptFour": "معلومات محددة وسريعة للتواصل"
+      }
+    },
+    "addProperty": {
+      "meta": {
+        "title": "أضف عقارك",
+        "description": "أضف عقارك على عقار رود وحدد نوع الإعلان ونوع العقار للبدء."
+      },
+      "step1": {
+        "purposeTitle": "نوع الإعلان؟",
+        "purposeSubtitle": "هل تريد البيع أم الإيجار؟",
+        "purposes": {
+          "Sale": "بيع",
+          "Rent": "إيجار"
+        },
+        "categoryTitle": "نوع العقار",
+        "categorySubtitle": "اختر التصنيف ونوع العقار الذي تريد إضافته",
+        "categories": {
+          "properties": "عقارات",
+          "projects": "مشاريع"
+        },
+        "types": {
+          "apartment": "شقة",
+          "villa": "فيلا",
+          "townhouse": "تاون هاوس",
+          "twinHouse": "توين هاوس",
+          "duplex": "دوبلكس",
+          "penthouse": "بنتهاوس",
+          "chalet": "شاليه",
+          "house": "منزل",
+          "studio": "استوديو",
+          "land": "أرض",
+          "office": "مكتب",
+          "shop": "محل تجاري",
+          "commercial": "تجاري"
+        },
+        "nextButton": "التالي",
+        "loadingTypes": "جاري تحميل أنواع العقارات...",
+        "typesLoadError": "تعذر تحميل أنواع العقارات. يرجى المحاولة مرة أخرى.",
+        "validation": {
+          "purposeRequired": "يرجى اختيار نوع الإعلان.",
+          "categoryRequired": "يرجى اختيار تصنيف العقار.",
+          "propertyTypeRequired": "يرجى اختيار نوع العقار."
+        }
+      }
+    }
+  },
   "privacy": {
     "bottomSection": {
       "items": {
@@ -485,6 +616,7 @@
       }
     }
   },
+ 
   "privacyPage": {
     "hero": {
       "badge": "المستند القانوني",
@@ -508,80 +640,6 @@
     "commitment": {
       "title": "التزامنا بخصوصيتك",
       "description": "خصوصيتك ليست مجرد إلزام قانوني بالنسبة لنا — بل مبدأ أساسي في طريقة عملنا لا نبيع بياناتك ولا نشاركها إلا في الحالات المذكورة صراحة في هذه السياسة."
-    }
-  },
-  "favorites": {
-    "meta": {
-      "title": "المفضلة"
-    },
-    "title": "المفضلة",
-    "filtersLabel": "تصفية حسب نوع العقار",
-    "filters": {
-      "all": "الكل",
-      "apartment": "شقق",
-      "villa": "فيلل",
-      "office": "مكاتب"
-    },
-    "count": "<number>{count}</number> من نتائج البحث",
-    "noResults": "لا يوجد نتائج",
-    "empty": {
-      "title": "لا توجد عقارات محفوظة",
-      "description": "ابدأ بإضافة العقارات التي تعجبك إلى المفضلة للرجوع إليها بسهولة.",
-      "cta": "تصفح العقارات"
-    }
-  },
-  "properties": {
-    "propertyCard": {
-      "verified": "موثوق",
-      "favorite": "حفظ {title} في المفضلة",
-      "price": "{period, select, yearly {{amount} ج.م / سنوي} monthly {{amount} ج.م / شهري} other {{amount} ج.م}}",
-      "bedrooms": "{count, plural, one  {غرفة} two {غرفتان} few {# غرف} other {# غرفة}}",
-      "bathrooms": "{count, plural, one {حمام} two {حمامان} few {# حمامات} other {# حمام}}",
-      "area": "{value}م²",
-      "specsLabel": "مواصفات العقار"
-    },
-    "addProperty": {
-      "meta": {
-        "title": "أضف عقارك",
-        "description": "أضف عقارك على عقار رود وحدد نوع الإعلان ونوع العقار للبدء."
-      },
-      "step1": {
-        "purposeTitle": "نوع الإعلان؟",
-        "purposeSubtitle": "هل تريد البيع أم الإيجار؟",
-        "purposes": {
-          "Sale": "بيع",
-          "Rent": "إيجار"
-        },
-        "categoryTitle": "نوع العقار",
-        "categorySubtitle": "اختر التصنيف ونوع العقار الذي تريد إضافته",
-        "categories": {
-          "properties": "عقارات",
-          "projects": "مشاريع"
-        },
-        "types": {
-          "apartment": "شقة",
-          "villa": "فيلا",
-          "townhouse": "تاون هاوس",
-          "twinHouse": "توين هاوس",
-          "duplex": "دوبلكس",
-          "penthouse": "بنتهاوس",
-          "chalet": "شاليه",
-          "house": "منزل",
-          "studio": "استوديو",
-          "land": "أرض",
-          "office": "مكتب",
-          "shop": "محل تجاري",
-          "commercial": "تجاري"
-        },
-        "nextButton": "التالي",
-        "loadingTypes": "جاري تحميل أنواع العقارات...",
-        "typesLoadError": "تعذر تحميل أنواع العقارات. يرجى المحاولة مرة أخرى.",
-        "validation": {
-          "purposeRequired": "يرجى اختيار نوع الإعلان.",
-          "categoryRequired": "يرجى اختيار تصنيف العقار.",
-          "propertyTypeRequired": "يرجى اختيار نوع العقار."
-        }
-      }
     }
   },
   "addProperty": {
@@ -664,3 +722,4 @@
     "sendMessageAriaLabel": "إرسال الرسالة"
   }
 }
+ 
