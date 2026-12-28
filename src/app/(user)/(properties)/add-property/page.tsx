@@ -1,1 +1,6 @@
-export { default, generateMetadata } from "./step-1/page";
+import { redirect } from "next/navigation";
+import { ADD_PROPERTY_ROUTES } from "@/modules/properties/add-property/utils/constants";
+
+export default function Page() {
+  redirect(ADD_PROPERTY_ROUTES.stepOne);
+}
