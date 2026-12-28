@@ -2,9 +2,9 @@ import PageForgetPasswordStepOne from "@/modules/auth/forget-password/components
 
 function ForgetPassword () {
     return (
-        <>
-        <PageForgetPasswordStepOne/>
-        </>
+        <main className="grid min-h-screen place-items-center ds-bg p-4">
+            <PageForgetPasswordStepOne />
+        </main>
     )
 }
 export default ForgetPassword

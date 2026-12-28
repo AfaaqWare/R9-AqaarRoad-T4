@@ -4,18 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useUnreadNotificationsCount } from "@/modules/notifications/hooks/useUnreadNotificationsCount";
 
 interface ProfileNavTabsProps {
   unreadMessagesCount: number;
-  unreadNotificationsCount: number;
 }
 
-export function ProfileNavTabs({
-  unreadMessagesCount,
-  unreadNotificationsCount,
-}: ProfileNavTabsProps) {
+export function ProfileNavTabs({ unreadMessagesCount }: ProfileNavTabsProps) {
   const pathname = usePathname();
   const t = useTranslations("profile");
+  const { unreadCount: unreadNotificationsCount } = useUnreadNotificationsCount();
   const isNotificationsActive = pathname.includes("/notifications");
   const isMessagesActive = !isNotificationsActive;
 
