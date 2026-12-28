@@ -11,7 +11,11 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LogOut, UserRound } from "lucide-react";
 import { toast } from "sonner";
-import { TokenService } from "@/services/tokenService";
+import { useLogout } from "@/modules/auth/logout/hooks/useLogout";
+import {
+  clearAuthSession,
+  getRefreshToken,
+} from "@/modules/auth/login/utils/authSession";
 import { Button } from "@/shared/components/ui/button";
 
 const accountLinks = [
@@ -23,6 +27,7 @@ const accountLinks = [
 function Login({ isAuthenticated }: { isAuthenticated: boolean }) {
   const t = useTranslations("guest.navbar");
   const router = useRouter();
+  const { mutate: logout, isPending: isLoggingOut } = useLogout();
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -49,10 +54,19 @@ function Login({ isAuthenticated }: { isAuthenticated: boolean }) {
   }, [isOpen]);
 
   const handleLogout = () => {
-    TokenService.removeToken();
-    setIsOpen(false);
-    toast.success(t("logoutSuccess"));
-    window.setTimeout(() => router.refresh(), 400);
+    const refreshToken = getRefreshToken() ?? "";
+
+    logout(
+      { refreshToken },
+      {
+        onSettled: () => {
+          clearAuthSession();
+          setIsOpen(false);
+          toast.success(t("logoutSuccess"));
+          window.setTimeout(() => router.refresh(), 400);
+        },
+      },
+    );
   };
 
   const handleMenuKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -112,6 +126,7 @@ function Login({ isAuthenticated }: { isAuthenticated: boolean }) {
                 type="button"
                 role="menuitem"
                 onClick={handleLogout}
+                disabled={isLoggingOut}
                 className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-start text-sm text-destructive outline-none hover:bg-destructive/10 focus-visible:bg-destructive/10"
               >
                 <LogOut className="size-4" aria-hidden="true" />

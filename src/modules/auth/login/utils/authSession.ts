@@ -17,6 +17,16 @@ function removeRefreshTokenCookie(): void {
   document.cookie = `${encodeURIComponent(ENV.REFRESH_TOKEN_KEY)}=; Max-Age=0; Path=/; SameSite=Strict`;
 }
 
+/** Reads the persisted refresh token from cookies, if present. */
+export function getRefreshToken(): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  const prefix = `${encodeURIComponent(ENV.REFRESH_TOKEN_KEY)}=`;
+  const value = document.cookie
+    .split("; ")
+    .find((cookie) => cookie.startsWith(prefix));
+  return value ? decodeURIComponent(value.slice(prefix.length)) : undefined;
+}
+
 /** Persists the authenticated access and refresh token cookies after login. */
 export function persistAuthSession(data: LoginResponseDto): void {
   const accessExpiresDays =
