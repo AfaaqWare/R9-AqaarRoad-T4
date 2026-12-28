@@ -1,4 +1,3 @@
-
 import {
   Pagination as ShadcnPagination,
   PaginationContent,
@@ -10,46 +9,23 @@ import {
 } from "@/shared/components/ui/pagination";
 import { PaginationProps } from "@/shared/types/types";
 
-
-
-function Pagination({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: PaginationProps) {
+function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   if (totalPages <= 1) return null;
 
   const getVisiblePages = () => {
     if (totalPages <= 5) {
-      return Array.from(
-        { length: totalPages },
-        (_, index) => totalPages - index,
-      );
+      return Array.from({ length: totalPages }, (_, index) => index + 1);
     }
 
     if (currentPage <= 3) {
-      return [totalPages, "...", 3, 2, 1] as const;
+      return [1, 2, 3, "...", totalPages] as const;
     }
 
     if (currentPage >= totalPages - 2) {
-      return [
-        totalPages,
-        totalPages - 1,
-        totalPages - 2,
-        "...",
-        1,
-      ] as const;
+      return [1, "...", totalPages - 2, totalPages - 1, totalPages] as const;
     }
 
-    return [
-      totalPages,
-      "...",
-      currentPage + 1,
-      currentPage,
-      currentPage - 1,
-      "...",
-      1,
-    ] as const;
+    return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages] as const;
   };
 
   const visiblePages = getVisiblePages();
@@ -61,12 +37,12 @@ function Pagination({
           <PaginationPrevious
             href="#"
             text=""
-            onClick={(event) => {
+            onClick={event => {
               event.preventDefault();
               if (currentPage > 1) onPageChange(currentPage - 1);
             }}
             aria-disabled={currentPage === 1}
-            className="size-12 rounded-md border border-primary p-0 hover:bg-primary/10 aria-disabled:pointer-events-none aria-disabled:opacity-40"
+            className="border-primary hover:bg-primary/10 size-12 rounded-md border p-0 aria-disabled:pointer-events-none aria-disabled:opacity-40"
           />
         </PaginationItem>
 
@@ -84,11 +60,11 @@ function Pagination({
               <PaginationLink
                 href="#"
                 isActive={currentPage === page}
-                onClick={(event) => {
+                onClick={event => {
                   event.preventDefault();
                   onPageChange(page);
                 }}
-                className="size-12 rounded-md border border-primary p-0 text-base hover:bg-primary/10 aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-white aria-[current=page]:hover:bg-primary"
+                className="border-primary hover:bg-primary/10 aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:hover:bg-primary size-12 rounded-md border p-0 text-base aria-[current=page]:text-white"
               >
                 {page}
               </PaginationLink>
@@ -100,12 +76,12 @@ function Pagination({
           <PaginationNext
             href="#"
             text=""
-            onClick={(event) => {
+            onClick={event => {
               event.preventDefault();
               if (currentPage < totalPages) onPageChange(currentPage + 1);
             }}
             aria-disabled={currentPage === totalPages}
-            className="size-12 rounded-md border border-primary p-0 hover:bg-primary/10 aria-disabled:pointer-events-none aria-disabled:opacity-40"
+            className="border-primary hover:bg-primary/10 size-12 rounded-md border p-0 aria-disabled:pointer-events-none aria-disabled:opacity-40"
           />
         </PaginationItem>
       </PaginationContent>
