@@ -12,35 +12,26 @@ import {
   CarouselPrevious,
 } from "@/shared/components/ui/carousel";
 import { PropertyCard } from "@/shared/components/molecules/PropertyCard";
+import { SectionHeader } from "@/shared/components/molecules/SectionHeader";
+import { FeaturedPropertiesSkeleton } from "@/shared/components/molecules/FeaturedPropertiesSkeleton";
 import { EmptyState, ErrorState } from "@/core/ui-states";
 import { parseApiError } from "@/shared/api/parseApiError";
 import useAddFavorite from "@/shared/hooks/useAddFavorite";
 import useRemoveFavorite from "@/shared/hooks/useRemoveFavorite";
 import { useListProperties } from "../../hooks/useListProperties";
-import { FALLBACK_PROPERTY_IMAGE } from "../../types/property.types";
+import { FEATURED_PROPERTIES_QUERY_PARAMS } from "../../data/featuredProperties.data";
 
-function FeaturedPropertiesSkeleton() {
-  return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 3 }).map((_, index) => (
-        <div
-          key={index}
-          className="h-[340px] animate-pulse rounded-2xl bg-muted/60"
-        />
-      ))}
-    </div>
-  );
-}
+const ARROW_CLASS =
+  "static translate-x-0 translate-y-0 border-0 bg-transparent text-secondary shadow-none hover:bg-transparent disabled:opacity-100";
 
 export function FeaturedPropertiesSection() {
-  const t = useTranslations("featuredProperties");
-  const locale = useLocale();
-  const isRtl = locale === "ar";
+  const t = useTranslations("guest.home.featuredProperties");
+  const tError = useTranslations("ui-state.error");
+  const isRtl = useLocale() === "ar";
 
-  const { data, isLoading, isError, error, refetch } = useListProperties({
-    page: 1,
-    pageSize: 10,
-  });
+  const { data, isLoading, isError, refetch } = useListProperties(
+    FEATURED_PROPERTIES_QUERY_PARAMS,
+  );
 
   const addFavorite = useAddFavorite();
   const removeFavorite = useRemoveFavorite();
@@ -48,11 +39,11 @@ export function FeaturedPropertiesSection() {
     Record<string, boolean>
   >({});
 
-  const properties = (data ?? []).slice(0, 10);
+  const properties = data ?? [];
+  const hasProperties = !isLoading && !isError && properties.length > 0;
 
   const handleFavoriteToggle = (propertyId: string, currentState: boolean) => {
-    const nextState = !currentState;
-    setFavoritedOverrides((prev) => ({ ...prev, [propertyId]: nextState }));
+    setFavoritedOverrides((prev) => ({ ...prev, [propertyId]: !currentState }));
 
     const mutation = currentState ? removeFavorite : addFavorite;
     mutation.mutate(propertyId, {
@@ -67,93 +58,65 @@ export function FeaturedPropertiesSection() {
           return;
         }
 
-        const parsed = parseApiError(err, t("errorFallback"));
-        toast.error(parsed.formMessage ?? t("errorFallback"));
+        const parsed = parseApiError(err, tError("default"));
+        toast.error(parsed.formMessage ?? tError("default"));
       },
     });
   };
 
+  const renderContent = () => {
+    if (isLoading) return <FeaturedPropertiesSkeleton />;
+    if (isError) return <ErrorState onRetry={() => refetch()} />;
+    if (properties.length === 0) {
+      return (
+        <EmptyState
+          variant="bordered"
+          title={t("emptyTitle")}
+          message={t("emptyMessage")}
+        />
+      );
+    }
+
+    return (
+      <CarouselContent>
+        {properties.map((property) => {
+          const isFavorited =
+            favoritedOverrides[property.id] ?? Boolean(property.isFavorited);
+
+          return (
+            <CarouselItem
+              key={property.id}
+              className="basis-full sm:basis-1/2 lg:basis-1/3"
+            >
+              <PropertyCard
+                property={{ ...property, isFavorited }}
+                href={`/properties/${property.id}`}
+                onFavoriteToggle={(id) => handleFavoriteToggle(id, isFavorited)}
+              />
+            </CarouselItem>
+          );
+        })}
+      </CarouselContent>
+    );
+  };
+
   return (
-    <section className="container mx-auto px-4">
-      {isLoading ? (
-        <div className="flex flex-col gap-6">
-          <div className="h-8 w-56 animate-pulse rounded-md bg-muted/60" />
-          <FeaturedPropertiesSkeleton />
-        </div>
-      ) : isError ? (
-        <div className="flex flex-col gap-6">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-            {t("title")}
-          </h2>
-          <ErrorState
-            message={
-              parseApiError(error, t("errorFallback")).formMessage ??
-              t("errorFallback")
-            }
-            onRetry={() => refetch()}
-            retryLabel={t("retry")}
-          />
-        </div>
-      ) : properties.length === 0 ? (
-        <div className="flex flex-col gap-6">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-            {t("title")}
-          </h2>
-          <EmptyState
-            variant="bordered"
-            title={t("emptyTitle")}
-            message={t("emptyMessage")}
-          />
-        </div>
-      ) : (
-        <Carousel
-          opts={{
-            align: "start",
-            direction: isRtl ? "rtl" : "ltr",
-          }}
-          className="flex flex-col gap-6"
-        >
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              {t("title")}
-            </h2>
-            <div className="flex items-center gap-2">
-              <CarouselPrevious
-                aria-label={t("previous")}
-                className="static translate-x-0 translate-y-0"
-              />
-              <CarouselNext
-                aria-label={t("next")}
-                className="static translate-x-0 translate-y-0"
-              />
+    <section className="mx-auto w-full max-w-[var(--container-width)] px-4">
+      <Carousel
+        opts={{ align: "start", direction: isRtl ? "rtl" : "ltr" }}
+        className="flex flex-col gap-6"
+      >
+        <div className="flex items-center justify-between gap-4">
+          <SectionHeader title={t("title")} titleAs="h2" />
+          {hasProperties && (
+            <div className="flex items-center gap-6">
+              <CarouselPrevious aria-label={t("previous")} className={ARROW_CLASS} />
+              <CarouselNext aria-label={t("next")} className={ARROW_CLASS} />
             </div>
-          </div>
-
-          <CarouselContent>
-            {properties.map((property) => {
-              const isFavorited =
-                favoritedOverrides[property.id] ?? Boolean(property.isFavorited);
-              const primaryImage =
-                property.primaryImage?.trim() || FALLBACK_PROPERTY_IMAGE;
-
-              return (
-                <CarouselItem
-                  key={property.id}
-                  className="basis-full sm:basis-1/2 lg:basis-1/3"
-                >
-                  <PropertyCard
-                    property={{ ...property, primaryImage, isFavorited }}
-                    href={`/properties/${property.id}`}
-                    onFavoriteToggle={(id) =>
-                      handleFavoriteToggle(id, isFavorited)
-                    }
-                  />
-                </CarouselItem>
-              );
-            })}
-          </CarouselContent>
-        </Carousel>
-      )}
+          )}
+        </div>
+        {renderContent()}
+      </Carousel>
     </section>
   );
 }

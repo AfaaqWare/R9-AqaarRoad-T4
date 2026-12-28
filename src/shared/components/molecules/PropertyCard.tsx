@@ -1,7 +1,7 @@
-
 import NextImage from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { BadgeCheckIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/shared/components/ui/card";
 import { Badge } from "@/shared/components/ui/badge";
@@ -10,12 +10,7 @@ import { Icon } from "@/shared/components/atoms/Icon";
 import { Title } from "@/shared/components/atoms/Title";
 import { Text } from "@/shared/components/atoms/Text";
 import { List } from "@/shared/components/atoms/List";
-
-import {
-  HeartIcon,
-  MapPinIcon,
-} from "@/assets/icons/icons";
-
+import { HeartIcon, MapPinIcon } from "@/assets/icons/icons";
 import { formatNumber } from "@/shared/utils/format";
 import { PROPERTY_SPECS } from "@/shared/utils/data";
 import { PropertySpec } from "./PropertySpec";
@@ -46,6 +41,7 @@ function PropertyCard({
     primaryImage,
     state,
     isFavorited = false,
+    isVerified = false,
   } = property;
 
   const specValues = {
@@ -66,7 +62,7 @@ function PropertyCard({
       className={cn("relative h-full", className)}
       {...props}
     >
-      <div className="relative h-64 shrink-0">
+      <div className="relative h-64 shrink-0 overflow-hidden rounded-(--radius-card)">
         {primaryImage && (
           <NextImage
             src={primaryImage}
@@ -80,18 +76,31 @@ function PropertyCard({
         <div className="absolute inset-x-2 top-2.5 flex items-start justify-between">
           {onFavoriteToggle && (
             <Button
-              variant="icon-soft"
-              size="icon-xl"
-              aria-label={t("favorite", { title })}
-              aria-pressed={isFavorited}
-              onClick={() => onFavoriteToggle(id)}
-              className="relative z-10"
-            >
-              <HeartIcon
-                aria-hidden="true"
-                fill={isFavorited ? "currentColor" : "none"}
-              />
-            </Button>
+  variant="icon-soft"
+  size="icon-xl"
+  aria-label={t("favorite", { title })}
+  aria-pressed={isFavorited}
+  onClick={() => onFavoriteToggle(id)}
+  className={cn(
+    "relative z-10 bg-white/5 backdrop-blur-[2px] hover:bg-white/30",
+    isFavorited
+      ? "text-destructive hover:text-secondary"
+      : "text-secondary hover:text-destructive",
+  )}
+>
+  <HeartIcon
+    aria-hidden="true"
+    fill={isFavorited ? "currentColor" : "none"}
+    className={cn(isFavorited && "[&_path]:fill-current")}
+  />
+</Button>
+          )}
+
+          {isVerified && (
+            <Badge className="ms-auto gap-1 rounded-full bg-(--color-done) px-3 py-1 text-white ds-shadow-verified-badge">
+              <BadgeCheckIcon aria-hidden="true" />
+              {t("verified")}
+            </Badge>
           )}
         </div>
 
@@ -122,20 +131,19 @@ function PropertyCard({
           <Icon icon={MapPinIcon} size="md" />
           {state}
         </Text>
-<List
-  items={PROPERTY_SPECS}
-  getKey={(spec) => spec.id}
-  renderItem={({ id, icon, valueKey }) => (
-    <PropertySpec
-      icon={icon}
-      label={t(id, {
-        [valueKey]: specValues[id],
-      })}
-    />
-  )}
-  aria-label={t("specsLabel")}
-  className="flex flex-wrap items-center gap-3"
-/>
+
+        <List
+          items={PROPERTY_SPECS}
+          getKey={(spec) => spec.id}
+          renderItem={({ id, icon, valueKey }) => (
+            <PropertySpec
+              icon={icon}
+              label={t(id, { [valueKey]: specValues[id] })}
+            />
+          )}
+          aria-label={t("specsLabel")}
+          className="flex flex-wrap items-center gap-3"
+        />
       </CardContent>
     </Card>
   );

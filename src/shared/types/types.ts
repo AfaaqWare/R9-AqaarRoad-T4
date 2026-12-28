@@ -90,6 +90,7 @@ export interface PropertyCardData {
   primaryImage: string | null;
   state: string;
   isFavorited?: boolean;
+  isVerified?: boolean;
 }
 
 
