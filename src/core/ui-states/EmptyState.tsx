@@ -41,7 +41,7 @@ export default function EmptyState({
   return (
     <div role="status" className={cn(emptyStateVariants({ variant }), className)}>
       {icon ? (
-        <Icon icon={icon} size="xl" className="text-(--color-text-description)" />
+        <Icon icon={icon} size="xl" className="ds-text-description" />
       ) : (
         <Player autoplay loop src="/assets/lottie/No-Data.json" className="h-48 w-48" />
       )}

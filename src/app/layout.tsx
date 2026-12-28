@@ -3,12 +3,11 @@ import { Cairo, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { DirectionProvider } from "@/shared/components/ui/direction";
-import Navbar from "@/modules/guest/components/molecules/Navbar";
-import Footer from "@/modules/guest/components/molecules/Footer";
 import "./globals.css";
 import { getTranslations } from "next-intl/server";
 import { defaultSeo } from "@/core/seo/seo.config";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
+import { Toaster } from "@/shared/components/ui/sonner";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -50,14 +49,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={direction}
       className={`${cairo.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className=" min-h-full">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ReactQueryProvider>
-            <Navbar />
             <DirectionProvider direction={direction}>
               {children}
             </DirectionProvider>
-            <Footer />
+            <Toaster />
           </ReactQueryProvider>
         </NextIntlClientProvider>
       </body>

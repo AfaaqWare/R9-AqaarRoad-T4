@@ -20,3 +20,9 @@ export const userJourneyData = [
         icon:FileTextIcon,
     }
 ] as const satisfies readonly UserJourneyType[]
+
+export const heroStats = [
+  { key: "trustedPartners" },
+  { key: "exclusiveProjects" },
+  { key: "availableProperties" },
+] as const;

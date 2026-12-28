@@ -1,32 +1,38 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { Home, CircleDollarSign, CalendarCheck2, Settings } from "lucide-react";
 import { useTranslations } from "next-intl";
+import {
+  CalendarCheck2Icon,
+  CircleDollarSignIcon,
+  HomeIcon,
+  SettingsIcon,
+} from "@/assets/icons/icons";
 import { cn } from "@/lib/utils";
-import apiClient from "@/services/ApiClient";
-import { useApiQuery } from "@/shared/hooks/useApiQuery";
+import { Button } from "@/shared/components/ui/button";
+import { Text } from "@/shared/components/atoms/Text";
+import { Title } from "@/shared/components/atoms/Title";
 import { getApiErrorMessage } from "@/shared/utils/getApiErrorMessage";
-import type { NotificationCategory, NotificationItem } from "../../types/types";
-
-
+import type { NotificationCategory } from "../../types/types";
+import { useNotifications } from "../../hooks/useNotifications";
 
 function renderCategoryIcon(category: NotificationCategory) {
+  const className = "size-4";
+
   switch (category) {
     case "property_match":
     case "new_area_listings":
-      return <Home className="size-4 ds-text-primary-brand" strokeWidth={2} />;
+      return <HomeIcon className={cn(className, "ds-text-primary-brand")} strokeWidth={2} />;
     case "price_drop":
       return (
-        <CircleDollarSign
-          className="size-4 ds-text-primary-brand"
+        <CircleDollarSignIcon
+          className={cn(className, "ds-text-primary-brand")}
           strokeWidth={2}
         />
       );
     case "viewing_confirmed":
       return (
-        <CalendarCheck2
-          className="size-4 ds-text-primary-brand"
+        <CalendarCheck2Icon
+          className={cn(className, "ds-text-primary-brand")}
           strokeWidth={2}
         />
       );
@@ -34,37 +40,25 @@ function renderCategoryIcon(category: NotificationCategory) {
     case "account_verified":
     default:
       return (
-        <Settings className="size-4 ds-text-secondary-brand" strokeWidth={2} />
+        <SettingsIcon
+          className={cn(className, "ds-text-secondary-brand")}
+          strokeWidth={2}
+        />
       );
   }
 }
 
 export function NotificationsView() {
   const t = useTranslations("notifications");
-  const [unreadOverrides, setUnreadOverrides] = useState<Record<string, boolean>>(
-    {},
-  );
   const {
-    data: notifications,
+    notifications,
     error,
     isError,
     isLoading,
     refetch,
-  } = useApiQuery<NotificationItem[]>({
-    queryKey: ["notifications", 1, 20],
-    queryFn: () =>
-      apiClient.get<NotificationItem[]>("/api/Notifications", {
-        page: 1,
-        pageSize: 20,
-      }),
-  });
-
-  const handleToggleRead = useCallback((item: NotificationItem) => {
-    setUnreadOverrides((prev) => ({
-      ...prev,
-      [item.id]: !(prev[item.id] ?? item.isUnread),
-    }));
-  }, []);
+    isUnread,
+    toggleRead,
+  } = useNotifications();
 
   if (isLoading) {
     return (
@@ -73,27 +67,27 @@ export function NotificationsView() {
         aria-live="polite"
         className="flex flex-col gap-4"
       >
-        <p className="ds-text-secondary text-sm">{t("loading")}</p>
+        <Text size="sm" className="ds-text-secondary">
+          {t("loading")}
+        </Text>
       </section>
     );
   }
 
   if (isError) {
     return (
-      <section
-        aria-label={t("listLabel")}
-        className="flex flex-col gap-4"
-      >
-        <p role="alert" className="ds-text-error-notification text-sm">
+      <section aria-label={t("listLabel")} className="flex flex-col gap-4">
+        <Text role="alert" size="sm" className="ds-text-error-notification">
           {getApiErrorMessage(error, t("loadError"))}
-        </p>
-        <button
+        </Text>
+        <Button
           type="button"
-          onClick={() => refetch()}
-          className="ds-text-primary-brand text-sm font-semibold"
+          variant="ghost"
+          onClick={() => void refetch()}
+          className="h-auto self-start p-0 ds-text-primary-brand text-sm font-semibold"
         >
           {t("retry")}
-        </button>
+        </Button>
       </section>
     );
   }
@@ -101,7 +95,9 @@ export function NotificationsView() {
   if (!notifications?.length) {
     return (
       <section aria-label={t("listLabel")} className="flex flex-col gap-4">
-        <p className="ds-text-secondary text-sm">{t("empty")}</p>
+        <Text size="sm" className="ds-text-secondary">
+          {t("empty")}
+        </Text>
       </section>
     );
   }
@@ -109,51 +105,64 @@ export function NotificationsView() {
   return (
     <section aria-label={t("listLabel")} className="flex flex-col gap-4">
       {notifications.map((item) => {
-        const isUnread = unreadOverrides[item.id] ?? item.isUnread;
+        const itemIsUnread = isUnread(item);
 
         return (
-          <article
+          <Button
             key={item.id}
-            onClick={() => handleToggleRead(item)}
+            type="button"
+            variant="ghost"
+            aria-pressed={itemIsUnread}
+            onClick={() => toggleRead(item)}
             className={cn(
-              "w-full rounded-xl border ds-border-muted px-5 sm:px-6 py-4 flex items-center justify-between gap-4 ds-transition-fast cursor-pointer",
-              isUnread
+              "w-full h-auto rounded-xl border ds-border-muted px-5 py-4 sm:px-6 flex items-center justify-between gap-4 ds-transition-fast text-start whitespace-normal",
+              itemIsUnread
                 ? "ds-bg-primary-200 hover:bg-accent"
                 : "ds-bg hover:bg-accent",
             )}
           >
-            {/* Right side in RTL: Category Icon + Title & Description */}
-            <div className="flex items-start gap-3.5 min-w-0">
-              <div
-                className="size-8 rounded-lg ds-bg-stats-gray-soft border ds-border flex items-center justify-center shrink-0 mt-0.5"
+            <span className="flex min-w-0 items-start gap-3.5">
+              <span
+                className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border ds-border ds-bg-stats-gray-soft"
                 aria-hidden="true"
               >
                 {renderCategoryIcon(item.category)}
-              </div>
+              </span>
 
-              <div className="min-w-0">
-                <h2 className="ds-text-secondary-brand text-sm sm:text-base font-extrabold leading-snug">
+              <span className="min-w-0">
+                <Title
+                  as="h2"
+                  size="xs"
+                  className="ds-text-secondary-brand text-sm font-extrabold leading-snug sm:text-base"
+                >
                   {item.title}
-                </h2>
-                <p className="ds-text-secondary text-xs sm:text-sm font-medium mt-1 leading-relaxed">
+                </Title>
+                <Text
+                  size="sm"
+                  className="ds-text-secondary mt-1 text-xs font-medium leading-relaxed sm:text-sm"
+                >
                   {item.description}
-                </p>
-              </div>
-            </div>
+                </Text>
+              </span>
+            </span>
 
-            {/* Left side in RTL: Unread Dot + Timestamp */}
-            <div className="flex items-center gap-2 shrink-0 self-start mt-1">
-              {isUnread && (
+            <span className="mt-1 flex shrink-0 items-center gap-2 self-start">
+              {itemIsUnread && (
                 <span
+                  role="img"
                   aria-label={t("unread")}
                   className="size-2 rounded-full ds-bg-secondary"
                 />
               )}
-              <time className="ds-text-secondary text-xs font-semibold whitespace-nowrap">
+              <Text
+                as="span"
+                size="xs"
+                className="ds-text-secondary whitespace-nowrap font-semibold"
+              >
                 {item.timeLabel}
-              </time>
-            </div>
-          </article>
+              </Text>
+            </span>
+          </Button>
         );
       })}
     </section>

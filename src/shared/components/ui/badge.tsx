@@ -21,6 +21,7 @@ const badgeVariants = cva(
         gold: "bg-(--color-badge-gold-bg) text-secondary shadow-(--shadow-badge)",
         verified: "ds-bg-done ds-text-light ds-shadow-verified-badge",
         price: "border-[0.5px] border-secondary ds-bg-surface-light text-(--color-text-title)",
+        "gold-dark": "bg-(--gold-dark-hover) text-(--blue-light-hover)",
       },
    
     size:{
@@ -28,6 +29,7 @@ const badgeVariants = cva(
       sm: "h-6 gap-1 rounded-(--radius-control) px-3 py-1 text-xs leading-3 font-bold [&>svg]:size-3.5!",
       md: "rounded-(--radius-control) px-4 py-2 text-base leading-6 font-bold",
       lg: "rounded-(--radius-control) px-4 py-2.5 text-(length:--text-body-lg) leading-normal font-bold",
+      xs: "h-5.5 rounded-full px-2.5 text-(length:--text-3xs) leading-none font-medium",
       
 
     },

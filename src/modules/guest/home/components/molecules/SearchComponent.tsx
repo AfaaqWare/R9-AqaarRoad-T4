@@ -1,26 +1,25 @@
 "use client";
 
 import React, { useCallback, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { Banknote, Building2, MapPin, Search } from "lucide-react";
 import SelectDroplist from "../../../components/atoms/SelectDroplist";
-import {
-  BUDGET_RANGES,
-  CATEGORY_TABS,
-  PROPERTY_TYPES,
-} from "../../../utils/data";
+import { BUDGET_RANGES, CATEGORY_TABS, PROPERTY_TYPES } from "../../../utils/data";
 import { SearchFilters, SearchPropType } from "../../../types/types";
+import { Button } from "@/shared/components/ui/button";
 
-export default function SearchComponent({
-  onSearchSubmit,
-  filters,
-  setFilters,
-}: SearchPropType) {
-  const activeTabLabel = useMemo(
-    () =>
-      CATEGORY_TABS.find((tab) => tab.id === filters.activeTab)?.label ??
-      CATEGORY_TABS[0].label,
-    [filters.activeTab],
+export default function SearchComponent({ onSearchSubmit, filters, setFilters }: SearchPropType) {
+  const t = useTranslations("guest.home.hero.search");
+
+  const getTabLabel = useCallback(
+    (id: string, fallback: string) => (t.has(`tabs.${id}`) ? t(`tabs.${id}`) : fallback),
+    [t]
   );
+
+  const activeTabLabel = useMemo(() => {
+    const activeTab = CATEGORY_TABS.find(tab => tab.id === filters.activeTab) ?? CATEGORY_TABS[0];
+    return getTabLabel(activeTab.id, activeTab.label);
+  }, [filters.activeTab, getTabLabel]);
 
   const handleSearch = useCallback(
     (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -29,9 +28,9 @@ export default function SearchComponent({
       const submittedFilters: SearchFilters = {
         category: filters.activeTab,
         categoryLabel: activeTabLabel,
-        location: filters.locationQuery.trim() || "جميع المناطق في مصر",
-        type: filters.propertyType || "جميع أنواع العقارات",
-        budget: filters.budget || "مفتوحة",
+        location: filters.locationQuery.trim() || t("defaults.location"),
+        type: filters.propertyType || t("defaults.propertyType"),
+        budget: filters.budget || t("defaults.budget"),
       };
 
       onSearchSubmit?.(submittedFilters);
@@ -43,19 +42,20 @@ export default function SearchComponent({
       filters.propertyType,
       filters.budget,
       onSearchSubmit,
-    ],
+      t,
+    ]
   );
 
   return (
-    <div className="relative sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:-bottom-20 z-20 w-full max-w-285 mt-10 sm:mt-0 px-0 sm:px-6">
-      <div className="bg-(--gold-light) rounded-2xl sm:rounded-xl ds-shadow-card border border-(--gold-light-active) px-5 sm:px-8 pt-5 pb-6 sm:pt-6 sm:pb-7">
+    <div className="relative z-20 mt-10 w-full max-w-285 px-0 sm:absolute sm:-bottom-20 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2 sm:px-6">
+      <div className="ds-shadow-card rounded-2xl border border-(--gold-light-active) bg-(--gold-light) px-5 pt-5 pb-6 sm:rounded-xl sm:px-8 sm:pt-6 sm:pb-7">
         {/* Top Category Navigation Tabs */}
         <div
           role="tablist"
-          aria-label="فئة البحث العقاري"
-          className="flex flex-wrap items-center gap-6 sm:gap-11 pb-4 border-b border-(--gold-light-active)"
+          aria-label={t("tabsAriaLabel")}
+          className="flex flex-wrap items-center gap-6 border-b border-(--gold-light-active) pb-4 sm:gap-11"
         >
-          {CATEGORY_TABS.map((tab) => {
+          {CATEGORY_TABS.map(tab => {
             const isActive = filters.activeTab === tab.id;
             return (
               <button
@@ -64,22 +64,20 @@ export default function SearchComponent({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() =>
-                  setFilters((prev) => ({
+                  setFilters(prev => ({
                     ...prev,
                     activeTab: tab.id,
                   }))
                 }
-                className={`relative pb-1 text-sm sm:text-[15px] font-bold ds-transition-fast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring-color) rounded-sm ${
-                  isActive
-                    ? "ds-text-primary"
-                    : "ds-text-secondary hover:text-(--gold-dark)"
+                className={`ds-transition-fast relative cursor-pointer rounded-sm pb-1 text-sm font-bold focus-visible:ring-2 focus-visible:ring-(--focus-ring-color) focus-visible:outline-none sm:text-[15px] ${
+                  isActive ? "ds-text-primary" : "ds-text-secondary hover:ds-text-gold-dark"
                 }`}
               >
-                {tab.label}
+                {getTabLabel(tab.id, tab.label)}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-4.25 right-0 left-0 h-[2.5px] ds-bg-primary rounded-full"
+                    className="ds-bg-primary absolute right-0 -bottom-4.25 left-0 h-[2.5px] rounded-full"
                   />
                 )}
               </button>
@@ -91,16 +89,16 @@ export default function SearchComponent({
         <form
           onSubmit={handleSearch}
           role="search"
-          aria-label="نموذج البحث عن عقار"
-          className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-3.5 items-center"
+          aria-label={t("formAriaLabel")}
+          className="mt-5 grid grid-cols-1 items-center gap-3 sm:gap-3.5 md:grid-cols-12"
         >
           {/* 1. Location Input Field */}
-          <div className="md:col-span-5 relative flex items-center">
+          <div className="relative flex items-center md:col-span-5">
             <label htmlFor="hero-location-input" className="sr-only">
-              المدينة، الحي أو المعلم المفضل
+              {t("locationLabel")}
             </label>
             <MapPin
-              className="w-5 h-5 ds-text-secondary absolute inset-e-4 pointer-events-none"
+              className="ds-text-secondary pointer-events-none absolute inset-s-4 size-5"
               strokeWidth={1.8}
               aria-hidden="true"
             />
@@ -111,14 +109,14 @@ export default function SearchComponent({
               autoComplete="off"
               suppressHydrationWarning
               value={filters.locationQuery}
-              onChange={(e) =>
-                setFilters((prev) => ({
+              onChange={e =>
+                setFilters(prev => ({
                   ...prev,
                   locationQuery: e.target.value,
                 }))
               }
-              placeholder="المدينة، الحي أو المعلم المفضل..."
-              className="w-full h-13 pe-11 ps-4 bg-(--gold-light)/80 hover:bg-(--gold-light-hover) focus:bg-card ds-text-primary placeholder:ds-text-secondary text-sm font-medium rounded-xl border ds-border-alt focus:ds-border-focus focus:outline-none focus:ring-2 focus:ring-(--gold-normal)/25 ds-transition-fast"
+              placeholder={t("locationPlaceholder")}
+              className="ds-bg-form focus:ds-bg-card ds-text-primary placeholder:ds-text-secondary focus:ds-border-focus focus:ring-ring/25 ds-transition-fast h-13 w-full rounded-md border border-transparent ps-11 pe-4 text-sm font-medium focus:ring-2 focus:outline-none"
             />
           </div>
 
@@ -126,17 +124,17 @@ export default function SearchComponent({
           <SelectDroplist
             icon={
               <Building2
-                className="w-5 h-5 ds-text-secondary absolute inset-e-4 pointer-events-none"
+                className="ds-text-secondary pointer-events-none absolute inset-s-4 size-5"
                 strokeWidth={1.8}
                 aria-hidden="true"
               />
             }
             type="property"
-            text="نوع العقار"
+            text={t("propertyType")}
             options={PROPERTY_TYPES}
             currentValue={filters.propertyType}
-            callback={(e) =>
-              setFilters((prev) => ({
+            callback={e =>
+              setFilters(prev => ({
                 ...prev,
                 propertyType: e.target.value,
               }))
@@ -148,16 +146,16 @@ export default function SearchComponent({
             type="budget"
             icon={
               <Banknote
-                className="w-5 h-5 ds-text-secondary absolute inset-e-3.5 pointer-events-none"
+                className="ds-text-secondary pointer-events-none absolute inset-s-3.5 size-5"
                 strokeWidth={1.8}
                 aria-hidden="true"
               />
             }
-            text="الميزانية"
+            text={t("budget")}
             options={BUDGET_RANGES}
             currentValue={filters.budget}
-            callback={(e) =>
-              setFilters((prev) => ({
+            callback={e =>
+              setFilters(prev => ({
                 ...prev,
                 budget: e.target.value,
               }))
@@ -166,17 +164,17 @@ export default function SearchComponent({
 
           {/* 4. Search CTA Button */}
           <div className="md:col-span-2">
-            <button
+            <Button
               type="submit"
-              className="w-full h-13 bg-primary hover:bg-primary-hover active:bg-(--gold-normal-active) active:scale-[0.99] text-primary-foreground font-bold text-sm sm:text-[15px] rounded-xl ds-shadow-sm ds-transition-fast flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--blue-darker)"
+              className="bg-primary hover:bg-primary-hover text-primary-foreground ds-shadow-sm ds-transition-fast flex h-13 w-full items-center justify-center gap-2 rounded-md text-sm font-bold sm:text-base"
             >
               <Search
-                className="w-4 h-4 text-primary-foreground"
+                className="text-primary-foreground size-4"
                 strokeWidth={2.2}
                 aria-hidden="true"
               />
-              <span>بحث</span>
-            </button>
+              <span>{t("searchButton")}</span>
+            </Button>
           </div>
         </form>
       </div>

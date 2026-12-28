@@ -1,6 +1,7 @@
 // Home page types
 import { ElementType } from "react";
 export type CategoryId = "buy" | "rent" | "commercial" | "projects";
+import { StaticImageData } from "next/image";
 
 export interface SearchFilters {
   category: CategoryId;
@@ -31,6 +32,16 @@ export interface AboutStatCardProps {
   className?: string;
 }
 
+// Contact Page Types
+import type { ReactNode } from "react";
+
+export type ContactInfoType = {
+  id: string;
+  title: string;
+  subTitle: string;
+  info: string;
+  icon: ReactNode;
+};
 export type SearchPropType = {
   onSearchSubmit?: (filters: SearchFilters) => void;
   filters: FilterType;
@@ -82,3 +93,10 @@ export interface TermsLegalCtaProps {
   buttonLabel: string;
   className?: string;
 }
+
+// Our team section
+export type TeamMemberCardProps = {
+    name: string;
+    image: StaticImageData;
+    jop: string;
+};
