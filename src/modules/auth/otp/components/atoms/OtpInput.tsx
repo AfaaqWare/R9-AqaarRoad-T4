@@ -1,10 +1,4 @@
-import type { UseFormRegister } from "react-hook-form";
-import type { OtpFormValues } from "@/modules/auth/types/otp-types";
-
-type OtpFieldProps = {
-  register: UseFormRegister<OtpFormValues>;
-  length?: number;
-};
+import type { OtpFieldProps } from "@/modules/auth/otp/types/otp-types";
 
 export function OtpField({ register, length = 5 }: OtpFieldProps) {
   return (

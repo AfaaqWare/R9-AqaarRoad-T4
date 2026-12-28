@@ -9,16 +9,19 @@ import { Button } from "@/shared/components/ui/button";
 import { OtpField } from "@/modules/auth/otp/components/atoms/OtpInput";
 import { OtpHeader } from "@/modules/auth/otp/components/molecules/OtpHeader";
 import { ResendCode } from "@/modules/auth/otp/components/molecules/ResendCode";
-import { useCountdown } from "@/modules/auth/hooks/use-countdown";
+import { useCountdown } from "@/modules/auth/otp/hooks/use-countdown";
 import { confirmEmail, resendConfirmation } from "@/modules/auth/api/otp";
-import type { OtpFormValues } from "@/modules/auth/types/otp-types";
+import type { OtpFormValues } from "@/modules/auth/otp/types/otp-types";
+import { TokenService } from "@/services/tokenService";
 
 const LENGTH = 5;
 const TOTAL_STEPS = 3;
 
 export function VerifyOtpForm() {
   const t = useTranslations("auth.otp");
-  const email = useSearchParams().get("email") ?? "";
+  const searchParams = useSearchParams();
+  const email = searchParams.get("email") ?? "";
+  const isPasswordReset = searchParams.get("purpose") === "reset";
   const [step, setStep] = useState(2);
   const { seconds, restart, stop } = useCountdown(59);
   const {
@@ -33,21 +36,31 @@ export function VerifyOtpForm() {
   });
 
   async function onSubmit({ code }: OtpFormValues) {
-    const result = await confirmEmail({ email, token: code.join("") });
-    console.log(result);
-    if (result.ok) {
+    const token = code.join("");
+
+    if (isPasswordReset) {
+      TokenService.setToken(token);
       setStep(3);
       return;
     }
-    stop();
-    reset();
-    setError("root.server", { message: result.message || t("errors.verify") });
+
+    try {
+      await confirmEmail({ email, token });
+      setStep(3);
+    } catch {
+      stop();
+      reset();
+      setError("root.server", { message: t("errors.verify") });
+    }
   }
 
   async function onResend() {
     restart();
-    const result  = await resendConfirmation({ email });
-    if (!result.ok ) setError("root.server", { message: result.message || t("errors.resend") });
+    try {
+      await resendConfirmation({ email });
+    } catch {
+      setError("root.server", { message: t("errors.resend") });
+    }
   }
 
   return (
@@ -65,7 +78,7 @@ export function VerifyOtpForm() {
         </p>
       )}
 
-      <ResendCode seconds={seconds} onResend={onResend} />
+      {!isPasswordReset && <ResendCode seconds={seconds} onResend={onResend} />}
 
       <Button
         type="submit"
@@ -75,7 +88,10 @@ export function VerifyOtpForm() {
         {isSubmitting ? t("verifying") : t("submit")}
       </Button>
 
-      <Link href="/signup" className="ds-text-secondary-brand inline-block text-sm">
+      <Link
+        href={isPasswordReset ? "/forget-password" : "/signup"}
+        className="ds-text-secondary-brand inline-block text-sm"
+      >
         {t("changeContact")}
       </Link>
     </form>

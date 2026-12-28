@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { ResendCodeProps } from "../../types/otp.types";
+import type { ResendCodeProps } from "@/modules/auth/otp/types/otp-types";
 
 
 export function ResendCode({ seconds, onResend }: ResendCodeProps) {

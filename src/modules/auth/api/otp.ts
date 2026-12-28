@@ -1,12 +1,11 @@
 import apiClient from "@/services/ApiClient";
 import type {
-  ApiResult,
   ConfirmEmailRequest,
   ResendConfirmationRequest,
-} from "../types/otp-types";
+} from "@/modules/auth/otp/types/otp-types";
 
 export const confirmEmail = (data: ConfirmEmailRequest) =>
-  apiClient.post<ApiResult>("/api/Auth/confirm-email", data);
+  apiClient.post("/api/Auth/confirm-email", data);
 
 export const resendConfirmation = (data: ResendConfirmationRequest) =>
-  apiClient.post<ApiResult>("/api/Auth/resend-confirmation", data);
+  apiClient.post("/api/Auth/resend-confirmation", data);

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Stepper } from "@/modules/auth/otp/components/molecules/stepper";
+import { Stepper } from "@/modules/auth/otp/components/molecules/Stepper";
 import { OtpIcon } from "@/modules/auth/otp/components/atoms/OtpIcon";
 
 type OtpHeaderProps = {

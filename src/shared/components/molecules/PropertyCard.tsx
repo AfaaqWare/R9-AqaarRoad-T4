@@ -1,28 +1,28 @@
-import NextImage from "next/image"
-import Link from "next/link"
-import { useLocale, useTranslations } from "next-intl"
-import { cn } from "@/lib/utils"
-import { Card, CardContent } from "@/shared/components/ui/card"
-import { Badge } from "@/shared/components/ui/badge"
-import { Button } from "@/shared/components/ui/button"
-import { Icon } from "@/shared/components/atoms/Icon"
-import { Title } from "@/shared/components/atoms/Title"
-import { Text } from "@/shared/components/atoms/Text"
+
+import NextImage from "next/image";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
+import { Card, CardContent } from "@/shared/components/ui/card";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { Icon } from "@/shared/components/atoms/Icon";
+import { Title } from "@/shared/components/atoms/Title";
+import { Text } from "@/shared/components/atoms/Text";
+import { List } from "@/shared/components/atoms/List";
+
 import {
-  AreaIcon,
-  BadgeCheckIcon,
-  BathIcon,
-  BedIcon,
   HeartIcon,
   MapPinIcon,
-} from "@/assets/icons/icons"
-import { formatNumber } from "@/shared/utils/format"
-import type { PropertyCardProps } from "@/shared/types/types"
-import { PropertySpec } from "./PropertySpec"
+} from "@/assets/icons/icons";
 
-const DEFAULT_IMAGE_SIZES = "(min-width: 1024px) 394px, (min-width: 640px) 50vw, 100vw"
+import { formatNumber } from "@/shared/utils/format";
+import { PROPERTY_SPECS } from "@/shared/utils/data";
+import { PropertySpec } from "./PropertySpec";
+import { PropertyCardProps } from "@/shared/types/types";
 
-
+const DEFAULT_IMAGE_SIZES =
+  "(min-width: 1024px) 394px, (min-width: 640px) 50vw, 100vw";
 
 function PropertyCard({
   property,
@@ -32,45 +32,79 @@ function PropertyCard({
   className,
   ...props
 }: PropertyCardProps) {
-  const t = useTranslations("properties.propertyCard")
-  const locale = useLocale()
-  const { id, title, imageUrl, location, price, pricePeriod, bedrooms, bathrooms, areaSqm, isVerified, isFavorite } =
-    property
+  const t = useTranslations("properties.propertyCard");
+  const locale = useLocale();
+
+  const {
+    id,
+    title,
+    price,
+    currency,
+    areaSize,
+    bedroomsCount,
+    bathroomsCount,
+    primaryImage,
+    state,
+    isFavorited = false,
+  } = property;
+
+  const specValues = {
+    bathrooms: bathroomsCount,
+    bedrooms: bedroomsCount,
+    area: formatNumber(areaSize, locale),
+  };
+
+  const formattedPrice = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  }).format(price);
 
   return (
-    <Card variant="property" className={cn("relative h-full", className)} {...props}>
+    <Card
+      variant="property"
+      className={cn("relative h-full", className)}
+      {...props}
+    >
       <div className="relative h-64 shrink-0">
-        <NextImage src={imageUrl} alt="" fill sizes={imageSizes} className="object-cover" />
+        {primaryImage && (
+          <NextImage
+            src={primaryImage}
+            alt=""
+            fill
+            sizes={imageSizes}
+            className="object-cover"
+          />
+        )}
 
         <div className="absolute inset-x-2 top-2.5 flex items-start justify-between">
           {onFavoriteToggle && (
             <Button
               variant="icon-soft"
               size="icon-xl"
-              aria-pressed={isFavorite}
               aria-label={t("favorite", { title })}
+              aria-pressed={isFavorited}
               onClick={() => onFavoriteToggle(id)}
               className="relative z-10"
             >
-              <HeartIcon aria-hidden="true" fill={isFavorite ? "currentColor" : "none"} />
+              <HeartIcon
+                aria-hidden="true"
+                fill={isFavorited ? "currentColor" : "none"}
+              />
             </Button>
-          )}
-
-          {isVerified && (
-            <Badge variant="verified" size="sm" className="ms-auto">
-              <BadgeCheckIcon aria-hidden="true" />
-              {t("verified")}
-            </Badge>
           )}
         </div>
 
-        <Badge variant="price" size="md" className="absolute inset-s-2 bottom-2">
-          {t("price", { amount: formatNumber(price, locale), period: pricePeriod })}
+        <Badge
+          variant="price"
+          size="md"
+          className="absolute inset-s-2 bottom-2"
+        >
+          {formattedPrice}
         </Badge>
       </div>
 
-            <CardContent className="mt-(--space-md) flex flex-col gap-(--space-md) p-(--space-lg) px-(--space-md)">
-
+      <CardContent className="mt-(--space-md) flex flex-col gap-(--space-md) p-(--space-lg) px-(--space-md)">
         <Title as="h2" size="sm" className="line-clamp-1">
           <Link
             href={href}
@@ -80,19 +114,31 @@ function PropertyCard({
           </Link>
         </Title>
 
-        <Text size="md" weight="semibold" className="flex items-center gap-(--space-xs)">
+        <Text
+          size="md"
+          weight="semibold"
+          className="flex items-center gap-(--space-xs)"
+        >
           <Icon icon={MapPinIcon} size="md" />
-          {location.area}
+          {state}
         </Text>
-
-        <ul aria-label={t("specsLabel")} className="flex flex-wrap items-center gap-3">
-          <PropertySpec icon={BathIcon} label={t("bathrooms", { count: bathrooms })} />
-          <PropertySpec icon={BedIcon} label={t("bedrooms", { count: bedrooms })} />
-          <PropertySpec icon={AreaIcon} label={t("area", { value: formatNumber(areaSqm, locale) })} />
-        </ul>
+<List
+  items={PROPERTY_SPECS}
+  getKey={(spec) => spec.id}
+  renderItem={({ id, icon, valueKey }) => (
+    <PropertySpec
+      icon={icon}
+      label={t(id, {
+        [valueKey]: specValues[id],
+      })}
+    />
+  )}
+  aria-label={t("specsLabel")}
+  className="flex flex-wrap items-center gap-3"
+/>
       </CardContent>
     </Card>
-  )
+  );
 }
 
-export { PropertyCard }
+export { PropertyCard };

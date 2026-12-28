@@ -22,7 +22,9 @@ export default function SelectDroplist({
 
   return (
     <div
-      className={`md:col-span-${type === "property" ? 3 : 2} relative flex items-center`}
+      className={`${
+        type === "property" ? "md:col-span-3" : "md:col-span-2"
+      } relative flex items-center`}
     >
       <label htmlFor={selectId} className="sr-only">
         {text}
@@ -34,17 +36,17 @@ export default function SelectDroplist({
         suppressHydrationWarning
         value={currentValue}
         onChange={callback}
-        className="w-full h-13 pe-11 ps-9 appearance-none bg-(--gold-light)/80 hover:bg-(--gold-light-hover) focus:ds-bg-card ds-text-secondary focus:ds-text-primary text-sm font-medium rounded-xl border ds-border-alt focus:ds-border-focus focus:outline-none focus:ring-2 focus:ring-(--gold-normal)/25 ds-transition-fast cursor-pointer"
+        className="ds-bg-form focus:ds-bg-card ds-text-secondary focus:ds-text-primary focus:ds-border-focus focus:ring-ring/25 ds-transition-fast h-13 w-full cursor-pointer appearance-none rounded-md border border-transparent ps-11 pe-9 text-sm font-medium focus:ring-2 focus:outline-none"
       >
         <option value="">{text}</option>
-        {options.map((option) => (
+        {options.map(option => (
           <option key={option} value={option}>
             {option}
           </option>
         ))}
       </select>
       <ChevronDown
-        className="w-4 h-4 ds-text-secondary absolute inset-s-3.5 pointer-events-none"
+        className="ds-text-secondary pointer-events-none absolute inset-e-3.5 h-4 w-4"
         strokeWidth={2}
         aria-hidden="true"
       />
