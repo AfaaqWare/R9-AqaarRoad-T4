@@ -42,6 +42,9 @@
 @utility ds-bg {
   background-color: var(--color-bg);
 }
+@utility ds-bg-button-auth {
+  background-color: var(--blue-dark-2F4);
+}
 @utility ds-bg-secondary-alt {
   background-color: var(--color-text-secondary);
 }
@@ -271,6 +274,9 @@
 @utility ds-text-blue-normal-hover {
   color: var(--blue-normal-hover);
 }
+@utility ds-text-description {
+  color: var(--color-text-description);
+}
 @utility ds-text-header {
   color: var(--color-text-dash);
 }
@@ -286,6 +292,25 @@
 @utility ds-text-green-neon {
   color: var(--green-neon);
 }
+
+/* ================= Borders ================= */
+@utility ds-border {
+  border-color: var(--border-color);
+}
+@utility ds-border-privacy {
+  border-color: var(--border-color-privacy-card);
+}
+@utility ds-border-alt {
+  border-color: var(--border-color-alt);
+}
+@utility ds-border-card {
+  border-color: var(--border-color-card);
+}
+
+@utility ds-border-gold-dark-active {
+  border-color: var(--gold-dark-active);
+}
+
 @utility ds-text-description {
   color: var(--color-text-description);
 }
@@ -410,6 +435,14 @@
   transition-property: color, background-color, border-color, box-shadow, opacity, transform;
   transition-duration: var(--motion-fast);
   transition-timing-function: var(--ease-out);
+}
+@keyframes marquee {
+  from {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
 }
 
 @keyframes marquee {
