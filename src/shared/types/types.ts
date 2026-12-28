@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import type { ComponentProps, ComponentType, ReactNode, SVGProps } from "react";
 import type { VariantProps } from "class-variance-authority";
 import type { sectionHeaderVariants } from "../components/molecules/SectionHeader";
@@ -100,12 +101,22 @@ export type PaginationProps = {
 
 export type SectionHeaderProps = Omit<ComponentProps<"div">, "title"> &
   VariantProps<typeof sectionHeaderVariants> & {
-    title: string;
-    titleId?: string;
-    titleAs?: "h1" | "h2" | "h3";
-    badge?: string;
-    description?: string;
-  };
+    title: string
+    titleId?: string
+    titleAs?: "h1" | "h2"|"h3"
+    badge?: string
+    description?: string
+  }
+
+export interface PageHeroSectionProps {
+  title: string;
+  subtitle: string;
+  badge?: string;
+  lastUpdated?: string;
+  image?: StaticImageData | string;
+  className?: string;
+}
+ 
 
 export type PropertySortDirection = "asc" | "desc";
 export interface PropertiesQueryParams {
