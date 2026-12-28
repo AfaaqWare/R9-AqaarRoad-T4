@@ -16,7 +16,7 @@ import type {
 import { createForgotPasswordEmailSchema } from "@/modules/auth/schema/authSchema";
 
 export default function ForgotPasswordEmailForm({
-  redirectTo = "/verify",
+  redirectTo = "/verify?purpose=reset",
 }: ForgotPasswordEmailFormProps) {
   const t = useTranslations("auth.forgotPassword");
   const locale = useLocale();
@@ -61,7 +61,6 @@ useEffect(() => {
     { email: data.email },
     {
       onSuccess: (res) => {
-      
         document.cookie = `resetEmail=${encodeURIComponent(data.email)}; path=/; max-age=900; SameSite=Lax`;
 
         setFeedback({

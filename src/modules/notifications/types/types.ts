@@ -1,16 +1,26 @@
-export type NotificationCategory =
-  | "property_match"
-  | "price_drop"
-  | "viewing_confirmed"
-  | "new_area_listings"
-  | "under_review"
-  | "account_verified";
-
 export interface NotificationItem {
   id: string;
   title: string;
-  description: string;
-  timeLabel: string;
-  isUnread: boolean;
-  category: NotificationCategory;
+  message: string;
+  type: string;
+  channel: string;
+  isRead: boolean;
+  readAtUtc: string | null;
+  createdAtUtc: string;
+  expiresAtUtc: string;
 }
+
+export interface NotificationDetail extends NotificationItem {
+  propertyInquiryId: string | null;
+  deliveryStatus: string;
+}
+
+export interface NotificationsResponse {
+  items: NotificationItem[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export type UnreadNotificationsCountResponse = number | { unreadCount: number } | { count: number };

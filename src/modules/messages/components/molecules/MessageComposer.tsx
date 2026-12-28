@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
-import { Send, Camera, Smile, PlusCircle } from "@/assets/icons/icons";
+import { Send, CameraIcon, Smile, PlusCircle } from "@/assets/icons/icons";
 import { Button } from "@/shared/components/ui/button";
 import type { MessageComposerProps } from "../../types/types";
 
@@ -65,7 +65,7 @@ export function MessageComposer({ onSendMessage, disabled = false }: MessageComp
           aria-label={t("attachImageAriaLabel")}
           className="ds-text-secondary-brand hover:ds-text-primary-brand ds-transition-fast size-8 hover:bg-transparent"
         >
-          <Camera className="size-5" strokeWidth={1.8} />
+          <CameraIcon className="size-5" strokeWidth={1.8} />
         </Button>
       </div>
 

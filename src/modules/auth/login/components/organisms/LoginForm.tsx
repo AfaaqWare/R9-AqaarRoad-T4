@@ -62,7 +62,7 @@ export function LoginForm() {
         </p>
 
         <Link
-          href="/forgot-password"
+          href="/forget-password"
           className="text-xs font-semibold text-[var(--color-text-gold)] underline-offset-4 hover:underline"
         >
           {t("forgotPassword")}
