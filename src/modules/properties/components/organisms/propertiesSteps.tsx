@@ -13,9 +13,8 @@ function PropertiesSteps() {
     addPropertiesData.find((item) => item.segment === segment)?.id ?? 1;
 
   return (
-    <section className="mx-auto mt-10 w-full max-w-3xl md:px-2 px-5">
+    <section className="mx-auto mt-8 w-full max-w-3xl px-4 md:mt-10">
       <List
-        as="ol"
         items={addPropertiesData}
         getKey={(step) => step.id}
         className="relative flex items-start justify-between"
@@ -27,9 +26,9 @@ function PropertiesSteps() {
           return (
             <li
               aria-current={isActive ? "step" : undefined}
-              className={cn("flex items-start", !isLast && "flex-auto")}
+              className={cn("flex min-w-0 items-start", !isLast && "flex-auto")}
             >
-              <div className="relative z-10 flex flex-col items-center gap-2">
+              <div className="relative z-10 flex w-16 shrink-0 flex-col items-center gap-2 sm:w-24 lg:w-auto">
                 <span
                   className={cn(
                     "flex size-8 items-center justify-center rounded-md border md:size-12",
@@ -53,8 +52,11 @@ function PropertiesSteps() {
                   as="span"
                   tone="title"
                   weight={isActive || isCompleted ? "bold" : undefined}
-                  size="xl"
-                  className={cn( !isActive && !isCompleted && "!ds-text-description")}
+                  size="xs"
+                  className={cn(
+                    "text-center sm:text-sm md:text-base lg:text-(length:--text-body-xl)",
+                    !isActive && !isCompleted && "!ds-text-description",
+                  )}
                 >
                   {t(step.key)}
                   {isCompleted && <span className="sr-only"> ({t("completed")})</span>}
@@ -64,7 +66,7 @@ function PropertiesSteps() {
               {!isLast && (
                 <span
                   aria-hidden="true"
-                  className="mx-2 mt-5 h-[2px] min-w-[24px] flex-1 ds-bg-blue-normal sm:mx-4 md:mt-7"
+                  className="mx-1 mt-4 h-[2px] min-w-2 flex-1 bg-(--blue-normal) sm:mx-3 md:mx-4 md:mt-6"
                 />
               )}
             </li>
