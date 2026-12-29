@@ -61,8 +61,12 @@ function PropertyCard({
   }).format(price);
 
   return (
-    <Card variant="property" className={cn("relative h-full", className)} {...props}>
-      <div className="relative h-64 shrink-0">
+    <Card
+      variant="property"
+      className={cn("relative h-full", className)}
+      {...props}
+    >
+      <div className="relative h-64 shrink-0 overflow-hidden rounded-(--radius-card)">
         {primaryImage && (
           <NextImage src={primaryImage} alt="" fill sizes={imageSizes} className="object-cover" />
         )}
@@ -74,15 +78,24 @@ function PropertyCard({
 
           {onFavoriteToggle && (
             <Button
-              variant="icon-soft"
-              size="icon-xl"
-              aria-label={t("favorite", { title })}
-              aria-pressed={isFavorited}
-              onClick={() => onFavoriteToggle(id)}
-              className="relative z-10"
-            >
-              <HeartIcon aria-hidden="true" fill={isFavorited ? "currentColor" : "none"} />
-            </Button>
+  variant="icon-soft"
+  size="icon-xl"
+  aria-label={t("favorite", { title })}
+  aria-pressed={isFavorited}
+  onClick={() => onFavoriteToggle(id)}
+  className={cn(
+    "relative z-10 bg-white/5 backdrop-blur-[2px] hover:bg-white/30",
+    isFavorited
+      ? "text-destructive hover:text-secondary"
+      : "text-secondary hover:text-destructive",
+  )}
+>
+  <HeartIcon
+    aria-hidden="true"
+    fill={isFavorited ? "currentColor" : "none"}
+    className={cn(isFavorited && "[&_path]:fill-current")}
+  />
+</Button>
           )}
         </div>
 
