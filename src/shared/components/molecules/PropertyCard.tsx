@@ -1,7 +1,6 @@
 import NextImage from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { BadgeCheckIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/shared/components/ui/card";
 import { Badge } from "@/shared/components/ui/badge";
@@ -43,7 +42,6 @@ function PropertyCard({
     purpose,
     state,
     isFavorited = false,
-    isVerified = false,
   } = property;
 
   const specValues = {
@@ -98,13 +96,6 @@ function PropertyCard({
     className={cn(isFavorited && "[&_path]:fill-current")}
   />
 </Button>
-          )}
-
-          {isVerified && (
-            <Badge className="ms-auto gap-1 rounded-full bg-(--color-done) px-3 py-1 text-white ds-shadow-verified-badge">
-              <BadgeCheckIcon aria-hidden="true" />
-              {t("verified")}
-            </Badge>
           )}
         </div>
 

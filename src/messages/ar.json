@@ -42,7 +42,7 @@
         "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح"
       }
     },
- 
+
     "login": {
       "meta": {
         "title": "تسجيل الدخول",
@@ -177,7 +177,7 @@
       "backHome": "العودة إلى الصفحة الرئيسية"
     }
   },
- 
+
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -553,7 +553,6 @@
       "next": "الصفحة التالية"
     },
     "propertyCard": {
-      "verified": "موثوق",
       "purpose": {
         "rent": "للإيجار",
         "sale": "للبيع"
@@ -688,7 +687,7 @@
       }
     }
   },
- 
+
   "privacyPage": {
     "hero": {
       "badge": "المستند القانوني",
@@ -794,4 +793,3 @@
     "sendMessageAriaLabel": "إرسال الرسالة"
   }
 }
- 

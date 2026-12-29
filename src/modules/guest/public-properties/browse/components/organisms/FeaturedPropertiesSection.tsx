@@ -18,8 +18,11 @@ import { EmptyState, ErrorState } from "@/core/ui-states";
 import { parseApiError } from "@/shared/api/parseApiError";
 import useAddFavorite from "@/shared/hooks/useAddFavorite";
 import useRemoveFavorite from "@/shared/hooks/useRemoveFavorite";
-import { useListProperties } from "../../hooks/useListProperties";
-import { FEATURED_PROPERTIES_QUERY_PARAMS } from "../../data/featuredProperties.data";
+import { useGetAllProperties } from "@/shared/hooks/useGetAllProperties";
+import {
+  FEATURED_PROPERTIES_FALLBACK_IMAGE,
+  FEATURED_PROPERTIES_QUERY_PARAMS,
+} from "../../data/featuredProperties.data";
 
 const ARROW_CLASS =
   "static translate-x-0 translate-y-0 border-0 bg-transparent text-secondary shadow-none hover:bg-transparent disabled:opacity-100";
@@ -29,7 +32,7 @@ export function FeaturedPropertiesSection() {
   const tError = useTranslations("ui-state.error");
   const isRtl = useLocale() === "ar";
 
-  const { data, isLoading, isError, refetch } = useListProperties(
+  const { data, isLoading, isError, refetch } = useGetAllProperties(
     FEATURED_PROPERTIES_QUERY_PARAMS,
   );
 
@@ -39,7 +42,7 @@ export function FeaturedPropertiesSection() {
     Record<string, boolean>
   >({});
 
-  const properties = data ?? [];
+  const properties = data?.items ?? [];
   const hasProperties = !isLoading && !isError && properties.length > 0;
 
   const handleFavoriteToggle = (propertyId: string, currentState: boolean) => {
@@ -89,7 +92,14 @@ export function FeaturedPropertiesSection() {
               className="basis-full sm:basis-1/2 lg:basis-1/3"
             >
               <PropertyCard
-                property={{ ...property, isFavorited }}
+                property={{
+                  ...property,
+                  bedroomsCount: property.bedroomsCount ?? 0,
+                  bathroomsCount: property.bathroomsCount ?? 0,
+                  primaryImage:
+                    property.primaryImage ?? FEATURED_PROPERTIES_FALLBACK_IMAGE,
+                  isFavorited,
+                }}
                 href={`/properties/${property.id}`}
                 onFavoriteToggle={(id) => handleFavoriteToggle(id, isFavorited)}
               />
@@ -109,7 +119,7 @@ export function FeaturedPropertiesSection() {
         <div className="flex items-center justify-between gap-4">
           <SectionHeader title={t("title")} titleAs="h2" />
           {hasProperties && (
-            <div className="flex items-center gap-6">
+            <div className="hidden items-center gap-6 sm:flex">
               <CarouselPrevious aria-label={t("previous")} className={ARROW_CLASS} />
               <CarouselNext aria-label={t("next")} className={ARROW_CLASS} />
             </div>
