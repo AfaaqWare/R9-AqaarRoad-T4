@@ -86,6 +86,7 @@ export interface PropertyCardData {
   state: string;
   purpose?: string;
   isFavorited?: boolean;
+  isVerified?: boolean;
 }
 
 export type ListProps<T> = ComponentProps<"ul"> & {
