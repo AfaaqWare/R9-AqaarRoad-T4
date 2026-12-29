@@ -42,7 +42,7 @@
         "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح"
       }
     },
- 
+
     "login": {
       "meta": {
         "title": "تسجيل الدخول",
@@ -177,7 +177,7 @@
       "backHome": "العودة إلى الصفحة الرئيسية"
     }
   },
- 
+
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -688,7 +688,7 @@
       }
     }
   },
- 
+
   "privacyPage": {
     "meta": {
       "title": "سياسة الخصوصية",
@@ -796,6 +796,86 @@
     "insertEmojiAriaLabel": "إدراج رمز تعبيري",
     "attachImageAriaLabel": "إرفاق صورة",
     "sendMessageAriaLabel": "إرسال الرسالة"
+  },
+  "appointments": {
+    "booking": {
+      "meta": {
+        "title": "احجز موعدك الآن",
+        "description": "تواصل مع خبرائنا العقاريين واحجز موعد معاينة أو استشارة بسهولة عبر عقار رود."
+      },
+      "hero": {
+        "title": "احجز موعدك الآن",
+        "subtitle": "تواصل مع خبرائنا العقاريين للحصول على مساعدة شخصية في رحلتك العقارية"
+      },
+      "calendar": {
+        "title": "اختر الوقت",
+        "subtitle": "المواعيد المتاحة طوال الشهر",
+        "bookedLegend": "محجوز",
+        "startTimeLabel": "ما هو الوقت المناسب لبدء معاينتك؟",
+        "endTimeLabel": "ما هو الوقت المناسب للإنتهاء؟",
+        "selectTimePlaceholder": "اختر الوقت",
+        "previousMonth": "الشهر السابق",
+        "nextMonth": "الشهر التالي",
+        "hourLabel": "الساعة",
+        "minuteLabel": "الدقيقة",
+        "am": "ص",
+        "pm": "م"
+      },
+      "form": {
+        "title": "بيانات الحجز",
+        "subtitle": "أرسل لنا رسالة",
+        "fullNameLabel": "الاسم بالكامل",
+        "fullNamePlaceholder": "محمد أحمد",
+        "phoneLabel": "رقم الهاتف",
+        "phonePlaceholder": "01xxxxxxxxx",
+        "emailLabel": "البريد الإلكتروني",
+        "emailPlaceholder": "name@example.com",
+        "notesLabel": "ملاحظاتك",
+        "notesPlaceholder": "اكتب ملاحظاتك هنا",
+        "methodsLabel": "طريقة التواصل",
+        "submitButton": "تأكيد موعد الحجز",
+        "submittingButton": "جاري الحجز..."
+      },
+      "methods": {
+        "videoCall": "مكالمة فيديو",
+        "phoneCall": "مكالمة هاتفية",
+        "inPerson": "في الموقع"
+      },
+      "benefits": {
+        "fastBooking": {
+          "title": "حجز سريع و سهل",
+          "description": "خطوات بسيطة لحجز موعد"
+        },
+        "flexibleTimes": {
+          "title": "مرونة في المواعيد",
+          "description": "اختر الوقت المناسب لك طوال الأسبوع"
+        },
+        "certifiedExperts": {
+          "title": "خبراء معتمدون",
+          "description": "فريقنا من الخبراء لمساعدتك بأفضل الخدمات"
+        },
+        "followUp": {
+          "title": "متابعة و تأكيد",
+          "description": "سنؤكد الموعد عبر الهاتف أو البريد الإلكتروني"
+        }
+      },
+      "defaultInquiryMessage": "أرغب في حجز موعد لمعاينة العقار.",
+      "validation": {
+        "dateRequired": "يرجى اختيار تاريخ الموعد.",
+        "startTimeRequired": "يرجى اختيار وقت البدء.",
+        "endTimeRequired": "يرجى اختيار وقت الانتهاء.",
+        "endTimeAfterStart": "يجب أن يكون وقت الانتهاء بعد وقت البدء.",
+        "contactNameRequired": "يرجى إدخال الاسم بالكامل.",
+        "contactEmailRequired": "يرجى إدخال البريد الإلكتروني.",
+        "contactEmailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
+        "contactPhoneRequired": "يرجى إدخال رقم الهاتف.",
+        "sourceRequired": "يرجى اختيار طريقة الموعد."
+      },
+      "errors": {
+        "missingProperty": "لم يتم تحديد العقار المطلوب. يرجى اختيار عقار أولاً.",
+        "activeInquiryExists": "لديك طلب معاينة نشط بالفعل لهذا العقار.",
+        "submitFailed": "تعذر إرسال طلب الحجز. يرجى المحاولة مرة أخرى."
+      }
+    }
   }
 }
- 

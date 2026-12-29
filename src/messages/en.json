@@ -794,5 +794,86 @@
     "insertEmojiAriaLabel": "Insert emoji",
     "attachImageAriaLabel": "Attach image",
     "sendMessageAriaLabel": "Send message"
+  },
+  "appointments": {
+    "booking": {
+      "meta": {
+        "title": "Book Your Appointment",
+        "description": "Connect with our real estate experts and schedule a viewing or consultation on Aqar Road."
+      },
+      "hero": {
+        "title": "Book Your Appointment Now",
+        "subtitle": "Connect with our real estate experts for personalized assistance on your property journey"
+      },
+      "calendar": {
+        "title": "Choose Date & Time",
+        "subtitle": "Available dates throughout the month",
+        "bookedLegend": "Booked",
+        "startTimeLabel": "Start Time",
+        "endTimeLabel": "End Time",
+        "selectTimePlaceholder": "Select time",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "hourLabel": "Hour",
+        "minuteLabel": "Minute",
+        "am": "AM",
+        "pm": "PM"
+      },
+      "form": {
+        "title": "Booking Details",
+        "subtitle": "Send us a message",
+        "fullNameLabel": "Full Name",
+        "fullNamePlaceholder": "Mohamed Ahmed",
+        "phoneLabel": "Phone Number",
+        "phonePlaceholder": "01xxxxxxxxx",
+        "emailLabel": "Email Address",
+        "emailPlaceholder": "name@example.com",
+        "notesLabel": "Your Notes",
+        "notesPlaceholder": "Write your notes here",
+        "methodsLabel": "Appointment Method",
+        "submitButton": "Confirm Appointment",
+        "submittingButton": "Booking..."
+      },
+      "methods": {
+        "videoCall": "Video Call",
+        "phoneCall": "Phone Call",
+        "inPerson": "In Person"
+      },
+      "benefits": {
+        "fastBooking": {
+          "title": "Fast & Easy Booking",
+          "description": "Simple steps to book an appointment"
+        },
+        "flexibleTimes": {
+          "title": "Flexible Scheduling",
+          "description": "Choose a time that works for you all week"
+        },
+        "certifiedExperts": {
+          "title": "Certified Experts",
+          "description": "Our team of experts is ready to assist you"
+        },
+        "followUp": {
+          "title": "Follow-up & Confirmation",
+          "description": "We will confirm your appointment via phone or email"
+        }
+      },
+      "defaultInquiryMessage": "I would like to schedule a property viewing.",
+      "validation": {
+        "dateRequired": "Please select an appointment date.",
+        "startTimeRequired": "Please select a start time.",
+        "endTimeRequired": "Please select an end time.",
+        "endTimeAfterStart": "End time must be after start time.",
+        "contactNameRequired": "Please enter your full name.",
+        "contactEmailRequired": "Please enter your email address.",
+        "contactEmailInvalid": "Please enter a valid email address.",
+        "contactPhoneRequired": "Please enter your phone number.",
+        "sourceRequired": "Please select an appointment method."
+      },
+      "errors": {
+        "missingProperty": "No property selected. Please choose a property first.",
+        "activeInquiryExists": "You already have an active inquiry for this property.",
+        "submitFailed": "Could not submit your booking request. Please try again."
+      }
+    }
   }
 }

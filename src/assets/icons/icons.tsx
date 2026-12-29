@@ -59,6 +59,10 @@ export {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Video as VideoIcon,
+  Clock as ClockIcon,
+  Users as UsersIcon,
+  CheckCircle2 as CheckCircle2Icon,
 } from "lucide-react";
 
 export {

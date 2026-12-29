@@ -6,6 +6,7 @@ import mapPreview from "@/assets/images/تفعيل الموقع.jpg"
 import mapPins from "@/assets/images/Frame 2147223660.jpg"
 import heroImage from "@/assets/images/hero-image.jpg";
 import heroAbout from "@/assets/images/hero-about.jpg"
+import bookingHeroImage from "@/assets/images/booking-hero-image.webp"
 
 // Privacy images
 import privacyHeroImage from "@/assets/images/privacy-hero-image.webp"
@@ -33,4 +34,5 @@ export {
   marqueItems,
   privacyHeroImage,
   privacyImage,
+  bookingHeroImage,
 }
