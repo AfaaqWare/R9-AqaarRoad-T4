@@ -6,6 +6,20 @@ export interface PhotoDropzoneProps {
 }
 export type UseImageSelectionOptions = PhotoDropzoneProps;
 
+export interface PropertyDetailsValues {
+  title: string;
+  city: string;
+  district: string;
+  area: string;
+  bedrooms: string;
+  bathrooms: string;
+  floor: string;
+  finishing: string;
+  features: string[];
+  description: string;
+}
+
+// كل خطوة هتضيف حقولها هنا
 
 export interface CreatePropertyRequestDto {
   title: string;
@@ -64,4 +78,5 @@ export interface StepNavigationProps {
   nextLabel?: string;
   isNextDisabled?: boolean;
 }
+export type PropertyDraft = Partial<PropertyDetailsValues>;
 export type UsePhotosDndOptions = Pick<UploadedPhotosGridProps, "photos" | "onReorder">;

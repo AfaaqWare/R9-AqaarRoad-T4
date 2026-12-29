@@ -42,7 +42,7 @@
         "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح"
       }
     },
- 
+
     "login": {
       "meta": {
         "title": "تسجيل الدخول",
@@ -177,7 +177,7 @@
       "backHome": "العودة إلى الصفحة الرئيسية"
     }
   },
- 
+
   "locale-switcher": {
     "ar": "العربية",
     "en": "English",
@@ -616,7 +616,7 @@
       }
     }
   },
- 
+
   "privacyPage": {
     "hero": {
       "badge": "المستند القانوني",
@@ -645,6 +645,53 @@
   "addProperty": {
     "meta": {
       "title": "أضف عقارك"
+    },
+    "stepper": {
+      "type": "نوع العقار",
+      "details": "التفاصيل",
+      "media": "الصور",
+      "contact": "التواصل"
+    },
+    "details": {
+      "cities": {
+        "cairo": "القاهرة",
+        "giza": "الجيزة",
+        "alexandria": "الإسكندرية",
+        "newCairo": "القاهرة الجديدة"
+      },
+      "title": "عنوان الإعلان",
+      "titlePlaceholder": "مثال: شقة للبيع بتشطيب فاخر",
+      "city": "المدينة",
+      "cityPlaceholder": "اختر المدينة",
+      "district": "الحي / المنطقة",
+      "districtPlaceholder": "اكتب اسم الحي",
+      "area": "المساحة (م²)",
+      "bedrooms": "غرف النوم",
+      "bathrooms": "الحمامات",
+      "floor": "الدور",
+      "finishing": {
+        "title": "نوع التشطيب",
+        "superLux": "سوبر لوكس",
+        "hotel": "فندقي",
+        "none": "بدون تشطيب",
+        "half": "نصف تشطيب",
+        "full": "تشطيب كامل"
+      },
+      "features": {
+        "title": "المميزات",
+        "garage": "جراج",
+        "garden": "حديقة",
+        "security": "أمن وحراسة",
+        "centralAc": "تكييف مركزي",
+        "balcony": "بلكونة",
+        "pool": "حمام سباحة",
+        "elevator": "أسانسير",
+        "internet": "إنترنت"
+      },
+      "description": "وصف العقار",
+      "descriptionPlaceholder": "اكتب تفاصيل أكتر عن العقار",
+      "next": "التالي",
+      "previous": "السابق"
     },
     "navigation": {
       "label": "التنقل بين الخطوات",
@@ -722,4 +769,3 @@
     "sendMessageAriaLabel": "إرسال الرسالة"
   }
 }
- 
