@@ -505,6 +505,53 @@
     "meta": {
       "title": "Add Your Property"
     },
+    "stepper": {
+      "type": "Property type",
+      "details": "Property details",
+      "media": "Photos & media",
+      "contact": "Price & contact"
+    },
+    "details": {
+      "title": "Listing title",
+      "titlePlaceholder": "e.g. Luxury 3-bedroom apartment in Fifth Settlement",
+      "city": "City",
+      "cityPlaceholder": "Select city",
+      "district": "District / Area",
+      "districtPlaceholder": "e.g. Katameya",
+      "area": "Area (m²)",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "floor": "Floor",
+      "description": "Property description",
+      "descriptionPlaceholder": "Write a detailed description that helps buyers decide...",
+      "previous": "Previous",
+      "next": "Next",
+      "cities": {
+        "cairo": "Cairo",
+        "giza": "Giza",
+        "alexandria": "Alexandria",
+        "newCairo": "New Cairo"
+      },
+      "finishing": {
+        "title": "Finishing",
+        "superLux": "Super lux",
+        "hotel": "Hotel finish",
+        "none": "Unfinished",
+        "half": "Semi-finished",
+        "full": "Fully finished"
+      },
+      "features": {
+        "title": "Extra features",
+        "garage": "Garage",
+        "garden": "Garden",
+        "security": "24/7 security",
+        "centralAc": "Central A/C",
+        "balcony": "Balcony",
+        "pool": "Swimming pool",
+        "elevator": "Elevator",
+        "internet": "Internet"
+      }
+    },
     "navigation": {
       "label": "Step navigation",
       "previous": "Previous",
