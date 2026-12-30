@@ -2,6 +2,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useApiMutation } from "@/shared/hooks/useApiMutation";
 import { removeFavoriteApi } from "@/shared/api/removeFavoriteApi";
+import { queryKeys } from "@/shared/api/queryKeys";
 
 const useRemoveFavorite = () => {
   const queryClient = useQueryClient();
@@ -12,6 +13,9 @@ const useRemoveFavorite = () => {
       onSuccess: () => {
         queryClient.invalidateQueries({
           queryKey: ["favorites"],
+        });
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.properties.all,
         });
       },
     },

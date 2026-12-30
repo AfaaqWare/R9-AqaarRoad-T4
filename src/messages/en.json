@@ -213,6 +213,14 @@
           }
         }
       },
+      "featuredProperties": {
+        "title": "Featured Properties This Week",
+        "previous": "Previous",
+        "next": "Next",
+        "emptyTitle": "No featured properties available",
+        "emptyMessage": "Check back soon for the latest featured listings.",
+        "loginRequiredForFavorite": "Please log in to save properties to your favorites."
+      },
       "stats": {
         "title": "Aqar Road in numbers",
         "trustedPartners": {
