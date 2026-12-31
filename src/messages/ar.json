@@ -837,7 +837,7 @@
         "phonePlaceholder": "01xxxxxxxxx",
         "emailLabel": "البريد الإلكتروني",
         "emailPlaceholder": "name@example.com",
-        "notesLabel": "ملاحظاتك",
+        "notesLabel": "ملاحظات إضافية( إختياري)",
         "notesPlaceholder": "اكتب ملاحظاتك هنا",
         "methodsLabel": "طريقة التواصل",
         "submitButton": "تأكيد موعد الحجز",
@@ -876,10 +876,12 @@
         "contactEmailRequired": "يرجى إدخال البريد الإلكتروني.",
         "contactEmailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
         "contactPhoneRequired": "يرجى إدخال رقم الهاتف.",
+        "phoneInvalid": "يرجى إدخال رقم هاتف مصري صحيح.",
         "sourceRequired": "يرجى اختيار طريقة الموعد."
       },
       "errors": {
         "missingProperty": "لم يتم تحديد العقار المطلوب. يرجى اختيار عقار أولاً.",
+        "browseProperties": "تصفح العقارات",
         "activeInquiryExists": "لديك طلب معاينة نشط بالفعل لهذا العقار.",
         "submitFailed": "تعذر إرسال طلب الحجز. يرجى المحاولة مرة أخرى."
       }

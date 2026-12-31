@@ -8,18 +8,19 @@ import { useTranslations } from "next-intl";
 import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { toast } from "sonner";
 import { useCreatePropertyInquiry } from "@/modules/appointments/hooks/useCreatePropertyInquiry";
-import { useMyProfile } from "@/modules/appointments/hooks/useMyProfile";
 import { createAppointmentBookingSchema } from "@/modules/appointments/schema/appointmentSchema";
 import type {
   AppointmentBookingFormValues,
-  InquirySource,
+  AppointmentMethod,
   UseAppointmentBookingOptions,
 } from "@/modules/appointments/types/types";
 import {
   combineDateAndTimeToUtcIso,
-  SOURCE_TO_METHOD_MAP,
+  DEFAULT_INQUIRY_SOURCE,
+  stripEgyptCountryCode,
 } from "@/modules/appointments/utils/data";
 import { parseApiError } from "@/shared/api/parseApiError";
+import { useMyProfile } from "@/shared/hooks/useMyProfile";
 
 const bookingSchema = createAppointmentBookingSchema();
 
@@ -34,7 +35,7 @@ export function useAppointmentBooking({
     propPropertyId ?? searchParams.get("propertyId")?.trim() ?? "";
 
   const createInquiryMutation = useCreatePropertyInquiry();
-  const { data: profile } = useMyProfile();
+  const { data: profile, isLoading: isLoadingProfile } = useMyProfile();
   const hasPrefilledProfileRef = useRef(false);
 
   const form = useForm<AppointmentBookingFormValues>({
@@ -47,37 +48,46 @@ export function useAppointmentBooking({
       contactEmail: "",
       contactPhone: "",
       notes: "",
-      source: "",
+      method: "",
     },
     mode: "onTouched",
   });
+
+  const fullNameFromProfile = profile
+    ? [profile.firstName, profile.lastName].filter(Boolean).join(" ").trim() ||
+      profile.userName
+    : "";
+
+  const lockedFields = {
+    contactName: Boolean(fullNameFromProfile),
+    contactEmail: Boolean(profile?.email),
+    contactPhone: Boolean(profile?.phoneNumber),
+  };
 
   // Auto-fill contact details once from the authenticated user's profile without overwriting edits.
   useEffect(() => {
     if (!profile || hasPrefilledProfileRef.current) return;
     hasPrefilledProfileRef.current = true;
 
-    const fullName =
-      [profile.firstName, profile.lastName].filter(Boolean).join(" ").trim() ||
-      profile.userName;
-
-    if (fullName && !form.getValues("contactName")) {
-      form.setValue("contactName", fullName, { shouldValidate: false });
+    if (fullNameFromProfile && !form.getValues("contactName")) {
+      form.setValue("contactName", fullNameFromProfile, { shouldValidate: false });
     }
     if (profile.email && !form.getValues("contactEmail")) {
       form.setValue("contactEmail", profile.email, { shouldValidate: false });
     }
     if (profile.phoneNumber && !form.getValues("contactPhone")) {
-      form.setValue("contactPhone", profile.phoneNumber, { shouldValidate: false });
+      form.setValue("contactPhone", stripEgyptCountryCode(profile.phoneNumber), {
+        shouldValidate: false,
+      });
     }
-  }, [form, profile]);
+  }, [form, fullNameFromProfile, profile]);
 
   const { errors } = form.formState;
 
   const selectedDate = useWatch({ control: form.control, name: "date" });
   const selectedStartTime = useWatch({ control: form.control, name: "startTime" });
   const selectedEndTime = useWatch({ control: form.control, name: "endTime" });
-  const selectedSource = useWatch({ control: form.control, name: "source" });
+  const selectedMethod = useWatch({ control: form.control, name: "method" });
 
   function selectDate(date: string) {
     form.setValue("date", date, { shouldValidate: true, shouldTouch: true });
@@ -105,8 +115,8 @@ export function useAppointmentBooking({
     });
   }
 
-  function selectSource(source: InquirySource) {
-    form.setValue("source", source, {
+  function selectMethod(method: AppointmentMethod) {
+    form.setValue("method", method, {
       shouldValidate: true,
       shouldTouch: true,
     });
@@ -131,7 +141,7 @@ export function useAppointmentBooking({
         return;
       }
 
-      const source = values.source as InquirySource;
+      const method = values.method as AppointmentMethod;
       const trimmedNotes = values.notes.trim();
 
       try {
@@ -141,18 +151,16 @@ export function useAppointmentBooking({
           contactEmail: values.contactEmail.trim(),
           contactPhone: values.contactPhone.trim(),
           message: trimmedNotes || t("defaultInquiryMessage"),
-          source,
+          source: DEFAULT_INQUIRY_SOURCE,
         });
 
-        const nextPayload = {
+        onNext?.({
           inquiryId: inquiry.id,
           scheduledAtUtc: combineDateAndTimeToUtcIso(values.date, values.startTime),
           endsAtUtc: combineDateAndTimeToUtcIso(values.date, values.endTime),
-          method: SOURCE_TO_METHOD_MAP[source],
+          method,
           notes: trimmedNotes || null,
-        };
-        console.log("Appointment next step payload:", nextPayload);
-        onNext?.(nextPayload);
+        });
       } catch (error) {
         if (isAxiosError(error) && error.response?.status === 409) {
           toast.error(t("errors.activeInquiryExists"));
@@ -163,18 +171,22 @@ export function useAppointmentBooking({
       }
     },
     (submitErrors: FieldErrors<AppointmentBookingFormValues>) => {
-      const firstKey =
-        submitErrors.date?.message ??
-        submitErrors.startTime?.message ??
-        submitErrors.endTime?.message ??
-        submitErrors.contactName?.message ??
-        submitErrors.contactPhone?.message ??
-        submitErrors.contactEmail?.message ??
-        submitErrors.source?.message;
-
-      const message = translateValidationKey(firstKey);
-      if (message) {
-        toast.error(message);
+      if (submitErrors.contactName) {
+        document.getElementById("booking-full-name")?.focus();
+      } else if (submitErrors.contactPhone) {
+        document.getElementById("booking-phone")?.focus();
+      } else if (submitErrors.contactEmail) {
+        document.getElementById("booking-email")?.focus();
+      } else if (submitErrors.method) {
+        document.querySelector<HTMLInputElement>('input[name="method"]')?.focus();
+      } else if (submitErrors.date) {
+        document
+          .querySelector<HTMLButtonElement>("[data-calendar-day]:not(:disabled)")
+          ?.focus();
+      } else if (submitErrors.startTime) {
+        document.getElementById("appointment-start-time-hour")?.focus();
+      } else if (submitErrors.endTime) {
+        document.getElementById("appointment-end-time-hour")?.focus();
       }
     },
   );
@@ -185,12 +197,14 @@ export function useAppointmentBooking({
     selectedDate,
     selectedStartTime,
     selectedEndTime,
-    selectedSource,
+    selectedMethod,
     isSubmitting: createInquiryMutation.isPending,
+    isLoadingProfile,
+    lockedFields,
     selectDate,
     selectStartTime,
     selectEndTime,
-    selectSource,
+    selectMethod,
     getFieldError,
     onSubmit,
   };

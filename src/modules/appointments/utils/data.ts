@@ -1,23 +1,18 @@
 import type {
-  AppointmentMethod,
+  AppointmentMethodOption,
   BookingBenefitItem,
   CalendarDayCell,
   InquirySource,
-  InquirySourceOption,
   TimePeriod,
 } from "@/modules/appointments/types/types";
 
-export const INQUIRY_SOURCE_OPTIONS: readonly InquirySourceOption[] = [
-  { source: "Referral", method: "VideoCall", labelKey: "videoCall" },
-  { source: "PhoneCall", method: "PhoneCall", labelKey: "phoneCall" },
-  { source: "Website", method: "InPerson", labelKey: "inPerson" },
-];
+export const DEFAULT_INQUIRY_SOURCE: InquirySource = "Website";
 
-export const SOURCE_TO_METHOD_MAP: Readonly<Record<InquirySource, AppointmentMethod>> = {
-  Website: "InPerson",
-  PhoneCall: "PhoneCall",
-  Referral: "VideoCall",
-};
+export const APPOINTMENT_METHOD_OPTIONS: readonly AppointmentMethodOption[] = [
+  { method: "VideoCall", labelKey: "videoCall" },
+  { method: "PhoneCall", labelKey: "phoneCall" },
+  { method: "InPerson", labelKey: "inPerson" },
+];
 
 export const BOOKING_BENEFITS: readonly BookingBenefitItem[] = [
   { key: "fastBooking" },
@@ -26,7 +21,13 @@ export const BOOKING_BENEFITS: readonly BookingBenefitItem[] = [
   { key: "followUp" },
 ];
 
-export const CALENDAR_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+export function getLocalizedWeekdays(locale: string): string[] {
+  const formatter = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  // Jan 4–10, 2026 runs Sunday through Saturday.
+  return Array.from({ length: 7 }, (_, i) =>
+    formatter.format(new Date(2026, 0, 4 + i)),
+  );
+}
 
 export const HOURS_12 = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -98,4 +99,14 @@ export function combineDateAndTimeToUtcIso(date: string, time: string): string {
 export function isEndTimeAfterStartTime(startTime: string, endTime: string): boolean {
   if (!startTime || !endTime) return true;
   return endTime > startTime;
+}
+
+export function stripEgyptCountryCode(phone: string): string {
+  const cleaned = phone.replace(/[\s-]/g, "");
+  if (cleaned.startsWith("+200")) return cleaned.slice(3);
+  if (cleaned.startsWith("+20")) {
+    const local = cleaned.slice(3);
+    return local.startsWith("0") ? local : `0${local}`;
+  }
+  return cleaned;
 }

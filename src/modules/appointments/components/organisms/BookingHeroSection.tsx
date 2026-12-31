@@ -11,7 +11,7 @@ export function BookingHeroSection() {
   return (
     <section
       aria-labelledby="booking-hero-heading"
-      className="relative flex min-h-[386px] w-full items-center overflow-hidden bg-[#d9d9d9] px-4 py-12"
+      className="relative flex min-h-[386px] w-full items-center overflow-hidden ds-bg-hero-placeholder px-4 py-12"
     >
       <Image
         src={bookingHeroImage}

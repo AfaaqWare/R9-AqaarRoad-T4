@@ -1,13 +1,14 @@
 "use client";
 
-import { getMyProfileApi } from "@/modules/appointments/api/getMyProfileApi";
-import type { UserProfileDto } from "@/modules/appointments/types/types";
 import { TokenService } from "@/services/tokenService";
+import { getMyProfileApi } from "@/shared/api/getMyProfileApi";
+import { queryKeys } from "@/shared/api/queryKeys";
 import { useApiQuery } from "@/shared/hooks/useApiQuery";
+import type { UserProfileDto } from "@/shared/types/types";
 
 export function useMyProfile() {
   return useApiQuery<UserProfileDto>({
-    queryKey: ["auth", "profile"],
+    queryKey: queryKeys.auth.profile(),
     queryFn: getMyProfileApi,
     options: {
       enabled: Boolean(TokenService.getToken()),

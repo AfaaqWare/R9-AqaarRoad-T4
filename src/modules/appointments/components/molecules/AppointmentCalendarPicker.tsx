@@ -8,7 +8,7 @@ import { TimePickerField } from "@/modules/appointments/components/atoms/TimePic
 import type { AppointmentCalendarPickerProps } from "@/modules/appointments/types/types";
 import {
   buildCalendarGrid,
-  CALENDAR_WEEKDAYS,
+  getLocalizedWeekdays,
 } from "@/modules/appointments/utils/data";
 import { Text } from "@/shared/components/atoms/Text";
 import { Title } from "@/shared/components/atoms/Title";
@@ -37,11 +37,24 @@ export function AppointmentCalendarPicker({
 
   const monthLabel = useMemo(
     () =>
-      new Intl.DateTimeFormat(locale === "ar" ? "en-US" : locale, {
+      new Intl.DateTimeFormat(locale, {
         month: "long",
         year: "numeric",
       }).format(new Date(viewYear, viewMonth, 1)),
     [locale, viewMonth, viewYear],
+  );
+
+  const weekdays = useMemo(() => getLocalizedWeekdays(locale), [locale]);
+
+  const dayLabelFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+    [locale],
   );
 
   const cells = useMemo(
@@ -70,7 +83,7 @@ export function AppointmentCalendarPicker({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-1 text-start">
-        <Title as="h2" size="md">
+        <Title as="h2" className="text-[28px] leading-7 font-bold tracking-normal text-start">
           {t("title")}
         </Title>
         <Text size="lg" weight="semibold">
@@ -79,11 +92,11 @@ export function AppointmentCalendarPicker({
       </div>
 
       {/* Calendar Card */}
-      <div className="overflow-hidden rounded-[10px] border border-[#e6e5de] bg-white ds-shadow-sm">
+      <div className="overflow-hidden rounded-[10px] border ds-border-calendar bg-white ds-shadow-sm">
         {/* Month Header */}
         <div
           dir="ltr"
-          className="flex items-center justify-between bg-[#f0efe9] px-4 py-3"
+          className="flex items-center justify-between ds-bg-calendar-header px-4 py-3"
         >
           <button
             type="button"
@@ -109,13 +122,13 @@ export function AppointmentCalendarPicker({
         </div>
 
         {/* Weekday Headers */}
-        <div dir="ltr" className="grid grid-cols-7 border-b border-[#e6e5de] bg-white">
-          {CALENDAR_WEEKDAYS.map((day) => (
+        <div dir="ltr" className="grid grid-cols-7 border-b ds-border-calendar bg-white">
+          {weekdays.map((day, index) => (
             <div
-              key={day}
+              key={`${index}-${day}`}
               className={cn(
-                "border-e border-[#e6e5de] py-2 text-center text-xs font-medium last:border-e-0",
-                day === "Sat" ? "text-[#2b6cb0]" : "text-[#4a4a45]",
+                "border-e ds-border-calendar py-2 text-center text-xs font-medium last:border-e-0",
+                index === 6 ? "ds-text-calendar-saturday" : "ds-text-calendar-weekday",
               )}
             >
               {day}
@@ -129,26 +142,31 @@ export function AppointmentCalendarPicker({
             const isSelected = selectedDate === cell.isoDate;
             const isDisabled = cell.isPast;
             const isSaturday = index % 7 === 6;
+            const fullDateLabel = dayLabelFormatter.format(
+              new Date(`${cell.isoDate}T00:00:00`),
+            );
 
             return (
               <button
                 key={cell.isoDate}
                 type="button"
+                data-calendar-day=""
                 disabled={isDisabled}
                 aria-pressed={isSelected}
+                aria-label={fullDateLabel}
                 onClick={() => onSelectDate(cell.isoDate)}
                 className={cn(
-                  "flex h-14 items-center justify-center border-b border-e border-[#e6e5de] text-[13px] font-medium ds-transition-fast",
+                  "flex h-14 items-center justify-center border-b border-e ds-border-calendar text-[13px] font-medium ds-transition-fast",
                   isSelected
-                    ? "rounded-xl border ds-border-primary bg-[#2f3f5d] text-white"
+                    ? "rounded-xl border ds-border-primary ds-bg-secondary text-white"
                     : isDisabled
-                      ? "cursor-not-allowed text-[#c7c6bf]"
+                      ? "cursor-not-allowed ds-text-calendar-muted"
                       : cell.isCurrentMonth
                         ? cn(
-                          "cursor-pointer hover:ds-bg-primary-300",
-                          isSaturday ? "text-[#2b6cb0]" : "ds-text-blue-dark-hover",
-                        )
-                        : "cursor-pointer text-[#c7c6bf] hover:ds-bg-primary-300",
+                            "cursor-pointer hover:ds-bg-primary-300",
+                            isSaturday ? "ds-text-calendar-saturday" : "ds-text-blue-dark-hover",
+                          )
+                        : "cursor-pointer ds-text-calendar-muted hover:ds-bg-primary-300",
                 )}
               >
                 {cell.dayNumber}
@@ -156,14 +174,6 @@ export function AppointmentCalendarPicker({
             );
           })}
         </div>
-      </div>
-
-      <div className="flex items-center gap-2 text-sm font-semibold ds-text-blue-dark-hover">
-        <span
-          className="size-3 rounded-[4px] border ds-border-blue-dark-hover bg-[#848e9f]"
-          aria-hidden="true"
-        />
-        <span>{t("bookedLegend")}</span>
       </div>
 
       {dateError && (

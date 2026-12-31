@@ -836,7 +836,7 @@
         "phonePlaceholder": "01xxxxxxxxx",
         "emailLabel": "Email Address",
         "emailPlaceholder": "name@example.com",
-        "notesLabel": "Your Notes",
+        "notesLabel": "Addtional Notes(optional)",
         "notesPlaceholder": "Write your notes here",
         "methodsLabel": "Appointment Method",
         "submitButton": "Confirm Appointment",
@@ -875,10 +875,12 @@
         "contactEmailRequired": "Please enter your email address.",
         "contactEmailInvalid": "Please enter a valid email address.",
         "contactPhoneRequired": "Please enter your phone number.",
+        "phoneInvalid": "Please enter a valid Egyptian phone number.",
         "sourceRequired": "Please select an appointment method."
       },
       "errors": {
         "missingProperty": "No property selected. Please choose a property first.",
+        "browseProperties": "Browse Properties",
         "activeInquiryExists": "You already have an active inquiry for this property.",
         "submitFailed": "Could not submit your booking request. Please try again."
       }

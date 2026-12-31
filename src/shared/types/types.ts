@@ -180,3 +180,16 @@ export type FilterOption<T extends string = string> = {
   value: T;
   label: string;
 };
+
+export interface UserProfileDto {
+  userId: string;
+  userName: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string | null;
+  nationalId: string;
+  emailConfirmed: boolean;
+  roles: string[];
+  profileImageUrl: string | null;
+}

@@ -1,9 +1,11 @@
 import * as yup from "yup";
 import type {
   AppointmentBookingFormValues,
-  InquirySource,
+  AppointmentMethod,
 } from "@/modules/appointments/types/types";
 import { isEndTimeAfterStartTime } from "@/modules/appointments/utils/data";
+
+const EGYPT_PHONE_REGEX = /^(?:\+20|0)1[0125]\d{8}$/;
 
 /** Creates the Yup validation schema for appointment booking returning translation keys. */
 export function createAppointmentBookingSchema(): yup.ObjectSchema<AppointmentBookingFormValues> {
@@ -24,11 +26,15 @@ export function createAppointmentBookingSchema(): yup.ObjectSchema<AppointmentBo
       .trim()
       .required("contactEmailRequired")
       .email("contactEmailInvalid"),
-    contactPhone: yup.string().trim().required("contactPhoneRequired"),
+    contactPhone: yup
+      .string()
+      .trim()
+      .required("contactPhoneRequired")
+      .matches(EGYPT_PHONE_REGEX, "phoneInvalid"),
     notes: yup.string().default(""),
-    source: yup
-      .mixed<InquirySource | "">()
-      .oneOf(["Website", "PhoneCall", "Referral"], "sourceRequired")
+    method: yup
+      .mixed<AppointmentMethod | "">()
+      .oneOf(["InPerson", "PhoneCall", "VideoCall"], "sourceRequired")
       .required("sourceRequired"),
   });
 }

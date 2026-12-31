@@ -4,8 +4,7 @@ export type AppointmentMethod = "InPerson" | "PhoneCall" | "VideoCall";
 
 export type InquiryMethodKey = "inPerson" | "phoneCall" | "videoCall";
 
-export interface InquirySourceOption {
-  source: InquirySource;
+export interface AppointmentMethodOption {
   method: AppointmentMethod;
   labelKey: InquiryMethodKey;
 }
@@ -49,7 +48,7 @@ export interface AppointmentBookingFormValues {
   contactEmail: string;
   contactPhone: string;
   notes: string;
-  source: InquirySource | "";
+  method: AppointmentMethod | "";
 }
 
 /** Props passed to the next appointment step matching ScheduleAppointmentRequest. */
@@ -71,19 +70,6 @@ export interface AppointmentBookingProps {
   onNext?: (payload: AppointmentBookingNextPayload) => void;
 }
 
-export interface UserProfileDto {
-  userId: string;
-  userName: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  phoneNumber: string | null;
-  nationalId: string;
-  emailConfirmed: boolean;
-  roles: string[];
-  profileImageUrl: string | null;
-}
-
 export type TimePeriod = "AM" | "PM";
 
 export interface CalendarDayCell {
@@ -95,7 +81,7 @@ export interface CalendarDayCell {
 
 export interface MethodOptionCardProps {
   name: string;
-  value: InquirySource;
+  value: AppointmentMethod;
   label: string;
   iconKey: InquiryMethodKey;
   selected: boolean;
