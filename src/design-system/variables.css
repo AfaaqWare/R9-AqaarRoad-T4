@@ -150,6 +150,15 @@
     --color-bg-overlay: rgb(28 38 56 / 0.7);
     --color-bg-input: var(--gold-light);
     --color-bg-step-prev: #ebebeb;
+    --color-bg-hero-placeholder: #d9d9d9;
+
+    /* Calendar */
+    --calendar-border: #e6e5de;
+    --calendar-header-bg: #f0efe9;
+    --calendar-weekday: #4a4a45;
+    --calendar-saturday: #2b6cb0;
+    --calendar-day-muted: #c7c6bf;
+    --calendar-booked: #848e9f;
 
     /* Status Colors */
     --color-success: #16a34a;

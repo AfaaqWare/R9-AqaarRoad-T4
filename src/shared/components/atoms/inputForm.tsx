@@ -21,18 +21,25 @@ const inputVariants = cva("border focus:outline-none", {
 
 export default function InputForm({
   label,
+  labelClassName,
+  wrapperClassName,
   className,
   id,
   variant,
   ...props
-}: ComponentProps<"input"> & VariantProps<typeof inputVariants> & { label?: string }) {
+}: ComponentProps<"input"> &
+  VariantProps<typeof inputVariants> & {
+    label?: string;
+    labelClassName?: string;
+    wrapperClassName?: string;
+  }) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
 
   return (
-    <div className="flex flex-col gap-1.5 w-full">
+    <div className={cn("flex flex-col gap-1.5 w-full", wrapperClassName)}>
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium">
+        <label htmlFor={inputId} className={cn("text-sm font-medium", labelClassName)}>
           {label}
         </label>
       )}

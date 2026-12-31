@@ -3,6 +3,13 @@ import ImageIconSvg from "@/assets/icons/img-box-light.svg"
 import MessagaesIconSvg from "@/assets/icons/Messages.svg"
 import WriteTextIconSvg from "@/assets/icons/Write-text.svg"
 import NoteIconSvg from "@/assets/icons/arcticons_note-it.svg"
+import BookingCalendarIconSvg from "@/assets/icons/booking-calendar.svg"
+import BookingClockIconSvg from "@/assets/icons/booking-clock.svg"
+import BookingUsersIconSvg from "@/assets/icons/booking-users.svg"
+import BookingVerifyIconSvg from "@/assets/icons/booking-verify.svg"
+import BookingVideoIconSvg from "@/assets/icons/booking-method-video.svg"
+import BookingPhoneIconSvg from "@/assets/icons/booking-method-phone.svg"
+import BookingInPersonIconSvg from "@/assets/icons/booking-method-inperson.svg"
 export {
   Navigation as NavigationIcon,
   TrendingUp as TrendingUpIcon,
@@ -59,6 +66,10 @@ export {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Video as VideoIcon,
+  Clock as ClockIcon,
+  Users as UsersIcon,
+  CheckCircle2 as CheckCircle2Icon,
 } from "lucide-react";
 
 export {
@@ -66,4 +77,11 @@ export {
   MessagaesIconSvg,
   WriteTextIconSvg,
   NoteIconSvg,
+  BookingCalendarIconSvg,
+  BookingClockIconSvg,
+  BookingUsersIconSvg,
+  BookingVerifyIconSvg,
+  BookingVideoIconSvg,
+  BookingPhoneIconSvg,
+  BookingInPersonIconSvg,
 }

@@ -487,6 +487,29 @@
   border-color: var(--border-color-empty-state);
 }
 
+/* ================= Booking & Calendar ================= */
+@utility ds-bg-hero-placeholder {
+  background-color: var(--color-bg-hero-placeholder);
+}
+@utility ds-border-calendar {
+  border-color: var(--calendar-border);
+}
+@utility ds-bg-calendar-header {
+  background-color: var(--calendar-header-bg);
+}
+@utility ds-text-calendar-weekday {
+  color: var(--calendar-weekday);
+}
+@utility ds-text-calendar-saturday {
+  color: var(--calendar-saturday);
+}
+@utility ds-text-calendar-muted {
+  color: var(--calendar-day-muted);
+}
+@utility ds-bg-calendar-booked {
+  background-color: var(--calendar-booked);
+}
+
 /* ================= Shadows ================= */
 @utility ds-shadow-sm {
   box-shadow: var(--shadow-sm);
