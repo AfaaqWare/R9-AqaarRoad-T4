@@ -79,6 +79,13 @@ function PropertyCard({
         )}
 
         <div className="absolute inset-x-2 top-2.5 flex items-start justify-between">
+          {purposeLabel ? (
+            <Badge variant="secondary" size="md" className="relative z-10">
+              {purposeLabel}
+            </Badge>
+          ) : (
+            <span />
+          )}
           {onFavoriteToggle && (
             <Button
               variant="icon-soft"

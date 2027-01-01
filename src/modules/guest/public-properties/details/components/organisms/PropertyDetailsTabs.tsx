@@ -3,17 +3,15 @@
 import { useTranslations } from "next-intl";
 import { Info } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
+import { Text } from "@/shared/components/atoms/Text";
 import { PROPERTY_DETAILS_TABS } from "../../data/propertyDetails.constants";
+import type { PropertyDetailsTabsProps, TabEmptyBoxProps } from "../../types/propertyDetails.types";
 
-interface PropertyDetailsTabsProps {
-  description: string | null;
-}
-
-function TabEmptyBox({ message }: { message: string }) {
+function TabEmptyBox({ message }: TabEmptyBoxProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-8 text-center">
-      <Info className="h-6 w-6 text-muted-foreground" />
-      <p className="text-sm text-muted-foreground">{message}</p>
+      <Info className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
+      <Text className="text-sm text-muted-foreground">{message}</Text>
     </div>
   );
 }
@@ -24,12 +22,12 @@ export function PropertyDetailsTabs({ description }: PropertyDetailsTabsProps) {
   return (
     <Tabs defaultValue="about" className="w-full space-y-5">
       <div className="border-b border-border pb-2">
-        <TabsList className="mx-auto flex h-auto w-fit flex-wrap justify-center gap-2 bg-transparent p-0">
+        <TabsList className="mx-auto flex h-auto w-full flex-nowrap justify-start gap-2 overflow-x-auto bg-transparent p-0 sm:w-fit sm:justify-center">
           {PROPERTY_DETAILS_TABS.map((tab) => (
             <TabsTrigger
               key={tab.id}
               value={tab.id}
-              className="rounded-md px-5 py-2 text-sm font-medium text-foreground transition-colors data-[state=active]:bg-secondary data-[state=active]:text-secondary-foreground data-active:bg-secondary data-active:text-secondary-foreground"
+              className="shrink-0 rounded-md px-5 py-2 text-sm font-medium text-foreground transition-colors data-active:bg-secondary data-active:text-secondary-foreground"
             >
               {t(tab.labelKey)}
             </TabsTrigger>
@@ -40,7 +38,7 @@ export function PropertyDetailsTabs({ description }: PropertyDetailsTabsProps) {
       <TabsContent value="about" className="mt-0">
         {description ? (
           <div className="rounded-xl border border-border bg-card p-6 text-sm leading-relaxed text-foreground sm:text-base">
-            <p className="whitespace-pre-line">{description}</p>
+            <Text className="whitespace-pre-line">{description}</Text>
           </div>
         ) : (
           <TabEmptyBox message={t("empty.about")} />

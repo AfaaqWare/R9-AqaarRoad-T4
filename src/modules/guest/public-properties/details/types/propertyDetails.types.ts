@@ -51,3 +51,29 @@ export interface PropertyDetailsResponse {
   media: PropertyMediaItem[];
   isFavorited: boolean | null;
 }
+
+export interface PropertyDetailsPageProps {
+  params: Promise<{ id: string }>;
+}
+
+export interface PropertyGalleryProps {
+  media: PropertyMediaItem[];
+  title: string;
+  status: string;
+}
+
+export interface PropertySummaryCardProps {
+  property: PropertyDetailsResponse;
+}
+
+export interface PropertyDetailsTabsProps {
+  description: string | null;
+}
+
+export interface TabEmptyBoxProps {
+  message: string;
+}
+
+export interface PropertyDetailsViewProps {
+  id: string;
+}

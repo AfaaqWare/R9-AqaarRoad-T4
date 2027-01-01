@@ -8,13 +8,7 @@ import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/lib/utils";
 import { FALLBACK_PROPERTY_IMAGE } from "../../data/propertyDetails.constants";
-import type { PropertyMediaItem } from "../../types/propertyDetails.types";
-
-interface PropertyGalleryProps {
-  media: PropertyMediaItem[];
-  title: string;
-  status: string;
-}
+import type { PropertyGalleryProps } from "../../types/propertyDetails.types";
 
 export function PropertyGallery({ media, title, status }: PropertyGalleryProps) {
   const t = useTranslations("propertyDetails");
@@ -26,7 +20,18 @@ export function PropertyGallery({ media, title, status }: PropertyGalleryProps) 
         if (a.isPrimary !== b.isPrimary) return a.isPrimary ? -1 : 1;
         return a.sortOrder - b.sortOrder;
       });
-    return filtered.length > 0 ? filtered : [{ id: "fallback", url: FALLBACK_PROPERTY_IMAGE, isPrimary: true, sortOrder: 0, type: "Image", contentType: "image/png" }];
+    return filtered.length > 0
+      ? filtered
+      : [
+          {
+            id: "fallback",
+            url: FALLBACK_PROPERTY_IMAGE,
+            isPrimary: true,
+            sortOrder: 0,
+            type: "Image",
+            contentType: "image/webp",
+          },
+        ];
   }, [media]);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -57,7 +62,7 @@ export function PropertyGallery({ media, title, status }: PropertyGalleryProps) 
           className="object-cover"
         />
         {status ? (
-          <Badge className="absolute top-4 end-4 bg-secondary text-secondary-foreground px-3 py-1 text-xs font-medium shadow-sm">
+          <Badge className="absolute top-4 end-4 bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground shadow-sm">
             {statusLabel}
           </Badge>
         ) : null}
@@ -71,9 +76,9 @@ export function PropertyGallery({ media, title, status }: PropertyGalleryProps) 
             size="icon"
             onClick={handlePrev}
             aria-label={t("gallery.previous")}
-            className="h-9 w-9 shrink-0 rounded-full"
+            className="hidden h-9 w-9 shrink-0 rounded-full sm:inline-flex"
           >
-            <ChevronRight className="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
+            <ChevronRight className="h-4 w-4 ltr:rotate-180 rtl:rotate-0" />
           </Button>
 
           <div className="flex items-center gap-2 overflow-x-auto py-1">
@@ -108,9 +113,9 @@ export function PropertyGallery({ media, title, status }: PropertyGalleryProps) 
             size="icon"
             onClick={handleNext}
             aria-label={t("gallery.next")}
-            className="h-9 w-9 shrink-0 rounded-full"
+            className="hidden h-9 w-9 shrink-0 rounded-full sm:inline-flex"
           >
-            <ChevronLeft className="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
+            <ChevronLeft className="h-4 w-4 ltr:rotate-180 rtl:rotate-0" />
           </Button>
         </div>
       ) : null}

@@ -855,6 +855,22 @@
     "error": {
       "title": "Failed to load property details",
       "retry": "Retry"
+    },
+    "favorite": "Add {title} to favorites",
+    "propertyType": {
+      "apartment": "Apartment",
+      "villa": "Villa",
+      "townhouse": "Townhouse",
+      "penthouse": "Penthouse",
+      "duplex": "Duplex",
+      "studio": "Studio",
+      "shop": "Shop",
+      "office": "Office",
+      "land": "Land"
+    },
+    "advisor": {
+      "subtitle": "Have a question about this property? Reach out to our advisor.",
+      "contact": "Contact us"
     }
   }
 }

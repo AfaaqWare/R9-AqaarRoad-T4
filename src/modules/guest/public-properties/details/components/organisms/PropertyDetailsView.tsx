@@ -2,17 +2,16 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { AlertCircle } from "lucide-react";
-import { Button } from "@/shared/components/ui/button";
+import ErrorState from "@/core/ui-states/ErrorState";
+import { buttonVariants } from "@/shared/components/ui/button";
+import { Card, CardContent } from "@/shared/components/ui/card";
+import { Text } from "@/shared/components/atoms/Text";
 import { usePropertyDetails } from "../../hooks/usePropertyDetails";
 import { PropertyDetailsSkeleton } from "../molecules/PropertyDetailsSkeleton";
 import { PropertyGallery } from "./PropertyGallery";
 import { PropertySummaryCard } from "./PropertySummaryCard";
 import { PropertyDetailsTabs } from "./PropertyDetailsTabs";
-
-interface PropertyDetailsViewProps {
-  id: string;
-}
+import type { PropertyDetailsViewProps } from "../../types/propertyDetails.types";
 
 export function PropertyDetailsView({ id }: PropertyDetailsViewProps) {
   const t = useTranslations("propertyDetails");
@@ -24,13 +23,11 @@ export function PropertyDetailsView({ id }: PropertyDetailsViewProps) {
 
   if (isError || !property) {
     return (
-      <div className="mx-auto flex w-full max-w-(--container-width) flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <AlertCircle className="h-10 w-10 text-destructive" />
-        <p className="text-base font-medium text-foreground">{t("error.title")}</p>
-        <Button type="button" variant="outline" onClick={() => refetch()}>
-          {t("error.retry")}
-        </Button>
-      </div>
+      <ErrorState
+        message={t("error.title")}
+        retryLabel={t("error.retry")}
+        onRetry={() => refetch()}
+      />
     );
   }
 
@@ -39,7 +36,10 @@ export function PropertyDetailsView({ id }: PropertyDetailsViewProps) {
       <nav aria-label={t("breadcrumb.ariaLabel")} className="flex justify-center">
         <ol className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-card px-4 py-1.5 text-sm">
           <li>
-            <Link href="/properties" className="text-muted-foreground transition-colors hover:text-foreground">
+            <Link
+              href="/properties"
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
               {t("breadcrumb.properties")}
             </Link>
           </li>
@@ -61,6 +61,17 @@ export function PropertyDetailsView({ id }: PropertyDetailsViewProps) {
       <PropertySummaryCard property={property} />
 
       <PropertyDetailsTabs description={property.description} />
+
+      <Card className="border-border bg-card shadow-xs">
+        <CardContent className="flex flex-col items-center justify-between gap-4 p-5 sm:flex-row sm:p-6">
+          <Text className="text-sm text-muted-foreground">
+            {t("advisor.subtitle")}
+          </Text>
+          <Link href="/contact" className={buttonVariants({ variant: "secondary" })}>
+            {t("advisor.contact")}
+          </Link>
+        </CardContent>
+      </Card>
     </main>
   );
 }
