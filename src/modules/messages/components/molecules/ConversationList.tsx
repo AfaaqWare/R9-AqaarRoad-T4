@@ -43,7 +43,7 @@ export function ConversationList({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3.5 overflow-y-auto">
+      <div className="-m-1 flex flex-col gap-3.5 overflow-y-auto p-1">
         {conversations.map(conv => {
           const isSelected = conv.id === activeConversationId;
 

@@ -802,6 +802,7 @@
     "messageInputPlaceholder": "اكتب رسالتك هنا...",
     "insertEmojiAriaLabel": "إدراج رمز تعبيري",
     "attachImageAriaLabel": "إرفاق صورة",
-    "sendMessageAriaLabel": "إرسال الرسالة"
+    "sendMessageAriaLabel": "إرسال الرسالة",
+    "noMessagesYet": "أرسل رسالة لبدء المحادثة"
   }
 }

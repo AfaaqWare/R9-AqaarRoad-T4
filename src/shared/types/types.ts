@@ -101,12 +101,12 @@ export type PaginationProps = {
 
 export type SectionHeaderProps = Omit<ComponentProps<"div">, "title"> &
   VariantProps<typeof sectionHeaderVariants> & {
-    title: string
-    titleId?: string
-    titleAs?: "h1" | "h2"|"h3"
-    badge?: string
-    description?: string
-  }
+    title: string;
+    titleId?: string;
+    titleAs?: "h1" | "h2" | "h3";
+    badge?: string;
+    description?: string;
+  };
 
 export interface PageHeroSectionProps {
   title: string;
@@ -116,7 +116,6 @@ export interface PageHeroSectionProps {
   image?: StaticImageData | string;
   className?: string;
 }
- 
 
 export type PropertySortDirection = "asc" | "desc";
 export interface PropertiesQueryParams {
@@ -180,3 +179,16 @@ export type FilterOption<T extends string = string> = {
   value: T;
   label: string;
 };
+export interface UserProfileDto {
+  id: string;
+  userName: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber?: string | null;
+  nationalId?: string | null;
+  role?: string;
+  emailConfirmed?: boolean;
+  profileImageUrl?: string | null;
+  profileImageStorageKey?: string | null;
+}

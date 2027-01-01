@@ -2,17 +2,36 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CURRENT_USER_PROFILE } from "@/shared/utils/data";
-import { INITIAL_CONVERSATIONS } from "../utils/data";
-import type { ChatMessage, Conversation, UseMessagesResult } from "../types/types";
+import { useGetConversations } from "./useGetConversations";
+import type { Conversation, ConversationDto, UseMessagesResult } from "../types/types";
+import { useGetProfile } from "@/shared/hooks/useGetProfile";
+
+import { mapProfileDtoToSummary } from "@/shared/utils/profile";
+import { mapConversationDtoToUi } from "../utils/mappers";
+
+const DEFAULT_PAGE = 1;
+const DEFAULT_PAGE_SIZE = 20;
+const EMPTY_CONVERSATION_ITEMS: ConversationDto[] = [];
 
 export function useMessages(): UseMessagesResult {
+  const { data: profile } = useGetProfile();
   const t = useTranslations("messages");
   const locale = useLocale();
+  const currentUser = useMemo(() => mapProfileDtoToSummary(profile), [profile]);
+  const { data, isLoading, isError, refetch } = useGetConversations({
+    page: DEFAULT_PAGE,
+    pageSize: DEFAULT_PAGE_SIZE,
+  });
 
-  const [conversations, setConversations] = useState<Conversation[]>(INITIAL_CONVERSATIONS);
-  const [selectedChatId, setSelectedChatId] = useState<string>(INITIAL_CONVERSATIONS[0]?.id ?? "");
+  const [selectedChatId, setSelectedChatId] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const emptyMessageLabel = t("noMessagesYet");
+  const items = data?.items ?? EMPTY_CONVERSATION_ITEMS;
+
+  const conversations: Conversation[] = useMemo(
+    () => items.map(item => mapConversationDtoToUi(item, locale, emptyMessageLabel)),
+    [items, locale, emptyMessageLabel]
+  );
 
   const filteredConversations = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -31,52 +50,26 @@ export function useMessages(): UseMessagesResult {
 
   const selectConversation = useCallback((id: string) => {
     setSelectedChatId(id);
-    setConversations(prev =>
-      prev.map(conv => (conv.id === id ? { ...conv, unreadCount: 0 } : conv))
-    );
   }, []);
 
-  const sendMessage = useCallback(
-    (text: string) => {
-      const trimmed = text.trim();
-      if (!trimmed || !activeConversation) return;
+  const sendMessage = useCallback(() => {
+    // Wired in the next step via POST /api/chat/conversations/{conversationId}/messages.
+  }, []);
 
-      const formattedTime = new Date().toLocaleTimeString(locale === "ar" ? "ar-EG" : "en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-
-      const newMessage: ChatMessage = {
-        id: `msg-${Date.now()}`,
-        sender: "me",
-        text: trimmed,
-        timestamp: formattedTime,
-        isRead: false,
-      };
-
-      setConversations(prev =>
-        prev.map(conv =>
-          conv.id === activeConversation.id
-            ? {
-                ...conv,
-                lastMessage: trimmed,
-                timeLabel: t("now"),
-                messages: [...conv.messages, newMessage],
-              }
-            : conv
-        )
-      );
-    },
-    [activeConversation, locale, t]
-  );
+  const handleRefetch = useCallback(() => {
+    void refetch();
+  }, [refetch]);
 
   return {
-    currentUser: CURRENT_USER_PROFILE,
+    currentUser: currentUser,
     conversations: filteredConversations,
     activeConversation,
     searchQuery,
     setSearchQuery,
     selectConversation,
     sendMessage,
+    isLoading,
+    isError,
+    refetch: handleRefetch,
   };
 }

@@ -30,7 +30,11 @@ export interface UseMessagesResult {
   setSearchQuery: (query: string) => void;
   selectConversation: (id: string) => void;
   sendMessage: (text: string) => void;
+  isLoading: boolean;
+  isError: boolean;
+  refetch: () => void;
 }
+
 export interface ConversationListProps {
   conversations: Conversation[];
   activeConversationId?: string;
@@ -48,4 +52,61 @@ export interface MessageBubbleProps {
 export interface MessageComposerProps {
   onSendMessage: (text: string) => void;
   disabled?: boolean;
+}
+export interface GetConversationsParams {
+  page?: number;
+  pageSize?: number;
+}
+
+export interface ConversationPropertyDto {
+  id: string;
+  sellerId: string;
+  title: string;
+  purpose: string;
+  status: string;
+  propertyType: string;
+  price: number;
+  currency: string;
+  areaSize: number;
+  areaUnit: string;
+  rentPeriod: string | null;
+  bedroomsCount: number | null;
+  bathroomsCount: number | null;
+  primaryImage: string | null;
+  city: string;
+  state: string;
+  publishedAtUtc: string;
+  isFavorited: boolean | null;
+}
+
+export interface ConversationParticipantDto {
+  id: string;
+  firstName: string;
+  lastName: string;
+  profileImageStorageKey: string | null;
+}
+
+// Tighten once you inspect a conversation that has at least one message.
+export interface LatestMessageDto {
+  id?: string;
+  text?: string | null;
+  content?: string | null;
+  createdAtUtc?: string | null;
+}
+
+export interface ConversationDto {
+  id: string;
+  property: ConversationPropertyDto;
+  otherParticipant: ConversationParticipantDto;
+  latestMessage: LatestMessageDto | string | null;
+  lastActivityAtUtc: string;
+  unreadMessageCount: number;
+}
+
+export interface ConversationsResponse {
+  items: ConversationDto[];
+  pageNumber: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
 }
