@@ -26,7 +26,7 @@ export function PropertiesFilterBar({
       aria-label={t("formAriaLabel")}
       className="ds-bg-gold-light-hover ds-border-muted ds-shadow-md rounded-md border px-5 py-4 sm:px-8 sm:py-5"
     >
-      <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {FILTER_FIELDS.map(field => (
           <SelectField
             key={field.key}

@@ -2,10 +2,8 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { TokenService } from "@/services/tokenService";
-import { queryKeys } from "@/shared/api/queryKeys";
 import { useGetAllProperties } from "@/shared/hooks/useGetAllProperties";
 import useAddFavorite from "@/shared/hooks/useAddFavorite";
 import useRemoveFavorite from "@/shared/hooks/useRemoveFavorite";
@@ -23,7 +21,6 @@ export function useProperties(): UsePropertiesResult {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const queryClient = useQueryClient();
 
   const urlState = useMemo(() => parseBrowseSearchParams(searchParams), [searchParams]);
   const [draftFilters, setDraftFilters] = useState<PropertyFilters>(urlState.filters);
@@ -88,10 +85,6 @@ export function useProperties(): UsePropertiesResult {
 
       const target = items.find(item => item.id === propertyId);
       const isCurrentlyFavorited = Boolean(target?.isFavorited);
-
-      const onSuccess = () => {
-        queryClient.invalidateQueries({ queryKey: queryKeys.properties.all });
-      };
       const onError = (error: unknown) => {
         if (isAxiosError(error) && error.response?.status === 401) {
           TokenService.removeToken();
@@ -100,12 +93,12 @@ export function useProperties(): UsePropertiesResult {
       };
 
       if (isCurrentlyFavorited) {
-        removeFavorite(propertyId, { onSuccess, onError });
+        removeFavorite(propertyId, { onError });
       } else {
-        addFavorite(propertyId, { onSuccess, onError });
+        addFavorite(propertyId, { onError });
       }
     },
-    [items, addFavorite, removeFavorite, queryClient, router]
+    [items, addFavorite, removeFavorite, router]
   );
 
   const totalPages = Math.max(1, data?.totalPages ?? 1);
