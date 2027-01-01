@@ -801,6 +801,7 @@
     "messageInputPlaceholder": "Write your message here...",
     "insertEmojiAriaLabel": "Insert emoji",
     "attachImageAriaLabel": "Attach image",
-    "sendMessageAriaLabel": "Send message"
+    "sendMessageAriaLabel": "Send message",
+    "noMessagesYet": "Send your first message to start the conversation."
   }
 }
