@@ -802,5 +802,75 @@
     "insertEmojiAriaLabel": "Insert emoji",
     "attachImageAriaLabel": "Attach image",
     "sendMessageAriaLabel": "Send message"
+  },
+  "propertyDetails": {
+    "breadcrumb": {
+      "ariaLabel": "Breadcrumb",
+      "properties": "Properties"
+    },
+    "gallery": {
+      "ariaLabel": "Property gallery",
+      "previous": "Previous image",
+      "next": "Next image",
+      "thumbnail": "Thumbnail"
+    },
+    "status": {
+      "available": "Available",
+      "sold": "Sold",
+      "rented": "Rented",
+      "pending": "Pending"
+    },
+    "purpose": {
+      "sale": "For Sale",
+      "rent": "For Rent"
+    },
+    "rentPeriod": {
+      "daily": "Daily",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "areaUnit": {
+      "squaremeter": "m²",
+      "squarefoot": "ft²"
+    },
+    "specs": {
+      "area": "Area",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "propertyType": "Property Type",
+      "purpose": "Purpose"
+    },
+    "tabs": {
+      "about": "About",
+      "unitTypes": "Unit Types",
+      "paymentPlans": "Payment Plans",
+      "features": "Features"
+    },
+    "empty": {
+      "about": "No description available for this property",
+      "unitTypes": "No unit types available yet",
+      "paymentPlans": "No payment plans available yet",
+      "features": "No features available yet"
+    },
+    "error": {
+      "title": "Failed to load property details",
+      "retry": "Retry"
+    },
+    "favorite": "Add {title} to favorites",
+    "propertyType": {
+      "apartment": "Apartment",
+      "villa": "Villa",
+      "townhouse": "Townhouse",
+      "penthouse": "Penthouse",
+      "duplex": "Duplex",
+      "studio": "Studio",
+      "shop": "Shop",
+      "office": "Office",
+      "land": "Land"
+    },
+    "advisor": {
+      "subtitle": "Have a question about this property? Reach out to our advisor.",
+      "contact": "Contact us"
+    }
   }
 }

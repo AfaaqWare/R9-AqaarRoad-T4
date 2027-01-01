@@ -803,5 +803,75 @@
     "insertEmojiAriaLabel": "إدراج رمز تعبيري",
     "attachImageAriaLabel": "إرفاق صورة",
     "sendMessageAriaLabel": "إرسال الرسالة"
+  },
+  "propertyDetails": {
+    "breadcrumb": {
+      "ariaLabel": "مسار التنقل",
+      "properties": "العقارات"
+    },
+    "gallery": {
+      "ariaLabel": "معرض صور العقار",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "thumbnail": "صورة مصغرة"
+    },
+    "status": {
+      "available": "متاح",
+      "sold": "مباع",
+      "rented": "مؤجر",
+      "pending": "قيد المراجعة"
+    },
+    "purpose": {
+      "sale": "للبيع",
+      "rent": "للإيجار"
+    },
+    "rentPeriod": {
+      "daily": "يومياً",
+      "monthly": "شهرياً",
+      "yearly": "سنوياً"
+    },
+    "areaUnit": {
+      "squaremeter": "م²",
+      "squarefoot": "قدم²"
+    },
+    "specs": {
+      "area": "المساحة",
+      "bedrooms": "غرف النوم",
+      "bathrooms": "الحمامات",
+      "propertyType": "نوع العقار",
+      "purpose": "الغرض"
+    },
+    "tabs": {
+      "about": "عن العقار",
+      "unitTypes": "أنواع الوحدات",
+      "paymentPlans": "خطط السداد",
+      "features": "المميزات"
+    },
+    "empty": {
+      "about": "لا يوجد وصف متاح لهذا العقار حالياً",
+      "unitTypes": "لا توجد أنواع وحدات متاحة حالياً",
+      "paymentPlans": "لا توجد خطط سداد متاحة حالياً",
+      "features": "لا توجد مميزات مضافة حالياً"
+    },
+    "error": {
+      "title": "تعذر تحميل تفاصيل العقار",
+      "retry": "إعادة المحاولة"
+    },
+    "favorite": "إضافة {title} إلى المفضلة",
+    "propertyType": {
+      "apartment": "شقة",
+      "villa": "فيلا",
+      "townhouse": "تاون هاوس",
+      "penthouse": "بنتهاوس",
+      "duplex": "دوبلكس",
+      "studio": "استوديو",
+      "shop": "محل تجاري",
+      "office": "مكتب",
+      "land": "أرض"
+    },
+    "advisor": {
+      "subtitle": "هل لديك استفسار حول هذا العقار؟ تواصل مع مستشارك العقاري.",
+      "contact": "تواصل معنا"
+    }
   }
 }
