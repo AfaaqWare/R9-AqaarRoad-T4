@@ -8,6 +8,7 @@ import { useMessages } from "../../hooks/useMessages";
 import { ConversationList } from "../molecules/ConversationList";
 import { MessageBubble } from "../molecules/MessageBubble";
 import { MessageComposer } from "../molecules/MessageComposer";
+import { ErrorState, LoadingState } from "@/core/ui-states";
 
 export function MessagesView() {
   const t = useTranslations("messages");
@@ -20,14 +21,24 @@ export function MessagesView() {
     setSearchQuery,
     selectConversation,
     sendMessage,
+    isLoading,
+    isError,
+    refetch,
   } = useMessages();
 
   const [playingAudioId, setPlayingAudioId] = useState<string | null>(null);
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const messagesContainerRef = useRef<HTMLDivElement | null>(null);
+  const messageCount = activeConversation?.messages.length ?? 0;
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [activeConversation?.messages.length]);
+    const container = messagesContainerRef.current;
+    if (!container || messageCount === 0) return;
+
+    container.scrollTo({
+      top: container.scrollHeight,
+      behavior: "smooth",
+    });
+  }, [activeConversation?.id, messageCount]);
 
   const handleSelectConversation = useCallback(
     (id: string) => {
@@ -40,7 +51,8 @@ export function MessagesView() {
   const toggleAudioPlayback = useCallback((id: string) => {
     setPlayingAudioId(prev => (prev === id ? null : id));
   }, []);
-
+  if (isLoading) return <LoadingState />;
+  if (isError) return <ErrorState onRetry={refetch} />;
   return (
     <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
       <ConversationList
@@ -82,7 +94,6 @@ export function MessagesView() {
               onToggleAudio={toggleAudioPlayback}
             />
           ))}
-          <div ref={chatEndRef} />
         </div>
 
         <MessageComposer onSendMessage={sendMessage} disabled={!activeConversation} />
