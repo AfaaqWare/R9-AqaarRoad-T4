@@ -78,13 +78,6 @@ export const FILTER_FIELDS: readonly FilterFieldConfig[] = [
     options: PROJECT_STATUS_OPTIONS,
   },
   {
-    key: "developer",
-    id: "properties-developer-filter",
-    labelKey: "developerLabel",
-    placeholderKey: "allDevelopers",
-    options: DEVELOPER_OPTIONS,
-  },
-  {
     key: "priceRange",
     id: "properties-price-filter",
     labelKey: "priceRangeLabel",
